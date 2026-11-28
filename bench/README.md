@@ -23,7 +23,7 @@ program sees when it does anything but run one search to its end. The code under
 | [`dtadump.sh`](#dtadumpsh) | `dtadump.c` | whether two builds leave the same bytes in a DTA and in an FCB around the find calls |
 | [`patlist.sh`](#patlistsh) | `patlist.c` | whether two builds return the same entries for patterns that hold a `*` before more characters |
 | [`template.sh`](#templatesh) | `template.c` | whether two builds answer alike where the answer hangs on how the search template is padded |
-| [`dosans.sh`](#dosanssh) | `dosans.c` | whether two builds answer alike where DOS parses a path, for 4Eh and for 3Dh, 43h and 3Bh, over a folder or a CD image |
+| [`dosans.sh`](#dosanssh) | `dosans.c` | whether two builds answer alike where DOS parses a path, for 4Eh and for 3Dh, 43h and 3Bh, over a folder, a FAT image or a CD image |
 | [`overlay.sh`](#overlaysh) | `findpos.c` | whether an overlay drive answers the label and root searches as the host folder under it and as DOS |
 | [`attrprobe.sh`](#attrprobesh) | `attrprb.c` | whether two builds answer alike when a file is deleted or has its attribute changed while searches are open |
 | [`delete.sh`](#deletesh) | `delprb.c` | whether two builds delete the same files of a folder of long names, and keep the short names of the files left |
@@ -801,8 +801,12 @@ label `FPLABEL` or with none. With `cd`, D: is a CD image instead, `fixtures/cda
 the volume `GAMEDISC`, with `FOO.TXT` in its root and in `X` the files `A.B`, `BAR.TXT`, `FOO.TXT`,
 `NOEXT` and `ZED.TXT` and the directory `SUBDIR`, which holds `INNER.TXT`.
 
+With `fat`, D: is a FAT16 image of the run's own, made by the build under test with IMGMAKE and
+filled by its own shell with the 8.3 names of that folder, so the FAT driver is what answers. The
+long names do not survive a shell copy onto the image, so both builds get the same 8.3 files.
+
 ```sh
-dosans.sh <build A> <build B> <labelled|unlabelled|cd> <on|off>
+dosans.sh <build A> <build B> <labelled|unlabelled|cd|fat> <on|off>
 ```
 
 **What it prints.** Each build's path, version line and report whole, then the verdict and the

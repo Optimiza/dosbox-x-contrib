@@ -458,6 +458,8 @@ int main(int argc, char **argv)
     fcbspace_case("A B     TXT", "D:\\A?B.TXT");
     fcbspace_case("AB CDEFGTXT", "D:\\AB?CDEFG.TXT");
     fcbspace_case("ABC     T X", "D:\\ABC.T?X");
+    /* A space and a character a directory entry cannot hold, in one name */
+    fcbspace_case("A B+C   TXT", "D:\\A?B?C.TXT");
     chain();
 
     line("end|lines=%d", g_lines);
