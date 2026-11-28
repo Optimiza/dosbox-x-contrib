@@ -31,8 +31,10 @@ answers MS-DOS gives. `DOS_MakeName` keeps a space inside a name and packs that 
 it into an entry.
 
 A name DOS holds with a space is listed, opened, renamed and deleted by it, on a host folder and on
-a FAT image alike, and by its 8.3 alias too. `MD`, `RD` and `DEL` refuse a second word with
-COMMAND.COM's message and do nothing, and `DELTREE` does the same.
+a FAT image alike, and by its 8.3 alias too.
+
+`MD`, `RD` and `DEL` refuse a second word with COMMAND.COM's message and do nothing, and `DELTREE`
+does the same, with long file names on or off, as MS-DOS 7.10 does.
 
 `LOADROM`, `BOOT` and `BIOSTEST` take a file name from their own command line, with its quotes
 already stripped, and used to pack it as a typed name. They give it back its quotes:
@@ -83,5 +85,5 @@ The directory searches (4Eh and 4Fh) beyond a name that holds a space, which are
 `CX=30h` on a file, the directory bit of `4301h`, is let through with the bit masked on purpose,
 for Windows 95's setup and `WINBOOT.INI`.
 
-`IMGMOUNT` with a quoted name that holds a space reaches another file through the drive's own
-search, which belongs to the second patch.
+`IMGMOUNT` with a quoted name that holds a space does not mount the file, and the cause is not
+established: it belongs to the second patch, which settles how such a name is searched.
