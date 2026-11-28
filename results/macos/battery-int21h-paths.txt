@@ -1,0 +1,187 @@
+# battery.sh --only dosans <unpatched main-ai> <dircache-dos-paths>, macOS, 2026-11-28
+
+battery.sh: host: unix
+battery.sh: base: /Users/marcos/Code/dosbox-x/.claude/worktrees/base/src/dosbox-x sha256=8ad0a0391a1ad210e05da53940a832f6ee6c2c6bf154ce84b6bd6bdf7e0401ef
+battery.sh: build: /Users/marcos/Code/dosbox-x/.claude/worktrees/paths/src/dosbox-x sha256=af0694eeb1f9a65c680c16c21cbac37d01edb819a8fef2a7790302f1bc6826d2
+battery.sh: side by side: up to 5 calls in 8388608 kB of 16777216; groups: dosans
+cell|selftest run.test.sh|-|not run|--only left out its group, selftest
+cell|selftest memory.test.sh|-|not run|--only left out its group, selftest
+cell|selftest fc.test.sh|-|not run|--only left out its group, selftest
+cell|selftest findlife.test.sh|-|not run|--only left out its group, selftest
+cell|selftest exact.test.sh|-|not run|--only left out its group, selftest
+cell|selftest drift.test.sh|-|not run|--only left out its group, selftest
+cell|selftest dirgone.test.sh|-|not run|--only left out its group, selftest
+cell|selftest lfnren.test.sh|-|not run|--only left out its group, selftest
+cell|selftest dtadump.test.sh|-|not run|--only left out its group, selftest
+cell|selftest patlist.test.sh|-|not run|--only left out its group, selftest
+cell|selftest template.test.sh|-|not run|--only left out its group, selftest
+cell|selftest findpos.test.sh|-|not run|--only left out its group, selftest
+cell|selftest dosans.test.sh|-|not run|--only left out its group, selftest
+cell|selftest overlay.test.sh|-|not run|--only left out its group, selftest
+cell|selftest attrprobe.test.sh|-|not run|--only left out its group, selftest
+cell|selftest attrsem.test.sh|-|not run|--only left out its group, selftest
+cell|selftest sidefx.test.sh|-|not run|--only left out its group, selftest
+cell|selftest attrcost.test.sh|-|not run|--only left out its group, selftest
+cell|selftest resprb.test.sh|-|not run|--only left out its group, selftest
+cell|selftest delete.test.sh|-|not run|--only left out its group, selftest
+cell|selftest aliases.test.sh|-|not run|--only left out its group, selftest
+cell|selftest ties.test.sh|-|not run|--only left out its group, selftest
+cell|selftest enumstat.test.sh|-|not run|--only left out its group, selftest
+cell|selftest xcopy.test.sh|-|not run|--only left out its group, selftest
+cell|selftest xcomsim.test.sh|-|not run|--only left out its group, selftest
+cell|selftest passfail.test.sh|-|not run|--only left out its group, selftest
+cell|selftest unit.test.sh|-|not run|--only left out its group, selftest
+cell|selftest realdos.test.sh|-|not run|--only left out its group, selftest
+cell|selftest junktest.test.sh|-|not run|--only left out its group, selftest
+cell|selftest dirtest.test.sh|-|not run|--only left out its group, selftest
+cell|selftest p5time.test.sh|-|not run|--only left out its group, selftest
+cell|selftest p5rep.test.sh|-|not run|--only left out its group, selftest
+cell|selftest judge.test.sh|-|not run|--only left out its group, selftest
+cell|selftest batch.test.sh|-|not run|--only left out its group, selftest
+cell|run synthetic:1000:83 base:build|on|not run|--only left out its group, answers
+cell|run synthetic:1000:83 base:build|off|not run|--only left out its group, answers
+cell|run synthetic:1000:long base:build|on|not run|--only left out its group, answers
+cell|run synthetic:1000:long base:build|off|not run|--only left out its group, answers
+cell|run synthetic:10000:83 base:build|on|not run|--only left out its group, answers
+cell|run synthetic:10000:83 base:build|off|not run|--only left out its group, answers
+cell|run synthetic:10000:long base:build|on|not run|--only left out its group, answers
+cell|run synthetic:10000:long base:build|off|not run|--only left out its group, answers
+cell|run synthetic:50000:83 base:build|on|not run|--only left out its group, answers
+cell|run synthetic:50000:83 base:build|off|not run|--only left out its group, answers
+cell|run synthetic:50000:long base:build|on|not run|--only left out its group, answers
+cell|run synthetic:50000:long base:build|off|not run|--only left out its group, answers
+cell|run real base:build|on|not run|--only left out its group, answers
+cell|run real base:build|off|not run|--only left out its group, answers
+cell|run synthetic:432:dots base:build|on|not run|--only left out its group, folders
+cell|run synthetic:432:dots base:build|off|not run|--only left out its group, folders
+cell|run synthetic:10240:mix base:build|on|not run|--only left out its group, folders
+cell|run synthetic:10240:mix base:build|off|not run|--only left out its group, folders
+cell|run synthetic:120:wine base:build|on|not run|--only left out its group, folders
+cell|run synthetic:120:wine base:build|off|not run|--only left out its group, folders
+cell|memory synthetic:50000:long a 1 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long a 1 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long a 20 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long a 20 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long d 1 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long d 1 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long d 20 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long d 20 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long f 1 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long f 1 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long f 20 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long f 20 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long r 1 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long r 1 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long r 20 base|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:long r 20 build|on|not run|--only left out its group, memory
+cell|memory real a 1 base|on|not run|--only left out its group, memory
+cell|memory real a 1 build|on|not run|--only left out its group, memory
+cell|memory real a 20 base|on|not run|--only left out its group, memory
+cell|memory real a 20 build|on|not run|--only left out its group, memory
+cell|memory real d 1 base|on|not run|--only left out its group, memory
+cell|memory real d 1 build|on|not run|--only left out its group, memory
+cell|memory real d 20 base|on|not run|--only left out its group, memory
+cell|memory real d 20 build|on|not run|--only left out its group, memory
+cell|memory real f 1 base|on|not run|--only left out its group, memory
+cell|memory real f 1 build|on|not run|--only left out its group, memory
+cell|memory real f 20 base|on|not run|--only left out its group, memory
+cell|memory real f 20 build|on|not run|--only left out its group, memory
+cell|memory real r 1 base|on|not run|--only left out its group, memory
+cell|memory real r 1 build|on|not run|--only left out its group, memory
+cell|memory real r 20 base|on|not run|--only left out its group, memory
+cell|memory real r 20 build|on|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 d 1 base|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 d 1 build|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 d 20 base|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 d 20 build|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 c 1 base|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 c 1 build|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 c 20 base|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 c 20 build|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 *.* d 1 base|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 *.* d 1 build|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 *.* d 20 base|off|not run|--only left out its group, memory
+cell|memory synthetic:50000:83 *.* d 20 build|off|not run|--only left out its group, memory
+cell|memory synthetic:100:long a 20000 base|on|not run|--only left out its group, memory
+cell|memory synthetic:100:long a 20000 build|on|not run|--only left out its group, memory
+cell|memory synthetic:100:long v 20000 base|on|not run|--only left out its group, memory
+cell|memory synthetic:100:long v 20000 build|on|not run|--only left out its group, memory
+cell|memory synthetic:1835:83 e 1 base|off|not run|--only left out its group, memory
+cell|memory synthetic:1835:83 e 1 build|off|not run|--only left out its group, memory
+cell|memory synthetic:1835:83 e 1835 base|off|not run|--only left out its group, memory
+cell|memory synthetic:1835:83 e 1835 build|off|not run|--only left out its group, memory
+cell|fc 700 1 base|off|not run|--only left out its group, memory
+cell|fc 700 1 build|off|not run|--only left out its group, memory
+cell|fc 700 300 base|off|not run|--only left out its group, memory
+cell|fc 700 300 build|off|not run|--only left out its group, memory
+cell|findlife base:build|on|not run|--only left out its group, answers
+cell|findlife base:build|off|not run|--only left out its group, answers
+cell|exact base:build|on|not run|--only left out its group, answers
+cell|exact base:build|off|not run|--only left out its group, answers
+cell|drift base:build|on|not run|--only left out its group, answers
+cell|drift base:build|off|not run|--only left out its group, answers
+cell|dirgone base:build|on|not run|--only left out its group, gone
+cell|dirgone base:build|off|not run|--only left out its group, gone
+cell|lfnren base:build|on|not run|--only left out its group, gone
+cell|dtadump base:build|on|not run|--only left out its group, answers
+cell|dtadump base:build|off|not run|--only left out its group, answers
+cell|patlist base:build|on|not run|--only left out its group, answers
+cell|patlist base:build|off|not run|--only left out its group, answers
+cell|template fat base:build|on|not run|--only left out its group, answers
+cell|template fat base:build|off|not run|--only left out its group, answers
+cell|template host base:build|on|not run|--only left out its group, answers
+cell|template host base:build|off|not run|--only left out its group, answers
+cell|findpos labelled base:build|on|not run|--only left out its group, answers
+cell|findpos labelled base:build|off|not run|--only left out its group, answers
+cell|findpos unlabelled base:build|on|not run|--only left out its group, answers
+cell|findpos unlabelled base:build|off|not run|--only left out its group, answers
+cell|dosans labelled base:build|on|DIFFERENT|lines=730 sha256=c24d4fd38df6/603772517ef6 differing_lines=9
+cell|dosans labelled base:build|off|DIFFERENT|lines=730 sha256=76bc4e0bf724/cd985e5ec507 differing_lines=252
+cell|dosans unlabelled base:build|on|DIFFERENT|lines=730 sha256=8c7b6486a5fe/7530c8ef92b0 differing_lines=9
+cell|dosans unlabelled base:build|off|DIFFERENT|lines=730 sha256=c96d5c5c5ddf/facfd05f5acc differing_lines=252
+cell|overlay labelled base|on|not run|--only left out its group, overlay
+cell|overlay labelled build|on|not run|--only left out its group, overlay
+cell|overlay labelled base|off|not run|--only left out its group, overlay
+cell|overlay labelled build|off|not run|--only left out its group, overlay
+cell|overlay unlabelled base|on|not run|--only left out its group, overlay
+cell|overlay unlabelled build|on|not run|--only left out its group, overlay
+cell|overlay unlabelled base|off|not run|--only left out its group, overlay
+cell|overlay unlabelled build|off|not run|--only left out its group, overlay
+cell|attrprobe base:build|on|not run|--only left out its group, answers
+cell|attrprobe base:build|off|not run|--only left out its group, answers
+cell|attrsem base:build|on|not run|--only left out its group, attrsem
+cell|attrsem base:build|off|not run|--only left out its group, attrsem
+cell|sidefx rescan base:build|off|not run|--only left out its group, attrsem
+cell|sidefx label base:build|off|not run|only a Windows build lets the host's volume label overwrite the guest's
+cell|delete base:build|on|not run|--only left out its group, delete
+cell|delete base:build|off|not run|--only left out its group, delete
+cell|ties base:build|on|not run|--only left out its group, answers
+cell|aliases cases base|on|not run|--only left out its group, aliases
+cell|aliases cases build|on|not run|--only left out its group, aliases
+cell|aliases cases base|off|not run|--only left out its group, aliases
+cell|aliases cases build|off|not run|--only left out its group, aliases
+cell|aliases real base|on|not run|--only left out its group, aliases
+cell|aliases real build|on|not run|--only left out its group, aliases
+cell|enumstat|-|not run|--only left out its group, answers
+cell|xcopy base|on|not run|--only left out its group, answers
+cell|xcopy build|on|not run|--only left out its group, answers
+cell|xcopy base|off|not run|--only left out its group, answers
+cell|xcopy build|off|not run|--only left out its group, answers
+cell|xcomsim own base:build|on|not run|--only left out its group, answers
+cell|xcomsim relayed base:build|on|not run|--only left out its group, answers
+cell|xcomsim own base:build|off|not run|--only left out its group, answers
+cell|xcomsim relayed base:build|off|not run|--only left out its group, answers
+cell|passfail FINDTEST synthetic:40:long base|on|not run|--only left out its group, answers
+cell|passfail FINDTEST synthetic:40:long build|on|not run|--only left out its group, answers
+cell|passfail FINDTEST synthetic:10000:long base|on|not run|--only left out its group, answers
+cell|passfail FINDTEST synthetic:10000:long build|on|not run|--only left out its group, answers
+cell|passfail LFNTEST synthetic:40:long base|on|not run|--only left out its group, answers
+cell|passfail LFNTEST synthetic:40:long build|on|not run|--only left out its group, answers
+cell|passfail LFNTEST synthetic:10000:long base|on|not run|--only left out its group, answers
+cell|passfail LFNTEST synthetic:10000:long build|on|not run|--only left out its group, answers
+cell|unit base|-|not run|--only left out its group, answers
+cell|unit build|-|not run|--only left out its group, answers
+cell|junktest|off|not run|DIRCACHE_JUNKTEST names no folder: the files of upstream issue 6827 are not in this repository
+cell|dirtest|off|not run|DIRCACHE_DIRTEST names no folder: the files of upstream issue 2485 are not in this repository
+battery.sh: 179 cells, 0 INVALID, 175 not run
+battery.sh: incomplete: only dosans ran
