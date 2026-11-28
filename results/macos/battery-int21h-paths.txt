@@ -1,187 +1,198 @@
-# battery.sh --only dosans <unpatched main-ai> <dircache-dos-paths>, macOS, 2026-11-28
+# battery.sh <unpatched main-ai> <dircache-dos-paths>, whole, macOS, 2026-11-28
+# rc 3: 3 INVALID cells, the environment's (ties: no colliding short names on this host; unit: needs debug builds)
 
 battery.sh: host: unix
 battery.sh: base: /Users/marcos/Code/dosbox-x/.claude/worktrees/base/src/dosbox-x sha256=8ad0a0391a1ad210e05da53940a832f6ee6c2c6bf154ce84b6bd6bdf7e0401ef
-battery.sh: build: /Users/marcos/Code/dosbox-x/.claude/worktrees/paths/src/dosbox-x sha256=af0694eeb1f9a65c680c16c21cbac37d01edb819a8fef2a7790302f1bc6826d2
-battery.sh: side by side: up to 5 calls in 8388608 kB of 16777216; groups: dosans
-cell|selftest run.test.sh|-|not run|--only left out its group, selftest
-cell|selftest memory.test.sh|-|not run|--only left out its group, selftest
-cell|selftest fc.test.sh|-|not run|--only left out its group, selftest
-cell|selftest findlife.test.sh|-|not run|--only left out its group, selftest
-cell|selftest exact.test.sh|-|not run|--only left out its group, selftest
-cell|selftest drift.test.sh|-|not run|--only left out its group, selftest
-cell|selftest dirgone.test.sh|-|not run|--only left out its group, selftest
-cell|selftest lfnren.test.sh|-|not run|--only left out its group, selftest
-cell|selftest dtadump.test.sh|-|not run|--only left out its group, selftest
-cell|selftest patlist.test.sh|-|not run|--only left out its group, selftest
-cell|selftest template.test.sh|-|not run|--only left out its group, selftest
-cell|selftest findpos.test.sh|-|not run|--only left out its group, selftest
-cell|selftest dosans.test.sh|-|not run|--only left out its group, selftest
-cell|selftest overlay.test.sh|-|not run|--only left out its group, selftest
-cell|selftest attrprobe.test.sh|-|not run|--only left out its group, selftest
-cell|selftest attrsem.test.sh|-|not run|--only left out its group, selftest
-cell|selftest sidefx.test.sh|-|not run|--only left out its group, selftest
-cell|selftest attrcost.test.sh|-|not run|--only left out its group, selftest
-cell|selftest resprb.test.sh|-|not run|--only left out its group, selftest
-cell|selftest delete.test.sh|-|not run|--only left out its group, selftest
-cell|selftest aliases.test.sh|-|not run|--only left out its group, selftest
-cell|selftest ties.test.sh|-|not run|--only left out its group, selftest
-cell|selftest enumstat.test.sh|-|not run|--only left out its group, selftest
-cell|selftest xcopy.test.sh|-|not run|--only left out its group, selftest
-cell|selftest xcomsim.test.sh|-|not run|--only left out its group, selftest
-cell|selftest passfail.test.sh|-|not run|--only left out its group, selftest
-cell|selftest unit.test.sh|-|not run|--only left out its group, selftest
-cell|selftest realdos.test.sh|-|not run|--only left out its group, selftest
-cell|selftest junktest.test.sh|-|not run|--only left out its group, selftest
-cell|selftest dirtest.test.sh|-|not run|--only left out its group, selftest
-cell|selftest p5time.test.sh|-|not run|--only left out its group, selftest
-cell|selftest p5rep.test.sh|-|not run|--only left out its group, selftest
-cell|selftest judge.test.sh|-|not run|--only left out its group, selftest
-cell|selftest batch.test.sh|-|not run|--only left out its group, selftest
-cell|run synthetic:1000:83 base:build|on|not run|--only left out its group, answers
-cell|run synthetic:1000:83 base:build|off|not run|--only left out its group, answers
-cell|run synthetic:1000:long base:build|on|not run|--only left out its group, answers
-cell|run synthetic:1000:long base:build|off|not run|--only left out its group, answers
-cell|run synthetic:10000:83 base:build|on|not run|--only left out its group, answers
-cell|run synthetic:10000:83 base:build|off|not run|--only left out its group, answers
-cell|run synthetic:10000:long base:build|on|not run|--only left out its group, answers
-cell|run synthetic:10000:long base:build|off|not run|--only left out its group, answers
-cell|run synthetic:50000:83 base:build|on|not run|--only left out its group, answers
-cell|run synthetic:50000:83 base:build|off|not run|--only left out its group, answers
-cell|run synthetic:50000:long base:build|on|not run|--only left out its group, answers
-cell|run synthetic:50000:long base:build|off|not run|--only left out its group, answers
-cell|run real base:build|on|not run|--only left out its group, answers
-cell|run real base:build|off|not run|--only left out its group, answers
-cell|run synthetic:432:dots base:build|on|not run|--only left out its group, folders
-cell|run synthetic:432:dots base:build|off|not run|--only left out its group, folders
-cell|run synthetic:10240:mix base:build|on|not run|--only left out its group, folders
-cell|run synthetic:10240:mix base:build|off|not run|--only left out its group, folders
-cell|run synthetic:120:wine base:build|on|not run|--only left out its group, folders
-cell|run synthetic:120:wine base:build|off|not run|--only left out its group, folders
-cell|memory synthetic:50000:long a 1 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long a 1 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long a 20 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long a 20 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long d 1 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long d 1 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long d 20 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long d 20 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long f 1 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long f 1 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long f 20 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long f 20 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long r 1 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long r 1 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long r 20 base|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:long r 20 build|on|not run|--only left out its group, memory
-cell|memory real a 1 base|on|not run|--only left out its group, memory
-cell|memory real a 1 build|on|not run|--only left out its group, memory
-cell|memory real a 20 base|on|not run|--only left out its group, memory
-cell|memory real a 20 build|on|not run|--only left out its group, memory
-cell|memory real d 1 base|on|not run|--only left out its group, memory
-cell|memory real d 1 build|on|not run|--only left out its group, memory
-cell|memory real d 20 base|on|not run|--only left out its group, memory
-cell|memory real d 20 build|on|not run|--only left out its group, memory
-cell|memory real f 1 base|on|not run|--only left out its group, memory
-cell|memory real f 1 build|on|not run|--only left out its group, memory
-cell|memory real f 20 base|on|not run|--only left out its group, memory
-cell|memory real f 20 build|on|not run|--only left out its group, memory
-cell|memory real r 1 base|on|not run|--only left out its group, memory
-cell|memory real r 1 build|on|not run|--only left out its group, memory
-cell|memory real r 20 base|on|not run|--only left out its group, memory
-cell|memory real r 20 build|on|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 d 1 base|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 d 1 build|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 d 20 base|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 d 20 build|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 c 1 base|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 c 1 build|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 c 20 base|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 c 20 build|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 *.* d 1 base|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 *.* d 1 build|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 *.* d 20 base|off|not run|--only left out its group, memory
-cell|memory synthetic:50000:83 *.* d 20 build|off|not run|--only left out its group, memory
-cell|memory synthetic:100:long a 20000 base|on|not run|--only left out its group, memory
-cell|memory synthetic:100:long a 20000 build|on|not run|--only left out its group, memory
-cell|memory synthetic:100:long v 20000 base|on|not run|--only left out its group, memory
-cell|memory synthetic:100:long v 20000 build|on|not run|--only left out its group, memory
-cell|memory synthetic:1835:83 e 1 base|off|not run|--only left out its group, memory
-cell|memory synthetic:1835:83 e 1 build|off|not run|--only left out its group, memory
-cell|memory synthetic:1835:83 e 1835 base|off|not run|--only left out its group, memory
-cell|memory synthetic:1835:83 e 1835 build|off|not run|--only left out its group, memory
-cell|fc 700 1 base|off|not run|--only left out its group, memory
-cell|fc 700 1 build|off|not run|--only left out its group, memory
-cell|fc 700 300 base|off|not run|--only left out its group, memory
-cell|fc 700 300 build|off|not run|--only left out its group, memory
-cell|findlife base:build|on|not run|--only left out its group, answers
-cell|findlife base:build|off|not run|--only left out its group, answers
-cell|exact base:build|on|not run|--only left out its group, answers
-cell|exact base:build|off|not run|--only left out its group, answers
-cell|drift base:build|on|not run|--only left out its group, answers
-cell|drift base:build|off|not run|--only left out its group, answers
-cell|dirgone base:build|on|not run|--only left out its group, gone
-cell|dirgone base:build|off|not run|--only left out its group, gone
-cell|lfnren base:build|on|not run|--only left out its group, gone
-cell|dtadump base:build|on|not run|--only left out its group, answers
-cell|dtadump base:build|off|not run|--only left out its group, answers
-cell|patlist base:build|on|not run|--only left out its group, answers
-cell|patlist base:build|off|not run|--only left out its group, answers
-cell|template fat base:build|on|not run|--only left out its group, answers
-cell|template fat base:build|off|not run|--only left out its group, answers
-cell|template host base:build|on|not run|--only left out its group, answers
-cell|template host base:build|off|not run|--only left out its group, answers
-cell|findpos labelled base:build|on|not run|--only left out its group, answers
-cell|findpos labelled base:build|off|not run|--only left out its group, answers
-cell|findpos unlabelled base:build|on|not run|--only left out its group, answers
-cell|findpos unlabelled base:build|off|not run|--only left out its group, answers
+battery.sh: build: /Users/marcos/Code/dosbox-x/.claude/worktrees/paths/src/dosbox-x sha256=9c93829eee323cf867bfca660a4c1f9da0c37191f043505fbf0cc4ee53eb8a27
+battery.sh: side by side: up to 5 calls in 8388608 kB of 16777216; groups: selftest answers folders gone dosans overlay attrsem delete aliases memory realdos reporters
+cell|selftest run.test.sh|-|ran|cases=26 failed=0
+cell|selftest memory.test.sh|-|ran|cases=13 failed=0
+cell|selftest fc.test.sh|-|ran|cases=12 failed=0
+cell|selftest findlife.test.sh|-|ran|cases=14 failed=0
+cell|selftest exact.test.sh|-|ran|cases=10 failed=0
+cell|selftest drift.test.sh|-|ran|cases=15 failed=0
+cell|selftest dirgone.test.sh|-|ran|cases=12 failed=0
+cell|selftest lfnren.test.sh|-|ran|cases=10 failed=0
+cell|selftest dtadump.test.sh|-|ran|cases=17 failed=0
+cell|selftest patlist.test.sh|-|ran|cases=9 failed=0
+cell|selftest template.test.sh|-|ran|cases=25 failed=0
+cell|selftest findpos.test.sh|-|ran|cases=11 failed=0
+cell|selftest dosans.test.sh|-|ran|cases=19 failed=0
+cell|selftest overlay.test.sh|-|ran|cases=16 failed=0
+cell|selftest attrprobe.test.sh|-|ran|cases=11 failed=0
+cell|selftest attrsem.test.sh|-|ran|cases=13 failed=0
+cell|selftest sidefx.test.sh|-|ran|cases=13 failed=0
+cell|selftest attrcost.test.sh|-|ran|cases=16 failed=0
+cell|selftest resprb.test.sh|-|ran|cases=14 failed=0
+cell|selftest delete.test.sh|-|ran|cases=32 failed=0
+cell|selftest aliases.test.sh|-|ran|cases=26 failed=0
+cell|selftest ties.test.sh|-|ran|cases=5 failed=0
+cell|selftest enumstat.test.sh|-|ran|cases=6 failed=0
+cell|selftest xcopy.test.sh|-|ran|cases=7 failed=0
+cell|selftest xcomsim.test.sh|-|ran|cases=20 failed=0
+cell|selftest passfail.test.sh|-|ran|cases=10 failed=0
+cell|selftest unit.test.sh|-|ran|cases=9 failed=0
+cell|selftest realdos.test.sh|-|ran|cases=85 failed=0
+cell|selftest junktest.test.sh|-|ran|cases=13 failed=0
+cell|selftest dirtest.test.sh|-|ran|cases=21 failed=0
+cell|selftest p5time.test.sh|-|ran|cases=12 failed=0
+cell|selftest p5rep.test.sh|-|ran|cases=12 failed=0
+cell|selftest judge.test.sh|-|ran|cases=7 failed=0
+cell|selftest batch.test.sh|-|ran|cases=11 failed=0
+cell|run synthetic:1000:83 base:build|on|IDENTICAL|entries=1000 A(4e=1002 lfn=1002 look=10) B(4e=1002 lfn=1002 look=10)
+cell|run synthetic:1000:83 base:build|off|IDENTICAL|entries=1000 A(4e=1002 lfn=0 look=5) B(4e=1002 lfn=0 look=5)
+cell|run synthetic:1000:long base:build|on|IDENTICAL|entries=1000 A(4e=1002 lfn=1002 look=10) B(4e=1002 lfn=1002 look=10)
+cell|run synthetic:1000:long base:build|off|IDENTICAL|entries=1000 A(4e=1002 lfn=0 look=5) B(4e=1002 lfn=0 look=5)
+cell|run synthetic:10000:83 base:build|on|IDENTICAL|entries=10000 A(4e=10002 lfn=10002 look=10) B(4e=10002 lfn=10002 look=10)
+cell|run synthetic:10000:83 base:build|off|IDENTICAL|entries=10000 A(4e=10002 lfn=0 look=5) B(4e=10002 lfn=0 look=5)
+cell|run synthetic:10000:long base:build|on|IDENTICAL|entries=10000 A(4e=10002 lfn=10002 look=10) B(4e=10002 lfn=10002 look=10)
+cell|run synthetic:10000:long base:build|off|IDENTICAL|entries=10000 A(4e=10002 lfn=0 look=5) B(4e=10002 lfn=0 look=5)
+cell|run synthetic:50000:83 base:build|on|IDENTICAL|entries=50000 A(4e=50002 lfn=50002 look=10) B(4e=50002 lfn=50002 look=10)
+cell|run synthetic:50000:83 base:build|off|IDENTICAL|entries=50000 A(4e=50002 lfn=0 look=5) B(4e=50002 lfn=0 look=5)
+cell|run synthetic:50000:long base:build|on|IDENTICAL|entries=50000 A(4e=50002 lfn=50002 look=10) B(4e=50002 lfn=50002 look=10)
+cell|run synthetic:50000:long base:build|off|IDENTICAL|entries=50000 A(4e=50002 lfn=0 look=5) B(4e=50002 lfn=0 look=5)
+cell|run real base:build|on|IDENTICAL|entries=169457 A(4e=169113 lfn=169113 look=10) B(4e=169113 lfn=169113 look=10)
+cell|run real base:build|off|DIFFERENT|entries=169457 A(4e=169113 lfn=0 look=5) B(4e=169113 lfn=0 look=5) differing_lines=3246
+cell|run synthetic:432:dots base:build|on|IDENTICAL|entries=432 A(4e=434 lfn=434 look=10) B(4e=434 lfn=434 look=10)
+cell|run synthetic:432:dots base:build|off|DIFFERENT|entries=432 A(4e=434 lfn=0 look=5) B(4e=434 lfn=0 look=5) differing_lines=72
+cell|run synthetic:10240:mix base:build|on|IDENTICAL|entries=10240 A(4e=10242 lfn=10242 look=10) B(4e=10242 lfn=10242 look=10)
+cell|run synthetic:10240:mix base:build|off|DIFFERENT|entries=10240 A(4e=10242 lfn=0 look=5) B(4e=10242 lfn=0 look=5) differing_lines=288
+cell|run synthetic:120:wine base:build|on|IDENTICAL|entries=120 A(4e=122 lfn=122 look=10) B(4e=122 lfn=122 look=10)
+cell|run synthetic:120:wine base:build|off|IDENTICAL|entries=120 A(4e=122 lfn=0 look=5) B(4e=122 lfn=0 look=5)
+cell|memory synthetic:50000:long a 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=202512
+cell|memory synthetic:50000:long a 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=201024
+cell|memory synthetic:50000:long a 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=200416
+cell|memory synthetic:50000:long a 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=201008
+cell|memory synthetic:50000:long d 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200416
+cell|memory synthetic:50000:long d 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200544
+cell|memory synthetic:50000:long d 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=201072
+cell|memory synthetic:50000:long d 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=201712
+cell|memory synthetic:50000:long f 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200912
+cell|memory synthetic:50000:long f 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200336
+cell|memory synthetic:50000:long f 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=202640
+cell|memory synthetic:50000:long f 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=202640
+cell|memory synthetic:50000:long r 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=201392
+cell|memory synthetic:50000:long r 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=203344
+cell|memory synthetic:50000:long r 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=200016
+cell|memory synthetic:50000:long r 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=202032
+cell|memory real a 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=287553
+cell|memory real a 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=288241
+cell|memory real a 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286897
+cell|memory real a 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=287009
+cell|memory real d 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=286929
+cell|memory real d 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=288385
+cell|memory real d 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286401
+cell|memory real d 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286865
+cell|memory real f 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=286865
+cell|memory real f 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=287025
+cell|memory real f 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286881
+cell|memory real f 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286896
+cell|memory real r 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=289009
+cell|memory real r 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=286705
+cell|memory real r 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=287649
+cell|memory real r 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=287649
+cell|memory synthetic:50000:83 d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=201328
+cell|memory synthetic:50000:83 d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=199520
+cell|memory synthetic:50000:83 d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=199920
+cell|memory synthetic:50000:83 d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=199200
+cell|memory synthetic:50000:83 c 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=201920
+cell|memory synthetic:50000:83 c 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200128
+cell|memory synthetic:50000:83 c 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=202288
+cell|memory synthetic:50000:83 c 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=201712
+cell|memory synthetic:50000:83 *.* d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=231360
+cell|memory synthetic:50000:83 *.* d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=232304
+cell|memory synthetic:50000:83 *.* d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=475457
+cell|memory synthetic:50000:83 *.* d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=474625
+cell|memory synthetic:100:long a 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=165264
+cell|memory synthetic:100:long a 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=166656
+cell|memory synthetic:100:long v 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=165328
+cell|memory synthetic:100:long v 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=164944
+cell|memory synthetic:1835:83 e 1 base|off|ran|entries=1835 ok=1 slots_full=0 held_footprint_kb=167424
+cell|memory synthetic:1835:83 e 1 build|off|ran|entries=1835 ok=1 slots_full=0 held_footprint_kb=167504
+cell|memory synthetic:1835:83 e 1835 base|off|ran|entries=1835 ok=1835 slots_full=0 held_footprint_kb=167664
+cell|memory synthetic:1835:83 e 1835 build|off|ran|entries=1835 ok=1835 slots_full=0 held_footprint_kb=167840
+cell|fc 700 1 base|off|ran|entries=703 compared=1 slots_full=0 peak_rss_kb=205392 held_footprint_kb=166144
+cell|fc 700 1 build|off|ran|entries=703 compared=1 slots_full=0 peak_rss_kb=205424 held_footprint_kb=166304
+cell|fc 700 300 base|off|ran|entries=703 compared=300 slots_full=0 peak_rss_kb=219536 held_footprint_kb=180304
+cell|fc 700 300 build|off|ran|entries=703 compared=300 slots_full=0 peak_rss_kb=219584 held_footprint_kb=180480
+cell|findlife base:build|on|ALIKE|A(cases=24 ok=23 differs=1 not_judged=0) B(cases=24 ok=23 differs=1 not_judged=0)
+cell|findlife base:build|off|ALIKE|A(cases=24 ok=17 differs=0 not_judged=7) B(cases=24 ok=17 differs=0 not_judged=7)
+cell|exact base:build|on|DIFFERENT|basic=DIFFERENT:362/362 life=ALIKE:9 shell=ALIKE:69 tree=ALIKE:20 drift=ALIKE:7 differ=basic
+cell|exact base:build|off|DIFFERENT|basic=DIFFERENT:362/362 life=ALIKE:9 shell=DIFFERENT:67/67 tree=ALIKE:20 drift=DIFFERENT:7/7 differ=basic,lfn-exact-writes-wildcard-dta,fcb-wildcard-around-lfn-exact
+cell|drift base:build|on|ALIKE|cases=34 sha256=75fe5410f88d/75fe5410f88d
+cell|drift base:build|off|DIFFERENT|cases=34 sha256=75fe5410f88d/a0d482cad27e differ=whole-folder,from-a-directory
+cell|dirgone base:build|on|ALIKE|cases=11 sha256=a258698d6548/a258698d6548
+cell|dirgone base:build|off|ALIKE|cases=11 sha256=a258698d6548/a258698d6548
+cell|lfnren base:build|on|ALIKE|lines=9/9 sha256=bb6fb3dfc5bb/bb6fb3dfc5bb
+cell|dtadump base:build|on|ALIKE|A(template=a149391ec426 untouched=7/7 resumed=6/6 fcb=8c1c0a9f4233) B(template=a149391ec426 untouched=7/7 resumed=6/6 fcb=8c1c0a9f4233)
+cell|dtadump base:build|off|DIFFERENT|A(template=8044d2aed1bc untouched=7/7 resumed=6/6 fcb=8c1c0a9f4233) B(template=8044d2aed1bc untouched=7/7 resumed=6/6 fcb=18c1fd1e0cf1) differing_lines=14
+cell|patlist base:build|on|ALIKE|patterns=15 sha256=bb5992ca575d/bb5992ca575d
+cell|patlist base:build|off|DIFFERENT|patterns=15 sha256=dfc20fe25661/7e487bb093a4 differ=*.*D,ALPHA*.MID,A*~1.MID,*~1.*,????????.???,*.*
+cell|template fat base:build|on|ALIKE|lines=38 sha256=638a4ec81ef3/638a4ec81ef3
+cell|template fat base:build|off|ALIKE|lines=38 sha256=ad819a39c5bb/ad819a39c5bb
+cell|template host base:build|on|ALIKE|lines=37 sha256=7dad269045a5/7dad269045a5
+cell|template host base:build|off|ALIKE|lines=37 sha256=6f970af81275/6f970af81275
+cell|findpos labelled base:build|on|ALIKE|cases=12 sha256=808bffcc9955/808bffcc9955
+cell|findpos labelled base:build|off|DIFFERENT|cases=12 sha256=808bffcc9955/593972e5a214 differ=whole-folder,copy-read-beside-the-original,read-on-from-another-address,ended-dta-beside-a-live-search
+cell|findpos unlabelled base:build|on|ALIKE|cases=12 sha256=70f097310936/70f097310936
+cell|findpos unlabelled base:build|off|DIFFERENT|cases=12 sha256=70f097310936/54964763776b differ=whole-folder,copy-read-beside-the-original,read-on-from-another-address,ended-dta-beside-a-live-search,label-alone-through-a-live-search
 cell|dosans labelled base:build|on|DIFFERENT|lines=730 sha256=c24d4fd38df6/603772517ef6 differing_lines=9
 cell|dosans labelled base:build|off|DIFFERENT|lines=730 sha256=76bc4e0bf724/cd985e5ec507 differing_lines=252
 cell|dosans unlabelled base:build|on|DIFFERENT|lines=730 sha256=8c7b6486a5fe/7530c8ef92b0 differing_lines=9
 cell|dosans unlabelled base:build|off|DIFFERENT|lines=730 sha256=c96d5c5c5ddf/facfd05f5acc differing_lines=252
-cell|overlay labelled base|on|not run|--only left out its group, overlay
-cell|overlay labelled build|on|not run|--only left out its group, overlay
-cell|overlay labelled base|off|not run|--only left out its group, overlay
-cell|overlay labelled build|off|not run|--only left out its group, overlay
-cell|overlay unlabelled base|on|not run|--only left out its group, overlay
-cell|overlay unlabelled build|on|not run|--only left out its group, overlay
-cell|overlay unlabelled base|off|not run|--only left out its group, overlay
-cell|overlay unlabelled build|off|not run|--only left out its group, overlay
-cell|attrprobe base:build|on|not run|--only left out its group, answers
-cell|attrprobe base:build|off|not run|--only left out its group, answers
-cell|attrsem base:build|on|not run|--only left out its group, attrsem
-cell|attrsem base:build|off|not run|--only left out its group, attrsem
-cell|sidefx rescan base:build|off|not run|--only left out its group, attrsem
+cell|overlay labelled base|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay labelled build|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay labelled base|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay labelled build|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled base|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled build|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled base|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled build|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|attrprobe base:build|on|ALIKE|cases=8 sha256=4f638266bd6e/4f638266bd6e
+cell|attrprobe base:build|off|ALIKE|cases=8 sha256=4f638266bd6e/4f638266bd6e
+cell|attrsem base:build|on|ALIKE|lines=32 shell=55 sha256=5bbc318c4907/5bbc318c4907
+cell|attrsem base:build|off|DIFFERENT|lines=32 shell=55 sha256=5bbc318c4907/1d1f6abd69a6 differ=dir-hidden,dir-hidden list mask=10,dir-hidden list mask=12,dir-shown
+cell|sidefx rescan base:build|off|ALIKE|lines=27 sha256=e4d5b0b6a291/e4d5b0b6a291
 cell|sidefx label base:build|off|not run|only a Windows build lets the host's volume label overwrite the guest's
-cell|delete base:build|on|not run|--only left out its group, delete
-cell|delete base:build|off|not run|--only left out its group, delete
-cell|ties base:build|on|not run|--only left out its group, answers
-cell|aliases cases base|on|not run|--only left out its group, aliases
-cell|aliases cases build|on|not run|--only left out its group, aliases
-cell|aliases cases base|off|not run|--only left out its group, aliases
-cell|aliases cases build|off|not run|--only left out its group, aliases
-cell|aliases real base|on|not run|--only left out its group, aliases
-cell|aliases real build|on|not run|--only left out its group, aliases
-cell|enumstat|-|not run|--only left out its group, answers
-cell|xcopy base|on|not run|--only left out its group, answers
-cell|xcopy build|on|not run|--only left out its group, answers
-cell|xcopy base|off|not run|--only left out its group, answers
-cell|xcopy build|off|not run|--only left out its group, answers
-cell|xcomsim own base:build|on|not run|--only left out its group, answers
-cell|xcomsim relayed base:build|on|not run|--only left out its group, answers
-cell|xcomsim own base:build|off|not run|--only left out its group, answers
-cell|xcomsim relayed base:build|off|not run|--only left out its group, answers
-cell|passfail FINDTEST synthetic:40:long base|on|not run|--only left out its group, answers
-cell|passfail FINDTEST synthetic:40:long build|on|not run|--only left out its group, answers
-cell|passfail FINDTEST synthetic:10000:long base|on|not run|--only left out its group, answers
-cell|passfail FINDTEST synthetic:10000:long build|on|not run|--only left out its group, answers
-cell|passfail LFNTEST synthetic:40:long base|on|not run|--only left out its group, answers
-cell|passfail LFNTEST synthetic:40:long build|on|not run|--only left out its group, answers
-cell|passfail LFNTEST synthetic:10000:long base|on|not run|--only left out its group, answers
-cell|passfail LFNTEST synthetic:10000:long build|on|not run|--only left out its group, answers
-cell|unit base|-|not run|--only left out its group, answers
-cell|unit build|-|not run|--only left out its group, answers
+cell|delete base:build|on|ALIKE|lines=167 sha256=3a5a3add6982/3a5a3add6982 A(S=0 L=0 W=0 A=10 P=6 C=10 R=9) B(S=0 L=0 W=0 A=10 P=6 C=10 R=9)
+cell|delete base:build|off|ALIKE|lines=158 sha256=edea11a30d54/edea11a30d54 A(S=0 L=0 W=8 A=9 P=6 C=9 R=7) B(S=0 L=0 W=8 A=9 P=6 C=9 R=7)
+cell|ties base:build|on|INVALID|exit=3 ties.sh: INVALID: no two entries share a short name on this host (ties=0): nothing to compare; the run is kept in /private/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/dircache-ties.qvfMbx
+cell|aliases cases base|on|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0 listed_with_another_size=0 name_opens_another_file=0 long_name_opens_another_file=0
+cell|aliases cases build|on|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0 listed_with_another_size=0 name_opens_another_file=0 long_name_opens_another_file=0
+cell|aliases cases base|off|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0
+cell|aliases cases build|off|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0
+cell|aliases real base|on|ran|entries=169111 host=169457 names_shared=0 entries_sharing=0 matched=169106 listed_with_another_size=0
+cell|aliases real build|on|ran|entries=169111 host=169457 names_shared=0 entries_sharing=0 matched=169106 listed_with_another_size=0
+cell|enumstat l long base|on|ran|listed=3002 looked_up_ok=3000 last=Hotel track 000215.mid slots_full=0 out_of_range=0
+cell|enumstat l long build|on|ran|listed=3002 looked_up_ok=3000 last=Hotel track 000215.mid slots_full=0 out_of_range=0
+cell|enumstat s long base|on|ran|listed=3002 looked_up_ok=3000 last=HOTE~375.MID slots_full=0 out_of_range=0
+cell|enumstat s long build|on|ran|listed=3002 looked_up_ok=3000 last=HOTE~375.MID slots_full=0 out_of_range=0
+cell|enumstat x 83 base|on|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat x 83 build|on|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat s 83 base|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat s 83 build|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat x 83 base|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat x 83 build|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat n 83 base|off|ran|listed=3002 looked_up_ok=0 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat n 83 build|off|ran|listed=3002 looked_up_ok=0 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|xcopy base|on|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcopy build|on|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcopy base|off|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcopy build|off|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcomsim own base:build|on|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|xcomsim relayed base:build|on|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|xcomsim own base:build|off|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|xcomsim relayed base:build|off|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|passfail FINDTEST synthetic:40:long base|on|ran|sha256=5f07012c4456 entries=40 pass=10 fail=0 exit=0
+cell|passfail FINDTEST synthetic:40:long build|on|ran|sha256=5f07012c4456 entries=40 pass=10 fail=0 exit=0
+cell|passfail FINDTEST synthetic:10000:long base|on|ran|sha256=5f07012c4456 entries=10000 pass=10 fail=0 exit=0
+cell|passfail FINDTEST synthetic:10000:long build|on|ran|sha256=5f07012c4456 entries=10000 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:40:long base|on|ran|sha256=00bd914ce648 entries=40 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:40:long build|on|ran|sha256=00bd914ce648 entries=40 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:10000:long base|on|ran|sha256=00bd914ce648 entries=10000 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:10000:long build|on|ran|sha256=00bd914ce648 entries=10000 pass=10 fail=0 exit=0
+cell|unit base|-|INVALID|exit=3 launch.sh: INVALID: the run left no /private/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/dircache-unit.4EEnJA/run/UNIT.XML
+cell|unit build|-|INVALID|exit=3 launch.sh: INVALID: the run left no /private/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/dircache-unit.WJaGkn/run/UNIT.XML
 cell|junktest|off|not run|DIRCACHE_JUNKTEST names no folder: the files of upstream issue 6827 are not in this repository
 cell|dirtest|off|not run|DIRCACHE_DIRTEST names no folder: the files of upstream issue 2485 are not in this repository
-battery.sh: 179 cells, 0 INVALID, 175 not run
-battery.sh: incomplete: only dosans ran
+battery.sh: 190 cells, 3 INVALID, 3 not run
