@@ -830,6 +830,17 @@ cells_xcomsim() {
 }
 
 # cells_pair <script, without .sh> <word for alike> <on|off|-> [<argument>...]
+# figures_programs: the run lines the two builds answered, and how many differ.
+figures_programs() {
+    local lines other differ
+    reports programs.sh
+    lines=$(command grep -a -c -E '^(deltree|loadrom)' "$tmp/A.txt")
+    other=$(command grep -a -c -E '^(deltree|loadrom)' "$tmp/B.txt")
+    differ=$(first 's/^programs\.sh: DIFFERENT, \([0-9]*\) lines differ.*/\1/p')
+    if [ "${lines:-0}" -eq 0 ] || [ "${other:-0}" -eq 0 ]; then return 0; fi
+    echo "lines=$lines sha256=$(digest "$tmp/A.txt")/$(digest "$tmp/B.txt")${differ:+ differing_lines=$differ}"
+}
+
 cells_pair() {
     local script=$1 word=$2 lfn=$3 pair figures=""
     shift 3
@@ -842,6 +853,7 @@ cells_pair() {
             dtadump) figures=$(figures_dtadump) ;;
             patlist) figures=$(figures_patlist) ;;
             ties) figures=$(figures_ties) ;;
+            programs) figures=$(figures_programs) ;;
         esac
         emit "$script $pair" "$lfn" "$(pair_word "$word")" "$figures"
     done
