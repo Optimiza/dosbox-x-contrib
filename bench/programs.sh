@@ -11,18 +11,20 @@ usage: programs.sh <build A> <build B> <on|off>
   <build A>, <build B>  two DOSBox-X executables (the same one twice is the A/A control)
   <on|off>              the guest's long file names ([dos] lfn)
 
-every start is a copy of the run's folder, holding the directory "A B" and the two files
-PROGRAM and "PROGRAM FILES", both one byte of text. The lines:
+every start is a copy of the run's folder, holding the directories "A B", T1 and T2, and the two
+files PROGRAM and "PROGRAM FILES", both one byte of text. The lines:
 
   deltree-two      DELTREE /Y C:\A B        then DIR C:\ /B
   deltree-quoted   DELTREE /Y "C:\A B"      then DIR C:\ /B
+  deltree-list     DELTREE /Y C:\T1 C:\T2   then DIR C:\ /B
   loadrom-quoted   LOADROM "C:\PROGRAM FILES"
   loadrom-control  LOADROM "C:\PROGRAM"     its control: a name no packing reaches
 
-The first two answer what MS-DOS's own DELTREE answers, measured on MS-DOS 7.10: two words are
-refused and the directory stays, and a quoted name is one word and is deleted. The two LOADROM
-lines answer as the file each name reaches: the quoted packed name is no name with long file
-names off, and PROGRAM is read.
+The three DELTREE lines answer what MS-DOS's own DELTREE answers, measured on MS-DOS 6.22: it
+deletes every path the line names, so `C:\T1 C:\T2` deletes both, a quoted name is one path and is
+deleted, and two words that name no directory delete nothing: the folder "A B" is untouched by
+`C:\A B`. The two LOADROM lines answer as the file each name reaches: the quoted packed name is no
+name with long file names off, and PROGRAM is read.
 
 prints each build's path, version line and report, then the verdict and the lines that differ.
 
@@ -51,7 +53,7 @@ lfn_parse "$lfn"
 need_tools
 
 run_begin programs
-mkdir -p "$tmp/c/A B" "$tmp/d" || invalid "could not make the run's folder"
+mkdir -p "$tmp/c/A B" "$tmp/c/T1" "$tmp/c/T2" "$tmp/d" || invalid "could not make the run's folder"
 # PROGRAM is larger than a ROM LOADROM would take, so a build that reaches it answers "too large"
 # where one that reaches PROGRAM FILES answers "not recognized": the two files cannot be confused.
 dd if=/dev/zero of="$tmp/c/PROGRAM" bs=40000 count=1 2>/dev/null || invalid "could not stage PROGRAM"
@@ -61,6 +63,7 @@ build_a=$(whole "$build_a") build_b=$(whole "$build_b")
 # name|autoexec line that names what the line is about, or the line alone
 CASES='deltree-two|DELTREE /Y C:\A B
 deltree-quoted|DELTREE /Y "C:\A B"
+deltree-list|DELTREE /Y C:\T1 C:\T2
 loadrom-quoted|LOADROM "C:\PROGRAM FILES"
 loadrom-control|LOADROM "C:\PROGRAM"'
 

@@ -1,7 +1,9 @@
 start
 line
-Too many parameters - B
+ROM file too large.
 A B
+T1
+T2
 DOSBOX.LOG
 DOSBOX~1.ERR
 LAUNCHER.TXT

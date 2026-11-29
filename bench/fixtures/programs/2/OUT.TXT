@@ -1,5 +1,7 @@
 start
 line
+T1
+T2
 DOSBOX.LOG
 DOSBOX~1.ERR
 LAUNCHER.TXT

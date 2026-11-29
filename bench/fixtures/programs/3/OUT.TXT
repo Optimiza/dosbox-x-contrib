@@ -1,6 +1,5 @@
 start
 line
-ROM file not accessible.
 A B
 DOSBOX.LOG
 DOSBOX~1.ERR

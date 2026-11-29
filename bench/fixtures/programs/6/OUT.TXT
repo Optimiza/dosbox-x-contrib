@@ -1,5 +1,9 @@
 start
 line
+File not found - C:\A B
+A B
+T1
+T2
 DOSBOX.LOG
 DOSBOX~1.ERR
 LAUNCHER.TXT

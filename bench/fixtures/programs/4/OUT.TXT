@@ -1,7 +1,9 @@
 start
 line
-ROM file too large.
+ROM file not accessible.
 A B
+T1
+T2
 DOSBOX.LOG
 DOSBOX~1.ERR
 LAUNCHER.TXT

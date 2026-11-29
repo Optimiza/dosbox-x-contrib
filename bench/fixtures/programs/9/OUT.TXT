@@ -1,0 +1,14 @@
+start
+line
+ROM file not accessible.
+A B
+T1
+T2
+DOSBOX.LOG
+DOSBOX~1.ERR
+LAUNCHER.TXT
+OUT.TXT
+PROGRAM
+PROGRA~1
+RUN~1.CON
+programs-end
