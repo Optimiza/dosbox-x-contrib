@@ -122,6 +122,8 @@ REALDOS_PROGRAMS="findlife exact enumstat drift dtadump patlist template findpos
 REALDOS_SYSTEMS="msdos710 msdos622 freedos"
 TEMPLATE_VOLUMES="fat host"
 FINDPOS_VOLUMES="labelled unlabelled"
+# The volumes DOSANS runs over: the host folder labelled or not, and the FAT image its own shell makes
+DOSANS_VOLUMES="labelled unlabelled fat"
 # The reporter's run of upstream issue 6827 and the two steps before its end, so that what each
 # batch file adds can be read; long names off, as both reporters' confs leave them.
 JUNKTEST_RUNS=("300" "300 JUNK" "300 JUNK 300")
@@ -894,7 +896,7 @@ cells_findpos() {
 # program on the three DOS, labelled and not, when they are asked for.
 cells_dosans() {
     local volume lfn pair system what
-    for volume in $FINDPOS_VOLUMES; do
+    for volume in $DOSANS_VOLUMES; do
         for lfn in on off; do
             for pair in $pairs; do
                 call "dosans $volume $pair" "$lfn" dosans dosans.sh "$(build_of "${pair%%:*}")" "$(build_of "${pair##*:}")" "$volume" "$lfn" || continue
