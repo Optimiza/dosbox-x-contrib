@@ -36,7 +36,8 @@ a FAT image alike, and by its 8.3 alias too.
 `MD`, `RD` and `DEL` refuse a second word with COMMAND.COM's message and do nothing, and `DELTREE`
 does the same, with long file names on or off, as MS-DOS 7.10 does.
 
-`LOADROM`, `BOOT` and `BIOSTEST` take a file name from their own command line, with its quotes
+`LOADROM`, `BOOT`, `BIOSTEST` and `IMGMOUNT` take a file name from their own command line, with
+its quotes
 already stripped, and used to pack it as a typed name. They give it back its quotes:
 `loadrom "PROGRAM FILES"` no longer opens `PROGRAM`.
 
@@ -56,6 +57,8 @@ Long file names off, on `D:`. Unpatched is `main-ai` at `a9f4a3947`.
 | `MD FOO BAR` | made `FOOBAR` | `Too many parameters - BAR` | `Too many parameters - BAR` |
 | `DELTREE A B` | took one name | `Too many parameters - b` | deleted nothing |
 | `LOADROM "PROGRAM FILES"` | opened `PROGRAM` | `ROM file not accessible` | no LOADROM in DOS |
+| `IMGMOUNT D "PROGRAM FILES"` | mounted `PROGRAM` | refuses the name | no IMGMOUNT in DOS |
+| `4301h` CX=30h on a file | succeeds, directory bit dropped | succeeds, directory bit dropped | 5 |
 
 Source: `bench/dosans.sh`, `bench/realdos.sh` and `bench/nodrive.sh`, in
 [results/macos/battery-int21h-paths.txt](../results/macos/battery-int21h-paths.txt) and the commits
@@ -82,8 +85,14 @@ FreeDOS 1.4 that `bench/realdos.sh` boots.
 ## What is left
 
 The directory searches (4Eh and 4Fh) beyond a name that holds a space, which are the second patch.
-`CX=30h` on a file, the directory bit of `4301h`, is let through with the bit masked on purpose,
-for Windows 95's setup and `WINBOOT.INI`.
+`CX=30h` on a file, the directory bit of `4301h`, is answered as the emulator has always answered
+it, succeeding with the bit dropped, where MS-DOS answers 5.
+
+Windows 95's setup turns `WINBOOT.INI` into a directory that way, so the exception is declared
+rather than removed.
+
+A host folder and a CD image answer a restored DTA as nothing rather than as MS-DOS does, which is
+the emulator's own limitation and not this branch's: a FAT image answers as MS-DOS does.
 
 `IMGMOUNT` with a quoted name that holds a space does not mount the file, and the cause is not
 established: it belongs to the second patch, which settles how such a name is searched.
