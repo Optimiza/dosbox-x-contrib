@@ -36,6 +36,9 @@ UNZIP_FILES="300.BAT JUNK.BAT DJUNK.BAT e001.exp RESULT.TXT DIRTEST.EXE DATA"
 export UNZIP_FILES
 t_case "both archives fetched and whole" 0 "fetch-reporters.sh: 2485: $work/folder/2485" run
 t_case "the second run keeps what it has" 0 "6827: $work/folder/6827" run
+export JUNKTEST_FILES="300.BAT JUNK.BAT DJUNK.BAT e001.exp RESULT.TXT"
+export UNZIP_FILES="300.BAT JUNK.BAT DJUNK.BAT e001.exp DIRTEST.EXE DATA"
+rm -rf "$work/folder"; mkdir -p "$work/folder"
 t_case "a file the probe needs and the archive lacks" 3 "holds no RESULT.TXT" "$here/fetch-reporters.sh" "$work/folder"
 t_case "usage" 2 "usage: fetch-reporters.sh" env bash -c "'$here/fetch-reporters.sh' a b"
 t_end
