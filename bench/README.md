@@ -1369,10 +1369,11 @@ build, `2` usage, `3` INVALID.
 
 **What it shows.** Whether a shell command that names a file or a directory holding a space reaches
 what it names, or another one: `DELTREE /Y C:\A B` deletes nothing and says so, `DELTREE /Y "C:\A B"`
-deletes it, and `LOADROM "C:\PROGRAM FILES"` reads no file where `LOADROM "C:\PROGRAM"` reads one.
+deletes it, `DELTREE /Y C:\T1 C:\T2` deletes both, and `LOADROM "C:\PROGRAM FILES"` reads no file
+where `LOADROM "C:\PROGRAM"` reads one.
 
 **How it is called.** Each line runs in an emulator start of its own, in a copy of a folder holding
-the directory `A B` and the files `PROGRAM` and `PROGRAM FILES`.
+the directories `A B`, `T1` and `T2`, and the files `PROGRAM` and `PROGRAM FILES`.
 
 ```sh
 programs.sh <build A> <build B> <on|off>

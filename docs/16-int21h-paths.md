@@ -33,11 +33,9 @@ it into an entry.
 A name DOS holds with a space is listed, opened, renamed and deleted by it, on a host folder and on
 a FAT image alike, and by its 8.3 alias too.
 
-`MD`, `RD` and `DEL` refuse a second word with COMMAND.COM's message and do nothing, and `DELTREE`
-does the same, with long file names on or off.
-
-For `DELTREE` only the effect was measured on MS-DOS: it deletes nothing for two words. Its own
-messages are not readable through the capture the bench uses, so the wording is the emulator's.
+`MD`, `RD` and `DEL` refuse a second word with COMMAND.COM's message and do nothing, with long
+file names on or off. `DELTREE` deletes every path the line names, as MS-DOS and FreeDOS do: each
+was run on its own disk and printed one "Deleting" line per path.
 
 `LOADROM`, `BOOT`, `BIOSTEST` and `IMGMOUNT` take a file name from their own command line, with
 its quotes
@@ -58,7 +56,7 @@ Long file names off, on `D:`. Unpatched is `main-ai` at `a9f4a3947`.
 | `56h` to `D:\NOSUCH\` | moved the file | 3 | 3 |
 | `4Eh` of `"V:\PROGRAM FILES"` | listed `PROGRAM` | 2 | 3, it rejects the quote |
 | `MD FOO BAR` | made `FOOBAR` | `Too many parameters - BAR` | `Too many parameters - BAR` |
-| `DELTREE A B` | took one name | `Too many parameters - b` | deleted nothing |
+| `DELTREE C:\T1 C:\T2` | took one name, deleted neither | deletes both | deletes both |
 | `LOADROM "PROGRAM FILES"` | opened `PROGRAM` | `ROM file not accessible` | no LOADROM in DOS |
 | `IMGMOUNT D "PROGRAM FILES"` | mounted `PROGRAM` | refuses the name | no IMGMOUNT in DOS |
 | `4301h` CX=30h on a file | succeeds, directory bit dropped | succeeds, directory bit dropped | 5 |

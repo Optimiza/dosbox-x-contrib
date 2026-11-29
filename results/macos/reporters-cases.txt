@@ -2,8 +2,8 @@
 # the reporters' archives unpacked outside the repository: junk-test.zip from issue 6827, DIRTEST.zip from issue 2485
 
 battery.sh: host: unix
-battery.sh: base: /Users/marcos/Code/dosbox-x/.claude/worktrees/base/src/dosbox-x sha256=8ad0a0391a1ad210e05da53940a832f6ee6c2c6bf154ce84b6bd6bdf7e0401ef
-battery.sh: build: /Users/marcos/Code/dosbox-x/.claude/worktrees/paths/src/dosbox-x sha256=726d4ea79257fd809173d1c1da0bbd81b7fc111d49235b62f5e954e69f3177e9
+battery.sh: base: ~/Code/dosbox-x/.claude/worktrees/base/src/dosbox-x sha256=8ad0a0391a1ad210e05da53940a832f6ee6c2c6bf154ce84b6bd6bdf7e0401ef
+battery.sh: build: ~/Code/dosbox-x/.claude/worktrees/paths/src/dosbox-x sha256=726d4ea79257fd809173d1c1da0bbd81b7fc111d49235b62f5e954e69f3177e9
 battery.sh: side by side: up to 5 calls in 8388608 kB of 16777216; groups: reporters
 cell|selftest run.test.sh|-|not run|--only left out its group, selftest
 cell|selftest memory.test.sh|-|not run|--only left out its group, selftest
