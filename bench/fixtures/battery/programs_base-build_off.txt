@@ -1,0 +1,12 @@
+exit=1 :: programs.sh /builds/base/dosbox-x /builds/dircache/dosbox-x off
+programs.sh: build A: /builds/base/dosbox-x (DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.)
+deltree-two|DELTREE /Y C:\A B|File not found - C:\A B / AB~1
+deltree-quoted|DELTREE /Y "C:\A B"|File not found - "C:\A B" / AB~1
+loadrom-quoted|LOADROM "C:\PROGRAM FILES"|ROM file not accessible. / AB~1
+loadrom-control|LOADROM "C:\PROGRAM"|ROM file not recognized. / AB~1
+programs.sh: build B: /builds/dircache/dosbox-x (DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.)
+deltree-two|DELTREE /Y C:\A B|Too many parameters - B / A B
+deltree-quoted|DELTREE /Y "C:\A B"|A B
+loadrom-quoted|LOADROM "C:\PROGRAM FILES"|ROM file not accessible. / A B
+loadrom-control|LOADROM "C:\PROGRAM"|ROM file not recognized. / A B
+programs.sh: DIFFERENT, 4 lines differ (A then B):

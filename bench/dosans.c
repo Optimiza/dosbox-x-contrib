@@ -188,6 +188,28 @@ static void setattr_dirbit_case(const char *path)
     line("call|4301dir|%s|err=%d|attr=%02X", path, err, ax < 0 ? 0 : ax);
 }
 
+/* A bare drive name, beside the same directory named in full: what each call that reads a path
+ * answers for it. 43h reads the attribute, 3Dh opens, 39h and 3Ah make and remove a directory,
+ * and 56h renames a file onto it. */
+static void drive_only_case(const char *path)
+{
+    int ax, err = path_call(0x43, 0, path, &ax);
+    line("driveonly|%s|4300=%d attr=%02X", path, err, err == 0 ? (ax & 0xFF) : 0);
+    line("driveonly|%s|3d=%d", path, path_call(0x3D, 0x00, path, NULL));
+    line("driveonly|%s|39=%d", path, path_call(0x39, 0, path, NULL));
+    line("driveonly|%s|3a=%d", path, path_call(0x3A, 0, path, NULL));
+    {
+        __dpmi_regs r;
+        put_path("D:\\X\\FOO.TXT");
+        memset(&r, 0, sizeof r);
+        r.x.ax = 0x5600; r.x.ds = g_seg; r.x.dx = PATH_OFF;
+        put_path(path);
+        r.x.es = g_seg; r.x.di = PATH_OFF;
+        __dpmi_int(0x21, &r);
+        line("driveonly|%s|56=%d", path, (r.x.flags & 1) ? r.x.ax : 0);
+    }
+}
+
 /* Every call that parses a path, on one path */
 static void calls(const char *path)
 {
@@ -573,6 +595,12 @@ int main(int argc, char **argv)
 
     /* The directory bit asked of 4301h on a file */
     setattr_dirbit_case("D:\\X\\FOO.TXT");
+
+    /* A bare drive name, with the drive's current directory in X */
+    cd("D:\\X");
+    drive_only_case("D:");
+    drive_only_case("D:\\X");
+    cd("D:\\");
     chain();
 
     line("end|lines=%d", g_lines);

@@ -43,7 +43,7 @@ t_play "$f/dosans-cd"
 t_derive "$f/dosans-cd"; sed -i '' '$d' "$derived/2/DOSANS.TXT"; t_play "$derived"
 t_case "a CD report cut before its trailer" 3 "build B's report has no line or no trailer" run cd off
 t_play "$f/dosans-alike"
-t_case "neither labelled, unlabelled nor cd" 2 "labelled, unlabelled or cd, not: both" run both off
+t_case "neither labelled, unlabelled, cd nor fat" 2 "labelled, unlabelled, cd or fat, not: both" run both off
 t_case "neither on nor off" 2 "on or off" run unlabelled maybe
 t_case "three arguments" 2 "usage:" run unlabelled
 t_case "its own help" 0 "usage: dosans.sh" "$here/dosans.sh" --help

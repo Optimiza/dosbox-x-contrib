@@ -31,8 +31,8 @@ read from outside.
 | the branch, before the fix | 9 | `ok=20000` |
 | the branch, after the fix | 0 | `ok=20000` |
 
-Source: `memory.sh <build> synthetic:100:83 off w 20000`, in
-[results/macos/battery-int21h-paths.txt](../results/macos/battery-int21h-paths.txt).
+Source: `memory.sh <build> synthetic:100:83 off w 20000`, and the runs are written down in
+[the plan](../.claude/plans/2026-11-28-int21h.md).
 
 ## What a program can notice
 

@@ -46,22 +46,30 @@ need() {
 mkdir -p "$folder/6827" "$folder/2485" || { echo "$tool: could not make $folder" >&2; exit 3; }
 
 fetch() {
-    local url=$1 zip=$2 dir=$3
-    if [ -s "$dir/$zip" ] || curl -fsSL -o "$dir/$zip" "$url"; then
-        if [ -s "$dir/$zip" ]; then return 0; fi
-    fi
+    local url=$1 zip=$2 dir=$3 part
+    command -v curl > /dev/null || { echo "$tool: INVALID: curl is not on the PATH" >&2; exit 3; }
+    # A part file, renamed only when curl says the whole archive arrived: an interrupted transfer
+    # must not be remembered as one of the reporter's files.
+    if [ -s "$dir/$zip" ]; then return 0; fi
+    part=$dir/$zip.part
+    rm -f "$part"
+    if curl -fsSL -o "$part" "$url" && mv "$part" "$dir/$zip"; then return 0; fi
+    rm -f "$part"
     echo "$tool: INVALID: $url could not be downloaded" >&2
     exit 3
 }
 
 fetch "$JUNK_URL" junk-test.zip "$folder/6827"
+command -v unzip > /dev/null || { echo "$tool: INVALID: unzip is not on the PATH" >&2; exit 3; }
 unzip -oq "$folder/6827/junk-test.zip" -d "$folder/6827" || { echo "$tool: INVALID: junk-test.zip did not unpack" >&2; exit 3; }
-for f in 300.BAT JUNK.BAT DJUNK.BAT; do need "$folder/6827" "$f"; done
+# The files junktest.sh refuses the folder without, as common.sh names them
+if [ -z "${JUNKTEST_FILES:-}" ]; then JUNKTEST_FILES="300.BAT JUNK.BAT DJUNK.BAT e001.exp RESULT.TXT"; fi
+for f in $JUNKTEST_FILES; do need "$folder/6827" "$f"; done
 
 fetch "$DIR_URL" DIRTEST.zip "$folder/2485"
 unzip -oq "$folder/2485/DIRTEST.zip" -d "$folder/2485" || { echo "$tool: INVALID: DIRTEST.zip did not unpack" >&2; exit 3; }
 need "$folder/2485" DIRTEST.EXE
 need "$folder/2485" DATA
 
-echo "$tool: 6827: $folder/6827 (300.BAT, JUNK.BAT, DJUNK.BAT)"
+echo "$tool: 6827: $folder/6827 ($JUNKTEST_FILES)"
 echo "$tool: 2485: $folder/2485 (DIRTEST.EXE, DATA)"

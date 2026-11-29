@@ -52,7 +52,9 @@ need_tools
 
 run_begin programs
 mkdir -p "$tmp/c/A B" "$tmp/d" || invalid "could not make the run's folder"
-printf 'p' > "$tmp/c/PROGRAM" || invalid "could not stage PROGRAM"
+# PROGRAM is larger than a ROM LOADROM would take, so a build that reaches it answers "too large"
+# where one that reaches PROGRAM FILES answers "not recognized": the two files cannot be confused.
+dd if=/dev/zero of="$tmp/c/PROGRAM" bs=40000 count=1 2>/dev/null || invalid "could not stage PROGRAM"
 printf 'q' > "$tmp/c/PROGRAM FILES" || invalid "could not stage PROGRAM FILES"
 build_a=$(whole "$build_a") build_b=$(whole "$build_b")
 

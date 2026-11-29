@@ -34,7 +34,10 @@ A name DOS holds with a space is listed, opened, renamed and deleted by it, on a
 a FAT image alike, and by its 8.3 alias too.
 
 `MD`, `RD` and `DEL` refuse a second word with COMMAND.COM's message and do nothing, and `DELTREE`
-does the same, with long file names on or off, as MS-DOS 7.10 does.
+does the same, with long file names on or off.
+
+For `DELTREE` only the effect was measured on MS-DOS: it deletes nothing for two words. Its own
+messages are not readable through the capture the bench uses, so the wording is the emulator's.
 
 `LOADROM`, `BOOT`, `BIOSTEST` and `IMGMOUNT` take a file name from their own command line, with
 its quotes
@@ -60,7 +63,7 @@ Long file names off, on `D:`. Unpatched is `main-ai` at `a9f4a3947`.
 | `IMGMOUNT D "PROGRAM FILES"` | mounted `PROGRAM` | refuses the name | no IMGMOUNT in DOS |
 | `4301h` CX=30h on a file | succeeds, directory bit dropped | succeeds, directory bit dropped | 5 |
 
-Source: `bench/dosans.sh`, `bench/realdos.sh` and `bench/nodrive.sh`, in
+Source: `bench/dosans.sh` for the calls and `bench/programs.sh` for the shell lines, in
 [results/macos/battery-int21h-paths.txt](../results/macos/battery-int21h-paths.txt) and the commits
 of the branch.
 
@@ -73,15 +76,12 @@ A shell command given a second word refuses it with COMMAND.COM's message and do
 
 ## How to check it
 
-`bench/battery.sh --real-dos <unpatched> <the branch>` runs every case on both builds and each one
-on the three real DOS. The probe itself is `bench/dosans.c`, which asks each path shape at the INT
-21h entry.
+`bench/battery.sh --real-dos <unpatched> <the branch>` runs the probe's cases on both builds and on
+the three real DOS. The probe is `bench/dosans.c`, which asks each path shape at the INT 21h entry.
+The shell lines are not in that real-DOS arm: their MS-DOS answers were read in a live session.
 
-The whole bench ran on macOS 26 on Apple silicon and on Windows 11 x64. The Windows run is 192
-cells, of which 88 ran.
-
-Of those, 34 agreed and 17 came out identical. The 14 that differ are this work's. One cell is
-INVALID because that host cannot make two entries share a short name.
+The whole bench ran on macOS 26 on Apple silicon and on Windows 11 x64. The Windows run, and what
+each cell answered, is [results/windows/battery-int21h-paths.txt](../results/windows/battery-int21h-paths.txt).
 
 ## What it needs
 

@@ -31,11 +31,12 @@ set -u
 t_begin
 f=$here/fixtures
 mkdir "$work/scripts" "$work/MIDI" "$work/programs" "$work/junktest" "$work/DIRTEST" "$work/state-home" || exit 3
-for s in run memory fc findlife exact drift dirgone lfnren dtadump patlist template findpos dosans overlay attrprobe attrsem sidefx attrcost resprb delete aliases ties enumstat xcopy xcomsim passfail unit realdos junktest dirtest p5time p5rep judge batch; do
+for s in run memory fc findlife exact drift dirgone lfnren dtadump patlist programs template findpos dosans overlay attrprobe attrsem sidefx attrcost resprb delete aliases ties enumstat xcopy xcomsim passfail unit realdos junktest dirtest p5time p5rep judge batch; do
     ln -s "$f/stub-script.sh" "$work/scripts/$s.sh" && ln -s "$f/stub-script.sh" "$work/scripts/$s.test.sh" || exit 3
 done
 : > "$work/MIDI/SONG.MID"; : > "$work/programs/FINDTEST.EXE"; : > "$work/programs/LFNTEST.EXE"; : > "$work/boot.img"; : > "$work/boot.vhd"; : > "$work/fd.img"
 export DIRCACHE_SCRIPTS=$work/scripts DIRCACHE_REAL_FOLDER=$work/MIDI DIRCACHE_REAL_FILE=SONG.MID
+export DIRCACHE_REPORTERS=$work/no-reporters
 export DIRCACHE_REGRESSION=$work/programs DIRCACHE_BOOT_MSDOS710=$work/boot.img
 export DIRCACHE_BOOT_MSDOS622=$work/boot.vhd DIRCACHE_BOOT_FREEDOS=$work/fd.img
 # A host of 16 GB, whatever this one has: half of it for the calls side by side. The lock is the
@@ -101,7 +102,7 @@ alone() {
 }
 
 battery "$f/battery" --real-dos "$build_a" "$build_b"
-t_case "every cell of a run, the three DOS among them" 0 "battery.sh: 247 cells, 0 INVALID, 3 not run" printed
+t_case "every cell of a run, the three DOS among them" 0 "battery.sh: 249 cells, 0 INVALID, 3 not run" printed
 t_case "each build named with its digest" 0 "battery.sh: build: $build_b sha256=" printed
 t_case "how many calls run side by side, and in how much memory" 0 "kB of 16777216; groups: selftest answers folders gone dosans overlay attrsem delete aliases memory realdos reporters" printed
 t_case "a script's own tests" 0 "cell|selftest run.test.sh|-|ran|cases=26 failed=0" printed
@@ -168,7 +169,7 @@ t_case "the short names a directory gave before its rename" 0 "cell|lfnren base:
 t_case "no lock is left once it ended" 1 "" test -e "$lock"
 
 battery "$f/battery" --raw "$work/raw" "$build_a" "$build_b"
-t_case "no DOS image unless asked" 0 "battery.sh: 190 cells, 0 INVALID, 3 not run" printed
+t_case "no DOS image unless asked" 0 "battery.sh: 192 cells, 0 INVALID, 3 not run" printed
 t_case "what a script printed is kept, named by its call, with its exit code" 0 "exit=1 :: drift.sh $build_a $build_b off" cat "$work/raw/drift_base-build_off.txt"
 t_case "when each call started, in which lane, beside how many" 0 "|memory_real_f_20_base_on|lane=pool footprint_kb=" schedule_of "$work/raw"
 t_case "and when it ended" 0 "|memory_real_f_20_base_on|exit=0" schedule_of "$work/raw"
@@ -176,7 +177,7 @@ t_case "the tests and the answers in their own lane" 0 "|run_real_base-build_off
 
 with_third "$f/battery" "$work/third"
 battery "$work/third" "$build_a" "$build_b" "$build_a"
-t_case "a third build: more cells" 0 "battery.sh: 296 cells, 0 INVALID, 4 not run" printed
+t_case "a third build: more cells" 0 "battery.sh: 300 cells, 0 INVALID, 4 not run" printed
 t_case "a third build is compared with the build" 0 "cell|run synthetic:1000:83 third:build|on|IDENTICAL|" printed
 t_case "a third build is measured" 0 "cell|unit third|-|ran|tests=68" printed
 t_case "a third build has its rows" 0 "cell|enumstat n 83 third|off|ran|listed=3002 looked_up_ok=0" printed
@@ -185,7 +186,7 @@ t_case "a third build's short names are judged" 0 "cell|aliases real third|on|ra
 # The memory cells take a moment each, so that the ones that may run together are seen to.
 rm -rf "$work/raw"
 STUB_SLOW='memory_*' battery "$f/battery" --raw "$work/raw" "$build_a" "$build_b"
-t_case "memory cells side by side: every cell ran" 0 "battery.sh: 190 cells, 0 INVALID, 3 not run" printed
+t_case "memory cells side by side: every cell ran" 0 "battery.sh: 192 cells, 0 INVALID, 3 not run" printed
 t_case "a memory cell started beside other memory cells" 0 "measured_beside=3 " schedule_of "$work/raw"
 t_case "the largest memory cell ran alone among them" 0 "memory_real_f_20_base_on ran alone" alone "$work/raw" memory_real_f_20_base_on
 # The second of a pair is followed by small cells, which the memory left would let in beside it.
@@ -198,7 +199,7 @@ t_case "a memory cell that fails beside others is INVALID" 3 "cell|memory synthe
 t_case "the cells beside it keep their own figures" 3 "cell|memory synthetic:50000:long a 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=" printed
 t_case "and the one after it" 3 "cell|memory synthetic:50000:long d 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=" printed
 t_case "it did run beside them" 0 "|memory_synthetic-50000-long_a_20_build_on|lane=pool footprint_kb=1499681 beside=3 measured_beside=3 " schedule_of "$work/raw"
-t_case "one INVALID among them" 3 "battery.sh: 190 cells, 1 INVALID, 3 not run" printed
+t_case "one INVALID among them" 3 "battery.sh: 192 cells, 1 INVALID, 3 not run" printed
 
 # --only: one group runs, the others print not run, and the battery is not whole.
 rm -rf "$work/raw"
@@ -208,7 +209,7 @@ t_case "its cells ran" 3 "cell|fc 700 300 build|off|ran|entries=703 compared=300
 t_case "another group's cell is not run" 3 "cell|run synthetic:1000:83 base:build|on|not run|--only left out its group, answers" printed
 t_case "and a test's" 3 "cell|selftest run.test.sh|-|not run|--only left out its group, selftest" printed
 # ENUMSTAT's one call prints one line for its twelve rows when it does not run.
-t_case "every cell is still printed, none INVALID" 3 "battery.sh: 179 cells, 0 INVALID, 123 not run" printed
+t_case "every cell is still printed, none INVALID" 3 "battery.sh: 181 cells, 0 INVALID, 125 not run" printed
 t_case "no call of another group was made" 1 "" command grep -q '|run_' "$work/raw/schedule.txt"
 battery "$f/battery" --only selftest --only answers "$build_a" "$build_b"
 t_case "two groups asked" 3 "battery.sh: incomplete: only selftest answers ran" printed
@@ -273,7 +274,7 @@ rm -rf "$lock"
 # The run of $f/battery with the reporters' files named: their calls come last.
 reporters_battery() { DIRCACHE_JUNKTEST=$work/junktest DIRCACHE_DIRTEST=$work/DIRTEST battery "$derived" --real-dos "$build_a" "$build_b"; }
 t_derive "$f/battery"; reporters_battery
-t_case "the reporters' files, named: every cell ran" 0 "battery.sh: 259 cells, 0 INVALID, 1 not run" printed
+t_case "the reporters' files, named: every cell ran" 0 "battery.sh: 261 cells, 0 INVALID, 1 not run" printed
 t_case "the reporter's run on base, read after its last batch file" 0 "cell|junktest 300 JUNK 300 base|off|ran|entries=705 junk=700 counted=600 done=3 slots_full=0 out_of_range=0 peak_rss_kb=355808 held_footprint_kb=462545" printed
 t_case "a step of it on the build" 0 "cell|junktest 300 JUNK build|off|ran|entries=705 junk=700 counted=300 done=2 slots_full=0 out_of_range=0 peak_rss_kb=" printed
 t_case "the other reporter's program on base" 0 "cell|dirtest base|off|ran|files=1835 calls_4f=1835 calls_4e=1865 slots_full=0 out_of_range=0 peak_rss_kb=2248688 held_footprint_kb=2371746" printed
@@ -290,7 +291,7 @@ t_case "a listing that differs is a cell, not a failure" 0 "cell|run synthetic:1
 t_derive "$f/battery"; STUB_PLAY=$f/listing-empty record "$derived/run_synthetic-1000-83_base-build_on.txt" run.sh "$build_a" "$build_b" synthetic:10:long on
 battery "$derived" "$build_a" "$build_b"
 t_case "a script that judged nothing" 3 "cell|run synthetic:1000:83 base:build|on|INVALID|exit=3 run.sh: INVALID: build A's dump" printed
-t_case "is counted" 3 "battery.sh: 190 cells, 1 INVALID, 3 not run" printed
+t_case "is counted" 3 "battery.sh: 192 cells, 1 INVALID, 3 not run" printed
 t_case "and what the scripts printed is kept" 3 "battery.sh: what every script printed is kept in $work/tmp/dircache-battery." printed
 t_derive "$f/battery"; printf 'exit=0 :: memory.sh\n' > "$derived/memory_synthetic-50000-long_a_1_base_on.txt"
 battery "$derived" "$build_a" "$build_b"
