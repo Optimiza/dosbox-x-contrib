@@ -263,6 +263,76 @@ static void fcbspace_case(const char *name11, const char *pattern)
          opened, sized, search, found, err, n, list, r.h.al);
 }
 
+/* A program may write a template of its own into the DTA after a 4Eh and call 4Fh. MS-DOS goes
+ * on with the template the DTA holds, so the entries that follow are the edited one's. */
+static void edited_template_case(const char *pattern, const char *edited)
+{
+    static char list[(SHOWN + 1) * 64];
+    char text[64];
+    __dpmi_regs r;
+    int err, n = 0;
+    list[0] = 0;
+    set_dta();
+    err = path_call(0x4E, 0x37, pattern, NULL);
+    if (err) { line("editedtemplate|%s|%s|first=%d", pattern, edited, err); return; }
+    entry(text); strcat(list, text);
+    dosmemput(edited, 11, g_lin + DTA_OFF + 1);
+    do {
+        memset(&r, 0, sizeof r);
+        r.h.ah = 0x4F;
+        __dpmi_int(0x21, &r);
+        if (r.x.flags & 1) break;
+        entry(text); strcat(list, ","); strcat(list, text);
+        n++;
+    } while (n < SHOWN);
+    line("editedtemplate|%s|%s|n=%d|%s", pattern, edited, n, list);
+}
+
+/* A program saves the DTA a 4Eh filled, drains the search, starts another in the same DTA and
+ * writes the saved bytes back before calling 4Fh: the bytes name the first search's number. */
+static void dta_reuse_case(const char *first, const char *other)
+{
+    static char list[(SHOWN + 1) * 64];
+    char text[64];
+    unsigned char saved[43];
+    __dpmi_regs r;
+    int err, n = 0;
+    list[0] = 0;
+    set_dta();
+    err = path_call(0x4E, 0x37, first, NULL);
+    if (err) { line("dtareuse|%s|%s|first=%d", first, other, err); return; }
+    dosmemget(g_lin + DTA_OFF, sizeof saved, saved);
+    do {
+        memset(&r, 0, sizeof r);
+        r.h.ah = 0x4F;
+        __dpmi_int(0x21, &r);
+        if (r.x.flags & 1) break;
+        n++;
+    } while (n < SHOWN);
+    set_dta();
+    err = path_call(0x4E, 0x37, other, NULL);
+    if (err) { line("dtareuse|%s|%s|other=%d", first, other, err); return; }
+    dosmemput(saved, sizeof saved, g_lin + DTA_OFF);
+    memset(&r, 0, sizeof r);
+    r.h.ah = 0x4F;
+    __dpmi_int(0x21, &r);
+    if (r.x.flags & 1) {
+        line("dtareuse|%s|%s|drained=%d|after=18", first, other, n);
+        return;
+    }
+    entry(text); strcat(list, text);
+    n = 1;
+    while (n < SHOWN) {
+        memset(&r, 0, sizeof r);
+        r.h.ah = 0x4F;
+        __dpmi_int(0x21, &r);
+        if (r.x.flags & 1) break;
+        entry(text); strcat(list, ","); strcat(list, text);
+        n++;
+    }
+    line("dtareuse|%s|%s|drained=%d|after=%d|%s", first, other, n, n, list);
+}
+
 static void cd(const char *dir)
 {
     path_call(0x3B, 0, dir, NULL);
@@ -460,6 +530,14 @@ int main(int argc, char **argv)
     fcbspace_case("ABC     T X", "D:\\ABC.T?X");
     /* A space and a character a directory entry cannot hold, in one name */
     fcbspace_case("A B+C   TXT", "D:\\A?B?C.TXT");
+
+    /* The template a program writes into its DTA after a 4Eh, and the 4Fh that follows it */
+    edited_template_case("D:\\X\\*.*", "BAR     TXT");
+    edited_template_case("D:\\X\\*.*", "ZZZ     ZZZ");
+    edited_template_case("D:\\X\\*.TXT", "???????????");
+
+    /* The DTA saved, its search drained, another started and the bytes put back */
+    dta_reuse_case("D:\\X\\*.*", "D:\\X\\SUBDIR\\*.*");
     chain();
 
     line("end|lines=%d", g_lines);
