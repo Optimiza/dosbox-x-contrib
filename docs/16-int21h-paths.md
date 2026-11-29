@@ -77,6 +77,12 @@ A shell command given a second word refuses it with COMMAND.COM's message and do
 on the three real DOS. The probe itself is `bench/dosans.c`, which asks each path shape at the INT
 21h entry.
 
+The whole bench ran on macOS 26 on Apple silicon and on Windows 11 x64. The Windows run is 192
+cells, of which 88 ran.
+
+Of those, 34 agreed and 17 came out identical. The 14 that differ are this work's. One cell is
+INVALID because that host cannot make two entries share a short name.
+
 ## What it needs
 
 A DOSBox-X build on a Mac or on Windows, and the disk images of MS-DOS 7.10, MS-DOS 6.22 and
