@@ -210,6 +210,27 @@ static void drive_only_case(const char *path)
     }
 }
 
+/* 56h of a file onto the clipboard device, which the emulator copies the file to: run only when
+ * the third argument asks, because it writes the host's clipboard. */
+static void clipboard_case(void)
+{
+    __dpmi_regs r;
+    int ax, err = path_call(0x3C, 0x00, "C:\\CLIPT.TXT", &ax);
+    if (err == 0) {
+        memset(&r, 0, sizeof r);
+        r.x.ax = 0x3E00; r.x.bx = (unsigned short)ax;
+        __dpmi_int(0x21, &r);
+    }
+    dosmemput("C:\\CLIPT.TXT", 13, g_lin + PATH_OFF + 64);
+    put_path("C:\\CLIP$");
+    memset(&r, 0, sizeof r);
+    /* DS:DX is the old name, ES:DI the new one */
+    r.x.ax = 0x5600; r.x.ds = g_seg; r.x.dx = PATH_OFF + 64;
+    r.x.es = g_seg; r.x.di = PATH_OFF;
+    __dpmi_int(0x21, &r);
+    line("clipboard|56=%d", (r.x.flags & 1) ? r.x.ax : 0);
+}
+
 /* Every call that parses a path, on one path */
 static void calls(const char *path)
 {
@@ -457,7 +478,7 @@ int main(int argc, char **argv)
     __dpmi_regs r;
     int s, sel, i;
 
-    if (argc != 3) { fprintf(stderr, "usage: DOSANS <folder> <output file>\n"); return 2; }
+    if ((argc != 3 && argc != 4) || (argc == 4 && strcmp(argv[3], "clip"))) { fprintf(stderr, "usage: DOSANS <folder> <output file> [clip]\n"); return 2; }
     s = __dpmi_allocate_dos_memory(BLOCK_PARAS, &sel);
     if (s == -1) { fprintf(stderr, "DOSANS: no conventional memory\n"); return 3; }
     g_seg = (unsigned short)s;
@@ -601,6 +622,9 @@ int main(int argc, char **argv)
     drive_only_case("D:");
     drive_only_case("D:\\X");
     cd("D:\\");
+
+    /* Only when asked: it writes the host's clipboard */
+    if (argc > 3 && !strcmp(argv[3], "clip")) clipboard_case();
     chain();
 
     line("end|lines=%d", g_lines);
