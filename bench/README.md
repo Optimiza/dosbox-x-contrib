@@ -39,6 +39,7 @@ program sees when it does anything but run one search to its end. The code under
 | [`nodrive.sh`](#nodrivesh) | `nodrive.c`, then the shell's `LABEL`, `VOL`, `TREE`, `CD`, `IMGMAKE`, `COPY`, `DEL`, `TYPE`, `ATTRIB`, `TRUENAME`, `MD`, `RD`, `DIR` and `REN`, the `XCOPY` the shell runs, and `START` on Windows | whether the emulator survives a command on a drive that is not mounted, or with no drive behind the current one, and what it answers |
 | [`unit.sh`](#unitsh) | none: the emulator's own unit tests | how many of a build's unit tests ran and failed |
 | [`passfail.sh`](#passfailsh) | a program you hand it | how many checks of a self-testing DOS program pass on a build |
+| [`fetch-reporters.sh`](#fetch-reporterssh) | none | brings the two archives the reporters attached to issues 6827 and 2485 to a folder the battery finds |
 | [`junktest.sh`](#junktestsh) | the batch files a reporter attached to an upstream issue, then `memprobe.c` to hold | how much host memory a build keeps after the reporter's own run |
 | [`dirtest.sh`](#dirtestsh) | the program a reporter attached to an upstream issue, then `memprobe.c` to hold | how much host memory a build keeps after that program looked up every file of its folder |
 | [`realdos.sh`](#realdossh) | `dosid.c` and one of the programs above | what a real DOS (MS-DOS 7.10, MS-DOS 6.22 or FreeDOS) booted from a disk image answers to the same programs, the emulator being only the machine |
@@ -1525,15 +1526,32 @@ program printed no `PASS` or `FAIL` line, or the run collected nothing.
 **What it does not show.** Exit `0` is not a pass: read `fail=` and `exit=`. The script
 counts `PASS` and `FAIL` in upper case only.
 
+## fetch-reporters.sh
+
+**What it is for.** The two reporters' cases need the files they attached to upstream issues 6827
+and 2485. Those files declare no licence, so they are not kept here; this script downloads them
+into a folder of their own, outside the repository, and checks they unpack to what the scripts
+need.
+
+```sh
+fetch-reporters.sh [<folder>]
+```
+
+The folder is `$HOME/.local/state/dircache-reporters` unless it is given. The battery reads
+`6827` and `2485` under it when `DIRCACHE_JUNKTEST` and `DIRCACHE_DIRTEST` are not named.
+
+**Exit codes.** `0` both fetched and whole, `1` a file the scripts need is missing, `2` usage,
+`3` a download or an unpack failed.
+
 ## junktest.sh
 
 **What it shows.** How much host memory a build keeps after the run a reporter attached to
 [upstream issue 6827, memory taken by programs run in folders with many files](https://github.com/joncampbell123/dosbox-x/issues/6827).
 Its batch files run FC again and again, and fill the folder with empty files to run it among.
 
-- The files are the reporter's, with no licence stated, so they are not kept here. Download the
-  archive from the issue into a folder of its own, unpack it there, and hand the script that
-  folder.
+- The files are the reporter's, with no licence stated, so they are not kept here.
+  `fetch-reporters.sh` downloads and unpacks them into a folder of its own, and the battery reads
+  them there; the script takes the folder too.
 - A folder that is absent, or lacks one of the files, is INVALID. Nothing in it runs on the
   host: the script copies the folder into its run directory, and the emulator runs it.
 
@@ -1583,9 +1601,9 @@ has looked up every file of its folder.
 
 - The archive holds a FoxPro program, with its runtime and DOS extender inside, and the folder
   `DATA` of files it lists and looks up one by one.
-- The files are the reporter's, with no licence stated, so they are not kept here. Download the
-  archive from the issue into a folder of its own, unpack it there, and hand the script that
-  folder.
+- The files are the reporter's, with no licence stated, so they are not kept here.
+  `fetch-reporters.sh` downloads and unpacks them into a folder of its own, and the battery reads
+  them there; the script takes the folder too.
 - A folder that is absent, or lacks `DIRTEST.EXE` or `DATA`, is INVALID. The script copies the
   folder into its run directory, and the emulator runs it.
 

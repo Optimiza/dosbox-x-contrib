@@ -74,6 +74,8 @@ environment:
   DIRCACHE_BOOT_MSDOS710  with --real-dos, the disk image of each DOS realdos.sh boots (its
   DIRCACHE_BOOT_MSDOS622  --help says what each holds); all three are needed
   DIRCACHE_BOOT_FREEDOS
+  DIRCACHE_REPORTERS    where fetch-reporters.sh unpacked the two archives; 6827 and 2485 under
+                        it are the two folders below, used when they are not named
   DIRCACHE_JUNKTEST     the files attached to upstream issue 6827, unpacked (junktest.sh)
   DIRCACHE_DIRTEST      the files attached to upstream issue 2485, unpacked (dirtest.sh)
   DIRCACHE_SCRIPTS      the folder the scripts are run from (default: this one): the seam of
@@ -165,7 +167,12 @@ if [ -n "$third" ]; then pairs="base:build third:build" singles="base build thir
 scripts=${DIRCACHE_SCRIPTS:-$here}
 real_folder=${DIRCACHE_REAL_FOLDER:-} real_file=${DIRCACHE_REAL_FILE:-}
 regression=${DIRCACHE_REGRESSION:-}
+# The reporters' files are not in this repository. `fetch-reporters.sh` brings them to a folder
+# of their own, and a battery that finds them there runs their cells without being told.
+reporters=${DIRCACHE_REPORTERS:-$HOME/.local/state/dircache-reporters}
 junktest=${DIRCACHE_JUNKTEST:-} dirtest=${DIRCACHE_DIRTEST:-}
+if [ -z "$junktest" ] && [ -d "$reporters/6827" ]; then junktest=$reporters/6827; fi
+if [ -z "$dirtest" ] && [ -d "$reporters/2485" ]; then dirtest=$reporters/2485; fi
 if [ ! -d "$real_folder" ]; then fail_usage "DIRCACHE_REAL_FOLDER is not a directory: $real_folder"; fi
 if [ -z "$real_file" ] || [ ! -f "$real_folder/$real_file" ]; then
     fail_usage "DIRCACHE_REAL_FILE is not a file of the real folder: $real_file"
@@ -1086,7 +1093,7 @@ cell_realdos() {
 cells_reporters() {
     local steps who what folder dos line system
     if [ -z "$junktest" ]; then
-        cell junktest off "not run" "DIRCACHE_JUNKTEST names no folder: the files of upstream issue 6827 are not in this repository"
+        cell junktest off "not run" "DIRCACHE_JUNKTEST names no folder, and fetch-reporters.sh has not brought them: the files of upstream issue 6827 are not in this repository"
     else
         for steps in "${JUNKTEST_RUNS[@]}"; do
             for who in $singles; do
@@ -1097,7 +1104,7 @@ cells_reporters() {
         done
     fi
     if [ -z "$dirtest" ]; then
-        cell dirtest off "not run" "DIRCACHE_DIRTEST names no folder: the files of upstream issue 2485 are not in this repository"
+        cell dirtest off "not run" "DIRCACHE_DIRTEST names no folder, and fetch-reporters.sh has not brought them: the files of upstream issue 2485 are not in this repository"
     else
         for who in $singles; do
             call "dirtest $who" off reporters dirtest.sh "$(build_of "$who")" "$dirtest" off || continue
