@@ -22,7 +22,9 @@ drafted here for a pull request or a comment.
   removed from it.
 - `dta-searches-mainai` and `unmounted-drive-mainai` are merged and still on the fork. The
   branches kept there are `dircache-exact-name-mainai`, whose two commits stand in
-  `dta-searches-mainai` now, and `dircache-dos-paths`, not offered.
+  `dta-searches-mainai` now, and the two this work offers: `dircache-dos-paths`, the INT 21h path
+  calls, and `dircache-searches`, the search family. Both are pushed; their pull requests are
+  drafted in their pages and opened only on the owner's word.
 - Upstream `main-ai` holds the merges of
   [pull request 6877, "Answer INT 21h 4Eh and the label and root searches as MS-DOS does"](https://github.com/joncampbell123/dosbox-x/pull/6877)
   and [pull request 6878, "Answer a search on a CD image as MSCDEX does"](https://github.com/joncampbell123/dosbox-x/pull/6878).
@@ -55,6 +57,9 @@ drafted here for a pull request or a comment.
   `SONG.MID`.
 - The reporters' archives are named by their issue, never by their file name, and their run is
   a run, not a session: the folder `junktest` and `JUNKTEST_RUNS` in `battery.sh`.
+- Those archives declare no licence and are never in this repository: `bench/fetch-reporters.sh`
+  downloads them into a folder of their own under the state directory, and the battery reads
+  them there without being told.
 - Every process outside a run is named `app` in `fixtures/judge/load.txt`.
 - A comment in a program here says what the program does, never how the work was organised.
 
