@@ -170,6 +170,24 @@ static void setattr_case(const char *path)
     line("call|4301|%s|err=%d", path, err);
 }
 
+/* 4301h asking for the directory bit on a file: MS-DOS answers 5 and leaves the file alone,
+ * and the emulator keeps the exception it made for Windows 95's setup, which succeeds with the
+ * bit dropped. The attribute is read back, so the two answers differ in the line. */
+static void setattr_dirbit_case(const char *path)
+{
+    __dpmi_regs r;
+    int ax, err;
+    put_path(path);
+    memset(&r, 0, sizeof r);
+    r.x.ax = 0x4301; r.x.cx = 0x30;
+    r.x.ds = g_seg; r.x.dx = PATH_OFF;
+    __dpmi_int(0x21, &r);
+    err = (r.x.flags & 1) ? r.x.ax : 0;
+    ax = -1;
+    if (path_call(0x43, 0, path, &ax) == 0) ax &= 0xFF; else ax = -1;
+    line("call|4301dir|%s|err=%d|attr=%02X", path, err, ax < 0 ? 0 : ax);
+}
+
 /* Every call that parses a path, on one path */
 static void calls(const char *path)
 {
@@ -290,17 +308,24 @@ static void edited_template_case(const char *pattern, const char *edited)
 
 /* A program saves the DTA a 4Eh filled, drains the search, starts another in the same DTA and
  * writes the saved bytes back before calling 4Fh: the bytes name the first search's number. */
-static void dta_reuse_case(const char *first, const char *other)
+static void dta_reuse_case(const char *first, const char *other, int save_after)
 {
     static char list[(SHOWN + 1) * 64];
     char text[64];
     unsigned char saved[43];
     __dpmi_regs r;
-    int err, n = 0;
+    int err, n = 0, k = 0;
     list[0] = 0;
     set_dta();
     err = path_call(0x4E, 0x37, first, NULL);
-    if (err) { line("dtareuse|%s|%s|first=%d", first, other, err); return; }
+    if (err) { line("dtareuse|%s|%s|%d|first=%d", first, other, save_after, err); return; }
+    while (k < save_after) {
+        memset(&r, 0, sizeof r);
+        r.h.ah = 0x4F;
+        __dpmi_int(0x21, &r);
+        if (r.x.flags & 1) break;
+        k++;
+    }
     dosmemget(g_lin + DTA_OFF, sizeof saved, saved);
     do {
         memset(&r, 0, sizeof r);
@@ -309,15 +334,17 @@ static void dta_reuse_case(const char *first, const char *other)
         if (r.x.flags & 1) break;
         n++;
     } while (n < SHOWN);
-    set_dta();
-    err = path_call(0x4E, 0x37, other, NULL);
-    if (err) { line("dtareuse|%s|%s|other=%d", first, other, err); return; }
+    if (*other) {
+        set_dta();
+        err = path_call(0x4E, 0x37, other, NULL);
+        if (err) { line("dtareuse|%s|%s|%d|other=%d", first, other, save_after, err); return; }
+    }
     dosmemput(saved, sizeof saved, g_lin + DTA_OFF);
     memset(&r, 0, sizeof r);
     r.h.ah = 0x4F;
     __dpmi_int(0x21, &r);
     if (r.x.flags & 1) {
-        line("dtareuse|%s|%s|drained=%d|after=18", first, other, n);
+        line("dtareuse|%s|%s|%d|saved_at=%d|after=18", first, other, save_after, k);
         return;
     }
     entry(text); strcat(list, text);
@@ -330,7 +357,7 @@ static void dta_reuse_case(const char *first, const char *other)
         entry(text); strcat(list, ","); strcat(list, text);
         n++;
     }
-    line("dtareuse|%s|%s|drained=%d|after=%d|%s", first, other, n, n, list);
+    line("dtareuse|%s|%s|%d|saved_at=%d|after=%d|%s", first, other, save_after, k, n, list);
 }
 
 static void cd(const char *dir)
@@ -536,8 +563,16 @@ int main(int argc, char **argv)
     edited_template_case("D:\\X\\*.*", "ZZZ     ZZZ");
     edited_template_case("D:\\X\\*.TXT", "???????????");
 
-    /* The DTA saved, its search drained, another started and the bytes put back */
-    dta_reuse_case("D:\\X\\*.*", "D:\\X\\SUBDIR\\*.*");
+    /* The DTA saved, its search drained, another started and the bytes put back. Four shapes:
+     * saved at once and another directory searched, saved at once and no other search, saved at
+     * once and the same directory searched again, and saved after two entries. */
+    dta_reuse_case("D:\\X\\*.*", "D:\\X\\SUBDIR\\*.*", 0);
+    dta_reuse_case("D:\\X\\*.*", "", 0);
+    dta_reuse_case("D:\\X\\*.*", "D:\\X\\*.*", 0);
+    dta_reuse_case("D:\\X\\*.*", "D:\\X\\SUBDIR\\*.*", 2);
+
+    /* The directory bit asked of 4301h on a file */
+    setattr_dirbit_case("D:\\X\\FOO.TXT");
     chain();
 
     line("end|lines=%d", g_lines);

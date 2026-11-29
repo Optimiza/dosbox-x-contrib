@@ -35,6 +35,7 @@ program sees when it does anything but run one search to its end. The code under
 | [`resprb.sh`](#resprbsh) | `resprb.c` | how much host memory a build keeps after a program repeats a child process, a change of the FPU's control word, or a search |
 | [`aliases.sh`](#aliasessh) | `aliases.c` | whether two entries of a folder share a short name, and whether each short name opens its own file |
 | [`longpath.sh`](#longpathsh) | none: shell commands | whether the emulator survives a host path, or a path inside a zip, longer than the arrays it builds paths in |
+| [`programs.sh`](#programssh) | the shell's `DELTREE` and `LOADROM` | whether a name holding a space reaches the file or the directory it names, or another one |
 | [`nodrive.sh`](#nodrivesh) | `nodrive.c`, then the shell's `LABEL`, `VOL`, `TREE`, `CD`, `IMGMAKE`, `COPY`, `DEL`, `TYPE`, `ATTRIB`, `TRUENAME`, `MD`, `RD`, `DIR` and `REN`, the `XCOPY` the shell runs, and `START` on Windows | whether the emulator survives a command on a drive that is not mounted, or with no drive behind the current one, and what it answers |
 | [`unit.sh`](#unitsh) | none: the emulator's own unit tests | how many of a build's unit tests ran and failed |
 | [`passfail.sh`](#passfailsh) | a program you hand it | how many checks of a self-testing DOS program pass on a build |
@@ -1362,6 +1363,25 @@ build, `2` usage, `3` INVALID.
   folder it removes on any build.
 - The mount case ends at MOUNT's refusal on a build that has the fix.
 - It does not say what the guest is told for a path that does not fit.
+
+## programs.sh
+
+**What it shows.** Whether a shell command that names a file or a directory holding a space reaches
+what it names, or another one: `DELTREE /Y C:\A B` deletes nothing and says so, `DELTREE /Y "C:\A B"`
+deletes it, and `LOADROM "C:\PROGRAM FILES"` reads no file where `LOADROM "C:\PROGRAM"` reads one.
+
+**How it is called.** Each line runs in an emulator start of its own, in a copy of a folder holding
+the directory `A B` and the files `PROGRAM` and `PROGRAM FILES`.
+
+```sh
+programs.sh <build A> <build B> <on|off>
+```
+
+**What it prints.** Each build's path, version line and report, then the verdict and the lines
+that differ.
+
+**Exit codes.** `0` alike, `1` different, `2` usage, `3` INVALID: a start collected nothing or did
+not reach its last line.
 
 ## nodrive.sh
 

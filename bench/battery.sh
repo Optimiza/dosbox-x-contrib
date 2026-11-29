@@ -21,7 +21,7 @@ usage: battery.sh [--real-dos] [--raw <directory>] [--only <group>]... <base> <b
   --only <group>     runs that group of cells and prints every other cell as "not run"; given
                      again, one more group. The groups:
                        selftest   the scripts' own tests
-                       answers    run, findlife, exact, drift, dtadump, patlist,
+                       answers    run, findlife, exact, drift, dtadump, patlist, programs,
                                   template, findpos, attrprobe, ties, enumstat, xcopy, xcomsim,
                                   passfail, unit
                        folders    run on the folders of styles dots, mix and wine
@@ -37,7 +37,7 @@ usage: battery.sh [--real-dos] [--raw <directory>] [--only <group>]... <base> <b
                                   DOS
 
 runs, in this order: the scripts' own tests, run.sh, memory.sh, fc.sh, findlife.sh, exact.sh,
-drift.sh, dirgone.sh, lfnren.sh, dtadump.sh, patlist.sh, template.sh, findpos.sh, dosans.sh, overlay.sh, attrprobe.sh, attrsem.sh, sidefx.sh, delete.sh,
+drift.sh, dirgone.sh, lfnren.sh, dtadump.sh, patlist.sh, programs.sh, template.sh, findpos.sh, dosans.sh, overlay.sh, attrprobe.sh, attrsem.sh, sidefx.sh, delete.sh,
 ties.sh, aliases.sh, enumstat.sh, xcopy.sh, xcomsim.sh, passfail.sh, unit.sh, when asked realdos.sh, and last junktest.sh and dirtest.sh
 (with their realdos.sh arms when asked), whose cells print "not run" unless the environment
 names the reporters' files.
@@ -1152,6 +1152,7 @@ cells_all() {
     cells_gone
     for lfn in on off; do cells_pair dtadump ALIKE "$lfn" "$lfn"; done
     for lfn in on off; do cells_pair patlist ALIKE "$lfn" "$lfn"; done
+    for lfn in on off; do cells_pair programs ALIKE "$lfn" "$lfn"; done
     for volume in $TEMPLATE_VOLUMES; do
         for lfn in on off; do cells_template "$volume" "$lfn"; done
     done
