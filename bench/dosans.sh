@@ -74,7 +74,7 @@ fi
 # keeps those and turns the long names into aliases. The source sits on C:, the run's copy of
 # $tmp/c; D: is mounted by conf_write and unmounted before the image takes its place.
 exact_tree "$tmp/fx" || invalid "could not make the volume's source folder"
-cp -R "$tmp/fx/." "$tmp/c/" || invalid "could not copy the source folder onto C:"
+tree_copy "$tmp/fx" "$tmp/c" || invalid "could not copy the source folder onto C:"
 mkdir -p "$tmp/dempty" || invalid "could not make D:'s folder"
 fat_reports() {
     local label binary

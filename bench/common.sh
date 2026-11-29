@@ -263,6 +263,18 @@ exact_tree() {
     fi
 }
 
+# tree_copy <src> <dst>: cp -R of a folder exact_tree made, the file named like an alias first.
+# A copy takes the names in the file system's order and not in exact_tree's, so where the file
+# system names the aliases, a long name arrives first, takes that name, and the real file has
+# nowhere to land.
+tree_copy() {
+    local src=$1 dst=$2
+    if [ -f "$src/X/ALPHAT~1.MID" ]; then
+        mkdir -p "$dst/X" && cp "$src/X/ALPHAT~1.MID" "$dst/X/" || return
+    fi
+    cp -R "$src/." "$dst/"
+}
+
 # dirgone_tree <dir>: the folder DIRGONE searches, <dir>/G, every name 8.3 so that any DOS can
 # hold it: five directories, each with its name in ID.TXT and a TWO.TXT.
 DIRGONE_DIRS="KEEP RD0 RD1 REN0 REN1"
@@ -610,7 +622,7 @@ emu_run() {
 guest_run() {
     local label=$1 binary=$2 d=$3 options=$4 output=$5 seconds=$6 run=$tmp/run-$1
     shift 6
-    if ! mkdir -p "$run" || ! cp -R "$tmp/c/." "$run/"; then invalid "could not make the run directory of $label"; fi
+    if ! mkdir -p "$run" || ! tree_copy "$tmp/c" "$run"; then invalid "could not make the run directory of $label"; fi
     conf_write "$run" "$d" "$options" "$@"
     emu_run "$label" "$binary" "$run" "$output" "$seconds" || invalid "$label did not run to its end"
     # shellcheck disable=SC2034  # read by the scripts
