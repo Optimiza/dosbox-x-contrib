@@ -25,6 +25,9 @@ drafted here for a pull request or a comment.
   and [pull request 6918, the label search](https://github.com/joncampbell123/dosbox-x/pull/6918),
   both merged into `main-ai`. `dircache-exact-name-mainai` keeps its two commits, which
   `dta-searches-mainai` also holds; it is the one offered branch that still has no pull request.
+- `upstream-findings-mainai` carries the five old defects the review of that work found, in
+  `IMGMOUNT`, the shell and the rename path: [pull request 6922](https://github.com/joncampbell123/dosbox-x/pull/6922),
+  open against `main-ai`.
 - Upstream `main-ai` holds the merges of
   [pull request 6877, "Answer INT 21h 4Eh and the label and root searches as MS-DOS does"](https://github.com/joncampbell123/dosbox-x/pull/6877)
   and [pull request 6878, "Answer a search on a CD image as MSCDEX does"](https://github.com/joncampbell123/dosbox-x/pull/6878).
