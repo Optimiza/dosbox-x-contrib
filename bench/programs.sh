@@ -17,6 +17,8 @@ files PROGRAM and "PROGRAM FILES", both one byte of text. The lines:
   deltree-two      DELTREE /Y C:\A B        then DIR C:\ /B
   deltree-quoted   DELTREE /Y "C:\A B"      then DIR C:\ /B
   deltree-list     DELTREE /Y C:\T1 C:\T2   then DIR C:\ /B
+  deltree-readonly DELTREE /Y C:\R          then DIR C:\ /B; R holds a read-only RO.TXT and a
+                                             writable ZZ.TXT, and the read-only one is scanned first
   loadrom-quoted   LOADROM "C:\PROGRAM FILES"
   loadrom-control  LOADROM "C:\PROGRAM"     its control: a name no packing reaches
 
@@ -53,17 +55,22 @@ lfn_parse "$lfn"
 need_tools
 
 run_begin programs
-mkdir -p "$tmp/c/A B" "$tmp/c/T1" "$tmp/c/T2" "$tmp/d" || invalid "could not make the run's folder"
+mkdir -p "$tmp/c/A B" "$tmp/c/T1" "$tmp/c/T2" "$tmp/c/R" "$tmp/d" || invalid "could not make the run's folder"
 # PROGRAM is larger than a ROM LOADROM would take, so a build that reaches it answers "too large"
 # where one that reaches PROGRAM FILES answers "not recognized": the two files cannot be confused.
 dd if=/dev/zero of="$tmp/c/PROGRAM" bs=40000 count=1 2>/dev/null || invalid "could not stage PROGRAM"
 printf 'q' > "$tmp/c/PROGRAM FILES" || invalid "could not stage PROGRAM FILES"
+# the read-only file is scanned first, so a build that takes the last entry's attributes misses it
+printf 'ro' > "$tmp/c/R/RO.TXT" || invalid "could not stage RO.TXT"
+printf 'rw' > "$tmp/c/R/ZZ.TXT" || invalid "could not stage ZZ.TXT"
+chmod 444 "$tmp/c/R/RO.TXT" || invalid "could not make RO.TXT read-only"
 build_a=$(whole "$build_a") build_b=$(whole "$build_b")
 
 # name|autoexec line that names what the line is about, or the line alone
 CASES='deltree-two|DELTREE /Y C:\A B
 deltree-quoted|DELTREE /Y "C:\A B"
 deltree-list|DELTREE /Y C:\T1 C:\T2
+deltree-readonly|DELTREE /Y C:\R
 loadrom-quoted|LOADROM "C:\PROGRAM FILES"
 loadrom-control|LOADROM "C:\PROGRAM"'
 

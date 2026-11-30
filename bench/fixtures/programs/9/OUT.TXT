@@ -1,9 +1,7 @@
 start
 line
-ROM file not accessible.
 A B
-T1
-T2
+R
 DOSBOX.LOG
 DOSBOX~1.ERR
 LAUNCHER.TXT

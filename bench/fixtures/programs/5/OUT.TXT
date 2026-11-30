@@ -1,7 +1,8 @@
 start
 line
-ROM file too large.
+ROM file not accessible.
 A B
+R
 T1
 T2
 DOSBOX.LOG

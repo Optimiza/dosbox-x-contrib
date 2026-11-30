@@ -1,7 +1,8 @@
 start
 line
-File not found - C:\A B
+ROM file too large.
 A B
+R
 T1
 T2
 DOSBOX.LOG

@@ -1,0 +1,15 @@
+# DELTREE over a read-only file, on the three DOS, 2026-11-30
+# What: a batch makes C:\T1 with RO.TXT (ATTRIB +R) and ZZ.TXT, runs DELTREE /Y on the directory
+#       and lists the root after. The read-only file is the one scanned first.
+# Host: macOS 26 on Apple silicon, each DOS booted from its own disk image inside DOSBox-X.
+# Exit: every emulator run answered 0.
+
+# MS-DOS 6.22, C:\T1: before RO.TXT and ZZ.TXT; DELTREE /Y C:\T1 says "Deleting C:	1...";
+#   after, the root holds neither T1 nor the file. The read-only bit was cleared and the file went.
+#
+# MS-DOS 7.10, the same batch: "Deleting C:\T1..."; after, no T1 in the root.
+#
+# FreeDOS 1.4, one level down (C:\W\T1) because its DELTREE stops at the root of a drive for
+#   its safety check: "==> Deleting "C:\W\T1" ..."; after, C:\W is empty.
+#
+# So all three clear the read-only attribute and delete; the emulator now does too.

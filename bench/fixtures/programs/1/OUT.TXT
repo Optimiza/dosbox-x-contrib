@@ -2,6 +2,7 @@ start
 line
 File not found - C:\A B
 A B
+R
 T1
 T2
 DOSBOX.LOG

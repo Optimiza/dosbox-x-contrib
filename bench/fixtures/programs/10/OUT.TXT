@@ -1,6 +1,5 @@
 start
 line
-ROM file too large.
 A B
 T1
 T2
