@@ -17,6 +17,23 @@ Three decisions are taken today: merge upstream `main-ai` into `scry` rather tha
 things in order, each with the check that closes it. The record of the work itself stays in the
 bench repository (`/Users/marcos/Code/dosbox-x-dircache`), where this plan is copied on the way out.
 
+**Outcome (2026-11-30).** Done in one session.
+
+- The bench: the front page names both pull requests as merged, each page opens with its merge,
+  the plan of the work moved to `done/`, the prose gate and the three self-tests are green.
+- The board: [#10](https://github.com/Optimiza/dosbox-x-contrib/issues/10),
+  [#35](https://github.com/Optimiza/dosbox-x-contrib/issues/35) and
+  [#36](https://github.com/Optimiza/dosbox-x-contrib/issues/36) are Done with their record;
+  #37 carries the measurement that makes it a declared limitation.
+- Our DOSBox-X: the fork's `main-ai` was fast-forwarded to upstream's `9c531d9b8`; `scry` merged
+  upstream `main-ai` in one commit (`cf491de01`), built with the debugger
+  (`./configure --enable-debug=heavy --enable-sdl2`, 116 unit tests passed), and a headless MCP
+  session started, mounted a folder, stopped and closed on the rebuilt binary; local `master`
+  fast-forwarded too. The presence worktree is retired, its history is in `scry`.
+- Cleanup: nine merged local branches deleted, the two merged branches deleted on the fork, four
+  worktrees and a run folder removed, the Alienware's build store pruned to the two the records
+  name, its bundles and scratch leftovers removed.
+
 ## 1. Record what merged (bench repository)
 
 - `README.md`: rows 16 and 17 of the subjects table say "drafted and not opened"; they become the
