@@ -1,17 +1,20 @@
 # battery.sh, whole, Windows 11 x64, 2026-11-30
-# base: upstream main-ai 9c531d9b8; build: upstream-findings-mainai 4f4328be6, the three fixes of
-#   cards 41, 42 and 43
-# 200 cells: 96 ran, 49 ALIKE, 18 IDENTICAL, 0 DIFFERENT, 1 INVALID (ties: no two entries share a
+# base: upstream main-ai 9c531d9b8; build: upstream-findings-mainai 70e7036d9, the five fixes of
+#   cards 41 to 45
+# 200 cells: 96 ran, 47 ALIKE, 18 IDENTICAL, 2 DIFFERENT, 1 INVALID (ties: no two entries share a
 #   short name on this host), 36 not run (34 self-tests, which play captured runs through the
 #   launcher of the other hosts, and the 2 dots folders, whose names Windows takes off)
+# The two DIFFERENT are the programs cell with long names on and off: its new deltree-readonly case
+# is the fix. The unit-test cell passes on both builds, 68 tests and no failure.
 # env: DIRCACHE_REAL_FOLDER the folder named fx, DIRCACHE_REAL_FILE F0000001.TXT,
 #   DIRCACHE_REGRESSION the two regression programs of pull request 6831, DIRCACHE_PREBUILT the
 #   guest programs built on the Mac, reporters brought by fetch-reporters.sh
-# bench: dosbox-x-contrib 706dbd9
+# bench: dosbox-x-contrib a6488a7
 
+battery.sh: the lock of a battery that is gone (pid 601) is taken: %USERPROFILE%/.local/state/dosbox-x-dircache/battery.lock
 battery.sh: host: windows
-battery.sh: base: %USERPROFILE%/.local/state/dosbox-x-builds/mainai-9c531d9b8/dosbox-x.exe sha256=e47e44657461c2eefd363e373e8c64a0c5eae1edb8625332757578dbe310ebbb
-battery.sh: build: %USERPROFILE%/.local/state/dosbox-x-builds/findings-4f4328be6/dosbox-x.exe sha256=4a3dc2a66365fbb7fb41af83f96398ae787b3c2b8169bcbc600aee56a3463049
+battery.sh: base: %USERPROFILE%/.local/state/dosbox-x-builds/mainai-9c531d9b8/dosbox-x.exe sha256=e740a8824936991e42d238db2cb82460e508a26bbdc80f81c2e10c227bd8b9d3
+battery.sh: build: %USERPROFILE%/.local/state/dosbox-x-builds/findings-70e7036d9/dosbox-x.exe sha256=b44fe926b9a1d919526329dee7bc6299016605bd43954da7a84e562f25fad0b6
 battery.sh: side by side: up to 16 calls in 33418444 kB of 66836888; groups: selftest answers folders gone dosans overlay attrsem delete aliases memory realdos reporters
 cell|selftest run.test.sh|-|not run|it plays captured runs through a stand-in for launch.sh, the launcher of the other hosts
 cell|selftest memory.test.sh|-|not run|it plays captured runs through a stand-in for launch.sh, the launcher of the other hosts
@@ -67,62 +70,62 @@ cell|run synthetic:10240:mix base:build|on|IDENTICAL|entries=10240 A(4e=10242 lf
 cell|run synthetic:10240:mix base:build|off|IDENTICAL|entries=10240 A(4e=10242 lfn=0 look=5) B(4e=10242 lfn=0 look=5)
 cell|run synthetic:120:wine base:build|on|IDENTICAL|entries=120 A(4e=122 lfn=122 look=10) B(4e=122 lfn=122 look=10)
 cell|run synthetic:120:wine base:build|off|IDENTICAL|entries=120 A(4e=122 lfn=0 look=5) B(4e=122 lfn=0 look=5)
-cell|memory synthetic:50000:long a 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222636
-cell|memory synthetic:50000:long a 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222048
-cell|memory synthetic:50000:long a 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222228
-cell|memory synthetic:50000:long a 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222336
-cell|memory synthetic:50000:long d 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222520
-cell|memory synthetic:50000:long d 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222420
-cell|memory synthetic:50000:long d 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222340
-cell|memory synthetic:50000:long d 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222336
-cell|memory synthetic:50000:long f 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222448
-cell|memory synthetic:50000:long f 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222432
-cell|memory synthetic:50000:long f 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222504
-cell|memory synthetic:50000:long f 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222340
-cell|memory synthetic:50000:long r 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222228
-cell|memory synthetic:50000:long r 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222492
-cell|memory synthetic:50000:long r 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222540
-cell|memory synthetic:50000:long r 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222452
-cell|memory real a 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=190020
-cell|memory real a 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189880
-cell|memory real a 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=190020
-cell|memory real a 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189856
-cell|memory real d 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189852
-cell|memory real d 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189832
-cell|memory real d 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=190036
-cell|memory real d 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=190000
-cell|memory real f 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189912
-cell|memory real f 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189864
-cell|memory real f 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189912
-cell|memory real f 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189924
-cell|memory real r 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=190052
-cell|memory real r 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189900
-cell|memory real r 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189968
-cell|memory real r 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189840
-cell|memory synthetic:50000:83 d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222372
-cell|memory synthetic:50000:83 d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222116
-cell|memory synthetic:50000:83 d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222476
-cell|memory synthetic:50000:83 d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222296
+cell|memory synthetic:50000:long a 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222176
+cell|memory synthetic:50000:long a 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222204
+cell|memory synthetic:50000:long a 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222108
+cell|memory synthetic:50000:long a 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222016
+cell|memory synthetic:50000:long d 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=221984
+cell|memory synthetic:50000:long d 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222176
+cell|memory synthetic:50000:long d 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222332
+cell|memory synthetic:50000:long d 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222008
+cell|memory synthetic:50000:long f 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222156
+cell|memory synthetic:50000:long f 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222108
+cell|memory synthetic:50000:long f 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222188
+cell|memory synthetic:50000:long f 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222244
+cell|memory synthetic:50000:long r 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222196
+cell|memory synthetic:50000:long r 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222204
+cell|memory synthetic:50000:long r 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222412
+cell|memory synthetic:50000:long r 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222072
+cell|memory real a 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189752
+cell|memory real a 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189688
+cell|memory real a 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189804
+cell|memory real a 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189708
+cell|memory real d 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=190008
+cell|memory real d 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189936
+cell|memory real d 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=190084
+cell|memory real d 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=190164
+cell|memory real f 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189928
+cell|memory real f 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=190044
+cell|memory real f 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189688
+cell|memory real f 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189784
+cell|memory real r 1 base|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189772
+cell|memory real r 1 build|on|ran|entries=2000 ok=1 slots_full=0 held_private_kb=189848
+cell|memory real r 20 base|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189780
+cell|memory real r 20 build|on|ran|entries=2000 ok=20 slots_full=0 held_private_kb=189760
+cell|memory synthetic:50000:83 d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222208
+cell|memory synthetic:50000:83 d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222072
+cell|memory synthetic:50000:83 d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222052
+cell|memory synthetic:50000:83 d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222568
 cell|memory synthetic:50000:83 c 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222368
-cell|memory synthetic:50000:83 c 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222244
-cell|memory synthetic:50000:83 c 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222516
-cell|memory synthetic:50000:83 c 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222088
-cell|memory synthetic:50000:83 *.* d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=254184
-cell|memory synthetic:50000:83 *.* d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=254104
-cell|memory synthetic:50000:83 *.* d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=510264
-cell|memory synthetic:50000:83 *.* d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=510116
-cell|memory synthetic:100:long a 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188672
-cell|memory synthetic:100:long a 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188828
-cell|memory synthetic:100:long v 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188900
-cell|memory synthetic:100:long v 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188752
-cell|memory synthetic:1835:83 e 1 base|off|ran|entries=1835 ok=1 slots_full=0 held_private_kb=189828
-cell|memory synthetic:1835:83 e 1 build|off|ran|entries=1835 ok=1 slots_full=0 held_private_kb=189956
-cell|memory synthetic:1835:83 e 1835 base|off|ran|entries=1835 ok=1835 slots_full=0 held_private_kb=190212
-cell|memory synthetic:1835:83 e 1835 build|off|ran|entries=1835 ok=1835 slots_full=0 held_private_kb=190224
-cell|fc 700 1 base|off|ran|entries=703 compared=1 slots_full=0 peak_ws_kb=168176 held_private_kb=189160
-cell|fc 700 1 build|off|ran|entries=703 compared=1 slots_full=0 peak_ws_kb=168080 held_private_kb=188988
-cell|fc 700 300 base|off|ran|entries=703 compared=300 slots_full=0 peak_ws_kb=175308 held_private_kb=189428
-cell|fc 700 300 build|off|ran|entries=703 compared=300 slots_full=0 peak_ws_kb=175156 held_private_kb=189168
+cell|memory synthetic:50000:83 c 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=222372
+cell|memory synthetic:50000:83 c 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222440
+cell|memory synthetic:50000:83 c 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=222380
+cell|memory synthetic:50000:83 *.* d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=254008
+cell|memory synthetic:50000:83 *.* d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_private_kb=254088
+cell|memory synthetic:50000:83 *.* d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=510488
+cell|memory synthetic:50000:83 *.* d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_private_kb=510488
+cell|memory synthetic:100:long a 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188480
+cell|memory synthetic:100:long a 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188644
+cell|memory synthetic:100:long v 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188664
+cell|memory synthetic:100:long v 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_private_kb=188672
+cell|memory synthetic:1835:83 e 1 base|off|ran|entries=1835 ok=1 slots_full=0 held_private_kb=189584
+cell|memory synthetic:1835:83 e 1 build|off|ran|entries=1835 ok=1 slots_full=0 held_private_kb=189716
+cell|memory synthetic:1835:83 e 1835 base|off|ran|entries=1835 ok=1835 slots_full=0 held_private_kb=190792
+cell|memory synthetic:1835:83 e 1835 build|off|ran|entries=1835 ok=1835 slots_full=0 held_private_kb=189840
+cell|fc 700 1 base|off|ran|entries=703 compared=1 slots_full=0 peak_ws_kb=167412 held_private_kb=188988
+cell|fc 700 1 build|off|ran|entries=703 compared=1 slots_full=0 peak_ws_kb=167284 held_private_kb=188768
+cell|fc 700 300 base|off|ran|entries=703 compared=300 slots_full=0 peak_ws_kb=174440 held_private_kb=188988
+cell|fc 700 300 build|off|ran|entries=703 compared=300 slots_full=0 peak_ws_kb=174412 held_private_kb=188928
 cell|findlife base:build|on|ALIKE|A(cases=24 ok=23 differs=1 not_judged=0) B(cases=24 ok=23 differs=1 not_judged=0)
 cell|findlife base:build|off|ALIKE|A(cases=24 ok=17 differs=0 not_judged=7) B(cases=24 ok=17 differs=0 not_judged=7)
 cell|exact base:build|on|ALIKE|basic=ALIKE:362 life=ALIKE:9 shell=ALIKE:69 tree=ALIKE:20 drift=ALIKE:7
@@ -136,8 +139,8 @@ cell|dtadump base:build|on|ALIKE|A(template=a149391ec426 untouched=7/7 resumed=6
 cell|dtadump base:build|off|ALIKE|A(template=8044d2aed1bc untouched=7/7 resumed=6/6 fcb=ffbc8081f0eb) B(template=8044d2aed1bc untouched=7/7 resumed=6/6 fcb=ffbc8081f0eb)
 cell|patlist base:build|on|ALIKE|patterns=15 sha256=53e1ec3222d2/53e1ec3222d2
 cell|patlist base:build|off|ALIKE|patterns=15 sha256=f799ee243c65/f799ee243c65
-cell|programs base:build|on|ALIKE|lines=5 sha256=4e7341e5b4ca/4e7341e5b4ca
-cell|programs base:build|off|ALIKE|lines=5 sha256=a1b281884105/a1b281884105
+cell|programs base:build|on|DIFFERENT|lines=6 sha256=e697d76e9bc4/d9ef637a4b45 differing_lines=1
+cell|programs base:build|off|DIFFERENT|lines=6 sha256=d4508c38e585/ba1eab9c9cab differing_lines=1
 cell|template fat base:build|on|ALIKE|lines=38 sha256=461bf0242c0b/461bf0242c0b
 cell|template fat base:build|off|ALIKE|lines=38 sha256=99e5d652d126/99e5d652d126
 cell|template host base:build|on|ALIKE|lines=37 sha256=d8ae97f582f2/d8ae97f582f2
@@ -165,10 +168,10 @@ cell|attrprobe base:build|off|ALIKE|cases=8 sha256=4f638266bd6e/4f638266bd6e
 cell|attrsem base:build|on|ALIKE|lines=32 shell=55 sha256=5bbc318c4907/5bbc318c4907
 cell|attrsem base:build|off|ALIKE|lines=32 shell=55 sha256=5bbc318c4907/5bbc318c4907
 cell|sidefx rescan base:build|off|ALIKE|lines=27 sha256=e4d5b0b6a291/e4d5b0b6a291
-cell|sidefx label base:build|off|ALIKE|lines=6 sha256=e27b8903f743/e27b8903f743
+cell|sidefx label base:build|off|ALIKE|lines=6 sha256=3d7f6fd14e72/3d7f6fd14e72
 cell|delete base:build|on|ALIKE|lines=167 sha256=b08b15eb37da/b08b15eb37da A(S=0 L=0 W=0 A=10 P=6 C=10 R=9) B(S=0 L=0 W=0 A=10 P=6 C=10 R=9)
 cell|delete base:build|off|ALIKE|lines=158 sha256=e74da93b22b0/e74da93b22b0 A(S=0 L=0 W=8 A=9 P=6 C=9 R=7) B(S=0 L=0 W=8 A=9 P=6 C=9 R=7)
-cell|ties base:build|on|INVALID|exit=3 ties.sh: INVALID: no two entries share a short name on this host (ties=0): nothing to compare; the run is kept in /tmp/dircache-ties.oPJ5iA
+cell|ties base:build|on|INVALID|exit=3 ties.sh: INVALID: no two entries share a short name on this host (ties=0): nothing to compare; the run is kept in /tmp/dircache-ties.23H2qc
 cell|aliases cases base|on|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0 listed_with_another_size=0 name_opens_another_file=0 long_name_opens_another_file=0
 cell|aliases cases build|on|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0 listed_with_another_size=0 name_opens_another_file=0 long_name_opens_another_file=0
 cell|aliases cases base|off|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0
@@ -205,13 +208,13 @@ cell|passfail LFNTEST synthetic:10000:long base|on|ran|sha256=00bd914ce648 entri
 cell|passfail LFNTEST synthetic:10000:long build|on|ran|sha256=00bd914ce648 entries=10000 pass=10 fail=0 exit=0
 cell|unit base|-|ran|tests=68 failures=0 errors=0 disabled=0
 cell|unit build|-|ran|tests=68 failures=0 errors=0 disabled=0
-cell|junktest 300 base|off|ran|entries=6 junk=0 counted=300 done=1 slots_full=0 out_of_range=0 peak_ws_kb=174888 held_private_kb=188912
-cell|junktest 300 build|off|ran|entries=6 junk=0 counted=300 done=1 slots_full=0 out_of_range=0 peak_ws_kb=174748 held_private_kb=188768
-cell|junktest 300 JUNK base|off|ran|entries=706 junk=700 counted=300 done=2 slots_full=0 out_of_range=0 peak_ws_kb=175304 held_private_kb=189340
-cell|junktest 300 JUNK build|off|ran|entries=706 junk=700 counted=300 done=2 slots_full=0 out_of_range=0 peak_ws_kb=175332 held_private_kb=189328
-cell|junktest 300 JUNK 300 base|off|ran|entries=706 junk=700 counted=600 done=3 slots_full=0 out_of_range=0 peak_ws_kb=175480 held_private_kb=189472
-cell|junktest 300 JUNK 300 build|off|ran|entries=706 junk=700 counted=600 done=3 slots_full=0 out_of_range=0 peak_ws_kb=175328 held_private_kb=189400
-cell|dirtest base|off|ran|files=1835 calls_4f=1835 calls_4e=1865 slots_full=0 out_of_range=0 peak_ws_kb=176232 held_private_kb=191792
-cell|dirtest build|off|ran|files=1835 calls_4f=1835 calls_4e=1865 slots_full=0 out_of_range=0 peak_ws_kb=176144 held_private_kb=191708
+cell|junktest 300 base|off|ran|entries=6 junk=0 counted=300 done=1 slots_full=0 out_of_range=0 peak_ws_kb=173948 held_private_kb=188416
+cell|junktest 300 build|off|ran|entries=6 junk=0 counted=300 done=1 slots_full=0 out_of_range=0 peak_ws_kb=173904 held_private_kb=188792
+cell|junktest 300 JUNK base|off|ran|entries=706 junk=700 counted=300 done=2 slots_full=0 out_of_range=0 peak_ws_kb=174608 held_private_kb=189248
+cell|junktest 300 JUNK build|off|ran|entries=706 junk=700 counted=300 done=2 slots_full=0 out_of_range=0 peak_ws_kb=174564 held_private_kb=189140
+cell|junktest 300 JUNK 300 base|off|ran|entries=706 junk=700 counted=600 done=3 slots_full=0 out_of_range=0 peak_ws_kb=174404 held_private_kb=189164
+cell|junktest 300 JUNK 300 build|off|ran|entries=706 junk=700 counted=600 done=3 slots_full=0 out_of_range=0 peak_ws_kb=174612 held_private_kb=189416
+cell|dirtest base|off|ran|files=1835 calls_4f=1835 calls_4e=1865 slots_full=0 out_of_range=0 peak_ws_kb=175488 held_private_kb=191556
+cell|dirtest build|off|ran|files=1835 calls_4f=1835 calls_4e=1865 slots_full=0 out_of_range=0 peak_ws_kb=175680 held_private_kb=191812
 battery.sh: 200 cells, 1 INVALID, 36 not run
 EXIT=3 
