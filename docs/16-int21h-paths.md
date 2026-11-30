@@ -1,5 +1,8 @@
 # 16. The INT 21h path calls answer as MS-DOS does
 
+[Pull request 6917, "INT 21h: read a path as MS-DOS 6.22 and 7.10 read it"](https://github.com/joncampbell123/dosbox-x/pull/6917) merged into
+`main-ai` as `9fd122ac`.
+
 The DOS calls that take a path now read it as MS-DOS 6.22 and 7.10 read it. This page records what
 each call answered before and after. The referee is each DOS booted inside DOSBox-X from its own
 disk image, running the same small program the emulator runs.

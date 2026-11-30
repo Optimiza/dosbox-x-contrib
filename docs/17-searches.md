@@ -1,5 +1,8 @@
 # 17. A search for the volume label releases the slot it takes
 
+[Pull request 6918, "INT 21h: release the search a 4Eh for the volume label keeps"](https://github.com/joncampbell123/dosbox-x/pull/6918) merged into
+`main-ai` as `c0a30c7d`.
+
 A program that asks for a volume label with `4Eh` and repeats it fills the emulator's table of live
 searches, and the table finally refuses every search. This page records what was wrong, what the
 fix changes, and what else was measured around it.
@@ -32,7 +35,7 @@ read from outside.
 | the branch, after the fix | 0 | `ok=20000` |
 
 Source: `memory.sh <build> synthetic:100:83 off w 20000`, and the runs are written down in
-[the plan](../.claude/plans/2026-11-28-int21h.md).
+[the plan](../.claude/plans/done/2026-11-28-int21h.md).
 
 ## What a program can notice
 

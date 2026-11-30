@@ -20,11 +20,11 @@ drafted here for a pull request or a comment.
 - The emulator branches belong to the fork `Optimiza/dosbox-x`. The three branches merged
   upstream (`dircache-create-delete-mainai`, `dos-answers-path-mainai` and `dos-answers-cd-mainai`) are
   removed from it.
-- `dta-searches-mainai` and `unmounted-drive-mainai` are merged and still on the fork. The
-  branches kept there are `dircache-exact-name-mainai`, whose two commits stand in
-  `dta-searches-mainai` now, and the two this work offers: `dircache-dos-paths`, the INT 21h path
-  calls, and `dircache-searches`, the search family. Both are pushed; their pull requests are
-  drafted in their pages and opened only on the owner's word.
+- `dta-searches-mainai` and `unmounted-drive-mainai` are merged, and so are the INT 21h branches,
+  `dircache-dos-paths` and `dircache-searches`: [pull request 6917, the path calls](https://github.com/joncampbell123/dosbox-x/pull/6917)
+  and [pull request 6918, the label search](https://github.com/joncampbell123/dosbox-x/pull/6918),
+  both merged into `main-ai`. `dircache-exact-name-mainai` keeps its two commits, which
+  `dta-searches-mainai` also holds; it is the one offered branch that still has no pull request.
 - Upstream `main-ai` holds the merges of
   [pull request 6877, "Answer INT 21h 4Eh and the label and root searches as MS-DOS does"](https://github.com/joncampbell123/dosbox-x/pull/6877)
   and [pull request 6878, "Answer a search on a CD image as MSCDEX does"](https://github.com/joncampbell123/dosbox-x/pull/6878).
@@ -35,7 +35,7 @@ drafted here for a pull request or a comment.
   [pull request 6901, "End the program on a divide error, as MS-DOS does, instead of looping forever"](https://github.com/joncampbell123/dosbox-x/pull/6901),
   merged as `15a4e534a`; `unmounted-xcopy-mainai` is merged and still on the fork.
 - No pull request of ours is open upstream. The draft 6776 was closed unmerged, by our own
-  choice.
+  choice, and the two of this work are merged.
 - Subjects 1 and 4 and the label slot of subject 2 were merged in
   [pull request 6889](https://github.com/joncampbell123/dosbox-x/pull/6889), subject 13 in
   [pull request 6887](https://github.com/joncampbell123/dosbox-x/pull/6887), subject 14 in
