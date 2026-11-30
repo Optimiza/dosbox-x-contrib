@@ -1,0 +1,217 @@
+# battery.sh, whole, macOS 26 on Apple silicon, 2026-11-30
+# base: scry cf491de01 (upstream main-ai 9c531d9b8 with the debugger and the presence layer);
+#   build: upstream-findings-mainai 4f4328be6, the three fixes of cards 41, 42 and 43
+# 200 cells: 130 ran, 48 ALIKE, 20 IDENTICAL, 0 DIFFERENT, 1 INVALID (ties: no two entries share
+#   a short name on this case-sensitive host), 1 not run (sidefx label: only a Windows build lets
+#   the host's volume label overwrite the guest's)
+# env: DIRCACHE_REAL_FOLDER the music library (169457 files), DIRCACHE_REAL_FILE _CLASSIC.MID,
+#   DIRCACHE_REGRESSION the two regression programs of pull request 6831, reporters brought by
+#   fetch-reporters.sh into ~/.local/state/dircache-reporters
+# bench: dosbox-x-contrib 706dbd9
+
+battery.sh: host: unix
+battery.sh: base: ~/.local/state/dosbox-x-builds/scry/dosbox-x sha256=e72fb1c2593f1694ea87243fdd8b7f770f93e7e173b5e66a590b519f580c66bb
+battery.sh: build: ~/Code/dosbox-x/.claude/worktrees/findings/src/dosbox-x sha256=9894a6aa7d2358eaf0c4655f8b104dc9c61b3bd1a72524a5483b651ce61b3531
+battery.sh: side by side: up to 5 calls in 8388608 kB of 16777216; groups: selftest answers folders gone dosans overlay attrsem delete aliases memory realdos reporters
+cell|selftest run.test.sh|-|ran|cases=26 failed=0
+cell|selftest memory.test.sh|-|ran|cases=13 failed=0
+cell|selftest fc.test.sh|-|ran|cases=12 failed=0
+cell|selftest findlife.test.sh|-|ran|cases=14 failed=0
+cell|selftest exact.test.sh|-|ran|cases=10 failed=0
+cell|selftest drift.test.sh|-|ran|cases=15 failed=0
+cell|selftest dirgone.test.sh|-|ran|cases=12 failed=0
+cell|selftest lfnren.test.sh|-|ran|cases=10 failed=0
+cell|selftest dtadump.test.sh|-|ran|cases=17 failed=0
+cell|selftest patlist.test.sh|-|ran|cases=9 failed=0
+cell|selftest template.test.sh|-|ran|cases=25 failed=0
+cell|selftest findpos.test.sh|-|ran|cases=11 failed=0
+cell|selftest dosans.test.sh|-|ran|cases=19 failed=0
+cell|selftest overlay.test.sh|-|ran|cases=16 failed=0
+cell|selftest attrprobe.test.sh|-|ran|cases=11 failed=0
+cell|selftest attrsem.test.sh|-|ran|cases=13 failed=0
+cell|selftest sidefx.test.sh|-|ran|cases=13 failed=0
+cell|selftest attrcost.test.sh|-|ran|cases=16 failed=0
+cell|selftest resprb.test.sh|-|ran|cases=14 failed=0
+cell|selftest delete.test.sh|-|ran|cases=32 failed=0
+cell|selftest aliases.test.sh|-|ran|cases=26 failed=0
+cell|selftest ties.test.sh|-|ran|cases=5 failed=0
+cell|selftest enumstat.test.sh|-|ran|cases=6 failed=0
+cell|selftest xcopy.test.sh|-|ran|cases=7 failed=0
+cell|selftest xcomsim.test.sh|-|ran|cases=20 failed=0
+cell|selftest passfail.test.sh|-|ran|cases=10 failed=0
+cell|selftest unit.test.sh|-|ran|cases=9 failed=0
+cell|selftest realdos.test.sh|-|ran|cases=85 failed=0
+cell|selftest junktest.test.sh|-|ran|cases=13 failed=0
+cell|selftest dirtest.test.sh|-|ran|cases=21 failed=0
+cell|selftest p5time.test.sh|-|ran|cases=12 failed=0
+cell|selftest p5rep.test.sh|-|ran|cases=12 failed=0
+cell|selftest judge.test.sh|-|ran|cases=7 failed=0
+cell|selftest batch.test.sh|-|ran|cases=11 failed=0
+cell|run synthetic:1000:83 base:build|on|IDENTICAL|entries=1000 A(4e=1002 lfn=1002 look=10) B(4e=1002 lfn=1002 look=10)
+cell|run synthetic:1000:83 base:build|off|IDENTICAL|entries=1000 A(4e=1002 lfn=0 look=5) B(4e=1002 lfn=0 look=5)
+cell|run synthetic:1000:long base:build|on|IDENTICAL|entries=1000 A(4e=1002 lfn=1002 look=10) B(4e=1002 lfn=1002 look=10)
+cell|run synthetic:1000:long base:build|off|IDENTICAL|entries=1000 A(4e=1002 lfn=0 look=5) B(4e=1002 lfn=0 look=5)
+cell|run synthetic:10000:83 base:build|on|IDENTICAL|entries=10000 A(4e=10002 lfn=10002 look=10) B(4e=10002 lfn=10002 look=10)
+cell|run synthetic:10000:83 base:build|off|IDENTICAL|entries=10000 A(4e=10002 lfn=0 look=5) B(4e=10002 lfn=0 look=5)
+cell|run synthetic:10000:long base:build|on|IDENTICAL|entries=10000 A(4e=10002 lfn=10002 look=10) B(4e=10002 lfn=10002 look=10)
+cell|run synthetic:10000:long base:build|off|IDENTICAL|entries=10000 A(4e=10002 lfn=0 look=5) B(4e=10002 lfn=0 look=5)
+cell|run synthetic:50000:83 base:build|on|IDENTICAL|entries=50000 A(4e=50002 lfn=50002 look=10) B(4e=50002 lfn=50002 look=10)
+cell|run synthetic:50000:83 base:build|off|IDENTICAL|entries=50000 A(4e=50002 lfn=0 look=5) B(4e=50002 lfn=0 look=5)
+cell|run synthetic:50000:long base:build|on|IDENTICAL|entries=50000 A(4e=50002 lfn=50002 look=10) B(4e=50002 lfn=50002 look=10)
+cell|run synthetic:50000:long base:build|off|IDENTICAL|entries=50000 A(4e=50002 lfn=0 look=5) B(4e=50002 lfn=0 look=5)
+cell|run real base:build|on|IDENTICAL|entries=169457 A(4e=169113 lfn=169113 look=10) B(4e=169113 lfn=169113 look=10)
+cell|run real base:build|off|IDENTICAL|entries=169457 A(4e=169113 lfn=0 look=5) B(4e=169113 lfn=0 look=5)
+cell|run synthetic:432:dots base:build|on|IDENTICAL|entries=432 A(4e=434 lfn=434 look=10) B(4e=434 lfn=434 look=10)
+cell|run synthetic:432:dots base:build|off|IDENTICAL|entries=432 A(4e=434 lfn=0 look=5) B(4e=434 lfn=0 look=5)
+cell|run synthetic:10240:mix base:build|on|IDENTICAL|entries=10240 A(4e=10242 lfn=10242 look=10) B(4e=10242 lfn=10242 look=10)
+cell|run synthetic:10240:mix base:build|off|IDENTICAL|entries=10240 A(4e=10242 lfn=0 look=5) B(4e=10242 lfn=0 look=5)
+cell|run synthetic:120:wine base:build|on|IDENTICAL|entries=120 A(4e=122 lfn=122 look=10) B(4e=122 lfn=122 look=10)
+cell|run synthetic:120:wine base:build|off|IDENTICAL|entries=120 A(4e=122 lfn=0 look=5) B(4e=122 lfn=0 look=5)
+cell|memory synthetic:50000:long a 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=203072
+cell|memory synthetic:50000:long a 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200032
+cell|memory synthetic:50000:long a 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=203056
+cell|memory synthetic:50000:long a 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=200400
+cell|memory synthetic:50000:long d 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=202944
+cell|memory synthetic:50000:long d 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=199968
+cell|memory synthetic:50000:long d 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=204992
+cell|memory synthetic:50000:long d 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=199968
+cell|memory synthetic:50000:long f 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=203056
+cell|memory synthetic:50000:long f 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200336
+cell|memory synthetic:50000:long f 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=202608
+cell|memory synthetic:50000:long f 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=201072
+cell|memory synthetic:50000:long r 1 base|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=202992
+cell|memory synthetic:50000:long r 1 build|on|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200336
+cell|memory synthetic:50000:long r 20 base|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=203024
+cell|memory synthetic:50000:long r 20 build|on|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=200464
+cell|memory real a 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=289409
+cell|memory real a 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=288081
+cell|memory real a 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=289505
+cell|memory real a 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286849
+cell|memory real d 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=289505
+cell|memory real d 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=286961
+cell|memory real d 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=289440
+cell|memory real d 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286865
+cell|memory real f 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=289409
+cell|memory real f 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=286993
+cell|memory real f 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=289489
+cell|memory real f 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=286929
+cell|memory real r 1 base|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=290945
+cell|memory real r 1 build|on|ran|entries=169457 ok=1 slots_full=0 held_footprint_kb=288704
+cell|memory real r 20 base|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=290033
+cell|memory real r 20 build|on|ran|entries=169457 ok=20 slots_full=0 held_footprint_kb=287681
+cell|memory synthetic:50000:83 d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=204592
+cell|memory synthetic:50000:83 d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200352
+cell|memory synthetic:50000:83 d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=202848
+cell|memory synthetic:50000:83 d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=199200
+cell|memory synthetic:50000:83 c 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=202640
+cell|memory synthetic:50000:83 c 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=200992
+cell|memory synthetic:50000:83 c 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=204688
+cell|memory synthetic:50000:83 c 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=201600
+cell|memory synthetic:50000:83 *.* d 1 base|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=234768
+cell|memory synthetic:50000:83 *.* d 1 build|off|ran|entries=50000 ok=1 slots_full=0 held_footprint_kb=231456
+cell|memory synthetic:50000:83 *.* d 20 base|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=477025
+cell|memory synthetic:50000:83 *.* d 20 build|off|ran|entries=50000 ok=20 slots_full=0 held_footprint_kb=474833
+cell|memory synthetic:100:long a 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=167840
+cell|memory synthetic:100:long a 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=165248
+cell|memory synthetic:100:long v 20000 base|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=167712
+cell|memory synthetic:100:long v 20000 build|on|ran|entries=100 ok=20000 slots_full=0 held_footprint_kb=165024
+cell|memory synthetic:1835:83 e 1 base|off|ran|entries=1835 ok=1 slots_full=0 held_footprint_kb=170272
+cell|memory synthetic:1835:83 e 1 build|off|ran|entries=1835 ok=1 slots_full=0 held_footprint_kb=167440
+cell|memory synthetic:1835:83 e 1835 base|off|ran|entries=1835 ok=1835 slots_full=0 held_footprint_kb=171472
+cell|memory synthetic:1835:83 e 1835 build|off|ran|entries=1835 ok=1835 slots_full=0 held_footprint_kb=167616
+cell|fc 700 1 base|off|ran|entries=703 compared=1 slots_full=0 peak_rss_kb=208160 held_footprint_kb=168416
+cell|fc 700 1 build|off|ran|entries=703 compared=1 slots_full=0 peak_rss_kb=205520 held_footprint_kb=165920
+cell|fc 700 300 base|off|ran|entries=703 compared=300 slots_full=0 peak_rss_kb=222800 held_footprint_kb=183040
+cell|fc 700 300 build|off|ran|entries=703 compared=300 slots_full=0 peak_rss_kb=220160 held_footprint_kb=180544
+cell|findlife base:build|on|ALIKE|A(cases=24 ok=23 differs=1 not_judged=0) B(cases=24 ok=23 differs=1 not_judged=0)
+cell|findlife base:build|off|ALIKE|A(cases=24 ok=17 differs=0 not_judged=7) B(cases=24 ok=17 differs=0 not_judged=7)
+cell|exact base:build|on|ALIKE|basic=ALIKE:362 life=ALIKE:9 shell=ALIKE:69 tree=ALIKE:20 drift=ALIKE:7
+cell|exact base:build|off|ALIKE|basic=ALIKE:362 life=ALIKE:9 shell=ALIKE:67 tree=ALIKE:20 drift=ALIKE:7
+cell|drift base:build|on|ALIKE|cases=34 sha256=75fe5410f88d/75fe5410f88d
+cell|drift base:build|off|ALIKE|cases=34 sha256=a0d482cad27e/a0d482cad27e
+cell|dirgone base:build|on|ALIKE|cases=11 sha256=a258698d6548/a258698d6548
+cell|dirgone base:build|off|ALIKE|cases=11 sha256=a258698d6548/a258698d6548
+cell|lfnren base:build|on|ALIKE|lines=9/9 sha256=bb6fb3dfc5bb/bb6fb3dfc5bb
+cell|dtadump base:build|on|ALIKE|A(template=a149391ec426 untouched=7/7 resumed=6/6 fcb=8c1c0a9f4233) B(template=a149391ec426 untouched=7/7 resumed=6/6 fcb=8c1c0a9f4233)
+cell|dtadump base:build|off|ALIKE|A(template=8044d2aed1bc untouched=7/7 resumed=6/6 fcb=18c1fd1e0cf1) B(template=8044d2aed1bc untouched=7/7 resumed=6/6 fcb=18c1fd1e0cf1)
+cell|patlist base:build|on|ALIKE|patterns=15 sha256=bb5992ca575d/bb5992ca575d
+cell|patlist base:build|off|ALIKE|patterns=15 sha256=7e487bb093a4/7e487bb093a4
+cell|programs base:build|on|ALIKE|lines=5 sha256=bea009f2f65c/bea009f2f65c
+cell|programs base:build|off|ALIKE|lines=5 sha256=6e0ecfc7ac47/6e0ecfc7ac47
+cell|template fat base:build|on|ALIKE|lines=38 sha256=638a4ec81ef3/638a4ec81ef3
+cell|template fat base:build|off|ALIKE|lines=38 sha256=ad819a39c5bb/ad819a39c5bb
+cell|template host base:build|on|ALIKE|lines=37 sha256=7dad269045a5/7dad269045a5
+cell|template host base:build|off|ALIKE|lines=37 sha256=6f970af81275/6f970af81275
+cell|findpos labelled base:build|on|ALIKE|cases=12 sha256=808bffcc9955/808bffcc9955
+cell|findpos labelled base:build|off|ALIKE|cases=12 sha256=593972e5a214/593972e5a214
+cell|findpos unlabelled base:build|on|ALIKE|cases=12 sha256=70f097310936/70f097310936
+cell|findpos unlabelled base:build|off|ALIKE|cases=12 sha256=54964763776b/54964763776b
+cell|dosans labelled base:build|on|ALIKE|lines=749 sha256=4c1559ed803c/4c1559ed803c
+cell|dosans labelled base:build|off|ALIKE|lines=749 sha256=01261269550b/01261269550b
+cell|dosans unlabelled base:build|on|ALIKE|lines=749 sha256=9be9dab13a4f/9be9dab13a4f
+cell|dosans unlabelled base:build|off|ALIKE|lines=749 sha256=10399abc7be6/10399abc7be6
+cell|dosans fat base:build|on|ALIKE|lines=749 sha256=430aeda71fb8/430aeda71fb8
+cell|dosans fat base:build|off|ALIKE|lines=749 sha256=34e2f52e4c4c/34e2f52e4c4c
+cell|overlay labelled base|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay labelled build|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay labelled base|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay labelled build|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled base|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled build|on|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled base|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|overlay unlabelled build|off|ALIKE|label=ALIKE next=18 dots=none other_lines=0
+cell|attrprobe base:build|on|ALIKE|cases=8 sha256=4f638266bd6e/4f638266bd6e
+cell|attrprobe base:build|off|ALIKE|cases=8 sha256=4f638266bd6e/4f638266bd6e
+cell|attrsem base:build|on|ALIKE|lines=32 shell=55 sha256=5bbc318c4907/5bbc318c4907
+cell|attrsem base:build|off|ALIKE|lines=32 shell=55 sha256=5bbc318c4907/5bbc318c4907
+cell|sidefx rescan base:build|off|ALIKE|lines=27 sha256=e4d5b0b6a291/e4d5b0b6a291
+cell|sidefx label base:build|off|not run|only a Windows build lets the host's volume label overwrite the guest's
+cell|delete base:build|on|ALIKE|lines=167 sha256=3a5a3add6982/3a5a3add6982 A(S=0 L=0 W=0 A=10 P=6 C=10 R=9) B(S=0 L=0 W=0 A=10 P=6 C=10 R=9)
+cell|delete base:build|off|ALIKE|lines=158 sha256=edea11a30d54/edea11a30d54 A(S=0 L=0 W=8 A=9 P=6 C=9 R=7) B(S=0 L=0 W=8 A=9 P=6 C=9 R=7)
+cell|ties base:build|on|INVALID|exit=3 ties.sh: INVALID: no two entries share a short name on this host (ties=0): nothing to compare; the run is kept in /private/var/folders/9p/smf5trpd0js052m0tvsgwzd00000gn/T/dircache-ties.ydlUlt
+cell|aliases cases base|on|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0 listed_with_another_size=0 name_opens_another_file=0 long_name_opens_another_file=0
+cell|aliases cases build|on|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0 listed_with_another_size=0 name_opens_another_file=0 long_name_opens_another_file=0
+cell|aliases cases base|off|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0
+cell|aliases cases build|off|ran|entries=87 host=87 names_shared=0 exact_search_not_one=0 real_name_not_its_own=0 files_no_short_name_opens=0
+cell|aliases real base|on|ran|entries=169111 host=169457 names_shared=0 entries_sharing=0 matched=169106 listed_with_another_size=0
+cell|aliases real build|on|ran|entries=169111 host=169457 names_shared=0 entries_sharing=0 matched=169106 listed_with_another_size=0
+cell|enumstat l long base|on|ran|listed=3002 looked_up_ok=3000 last=Hotel track 000215.mid slots_full=0 out_of_range=0
+cell|enumstat l long build|on|ran|listed=3002 looked_up_ok=3000 last=Hotel track 000215.mid slots_full=0 out_of_range=0
+cell|enumstat s long base|on|ran|listed=3002 looked_up_ok=3000 last=HOTE~375.MID slots_full=0 out_of_range=0
+cell|enumstat s long build|on|ran|listed=3002 looked_up_ok=3000 last=HOTE~375.MID slots_full=0 out_of_range=0
+cell|enumstat x 83 base|on|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat x 83 build|on|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat s 83 base|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat s 83 build|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat x 83 base|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat x 83 build|off|ran|listed=3002 looked_up_ok=3000 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat n 83 base|off|ran|listed=3002 looked_up_ok=0 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|enumstat n 83 build|off|ran|listed=3002 looked_up_ok=0 last=F0002999.TXT slots_full=0 out_of_range=0
+cell|xcopy base|on|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcopy build|on|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcopy base|off|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcopy build|off|ran|made=2520 copied=2520 dirs_made=18 dirs_copied=18 said=2520 slots_full=0 out_of_range=0
+cell|xcomsim own base:build|on|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|xcomsim relayed base:build|on|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|xcomsim own base:build|off|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|xcomsim relayed base:build|off|ALIKE|A(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0) B(listing=40/40 40/40 lost=0 slots_full=0 out_of_range=0)
+cell|passfail FINDTEST synthetic:40:long base|on|ran|sha256=5f07012c4456 entries=40 pass=10 fail=0 exit=0
+cell|passfail FINDTEST synthetic:40:long build|on|ran|sha256=5f07012c4456 entries=40 pass=10 fail=0 exit=0
+cell|passfail FINDTEST synthetic:10000:long base|on|ran|sha256=5f07012c4456 entries=10000 pass=10 fail=0 exit=0
+cell|passfail FINDTEST synthetic:10000:long build|on|ran|sha256=5f07012c4456 entries=10000 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:40:long base|on|ran|sha256=00bd914ce648 entries=40 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:40:long build|on|ran|sha256=00bd914ce648 entries=40 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:10000:long base|on|ran|sha256=00bd914ce648 entries=10000 pass=10 fail=0 exit=0
+cell|passfail LFNTEST synthetic:10000:long build|on|ran|sha256=00bd914ce648 entries=10000 pass=10 fail=0 exit=0
+cell|unit base|-|ran|tests=116 failures=0 errors=0 disabled=0
+cell|unit build|-|ran|tests=68 failures=0 errors=0 disabled=0
+cell|junktest 300 base|off|ran|entries=6 junk=0 counted=300 done=1 slots_full=0 out_of_range=0 peak_rss_kb=222272 held_footprint_kb=182544
+cell|junktest 300 build|off|ran|entries=6 junk=0 counted=300 done=1 slots_full=0 out_of_range=0 peak_rss_kb=219536 held_footprint_kb=179936
+cell|junktest 300 JUNK base|off|ran|entries=706 junk=700 counted=300 done=2 slots_full=0 out_of_range=0 peak_rss_kb=223024 held_footprint_kb=183296
+cell|junktest 300 JUNK build|off|ran|entries=706 junk=700 counted=300 done=2 slots_full=0 out_of_range=0 peak_rss_kb=220272 held_footprint_kb=180672
+cell|junktest 300 JUNK 300 base|off|ran|entries=706 junk=700 counted=600 done=3 slots_full=0 out_of_range=0 peak_rss_kb=222816 held_footprint_kb=183072
+cell|junktest 300 JUNK 300 build|off|ran|entries=706 junk=700 counted=600 done=3 slots_full=0 out_of_range=0 peak_rss_kb=220368 held_footprint_kb=180768
+cell|dirtest base|off|ran|files=1835 calls_4f=1835 calls_4e=1865 slots_full=0 out_of_range=0 peak_rss_kb=217968 held_footprint_kb=178288
+cell|dirtest build|off|ran|files=1835 calls_4f=1835 calls_4e=1865 slots_full=0 out_of_range=0 peak_rss_kb=215568 held_footprint_kb=175984
+battery.sh: 200 cells, 1 INVALID, 1 not run
+EXIT=3

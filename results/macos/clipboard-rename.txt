@@ -1,0 +1,20 @@
+# The clipboard rename on macOS, 2026-11-30: card #43 reproduces, and the fix is measured
+# What: DOSANS.EXE with its clipboard case (56h of C:\CLIPT.TXT onto C:\CLIP$, the last field the
+#       attribute read of the source afterwards, 0 = still there), and the shell's own line
+#       `REN A.TXT CLIP$`, each with the clipboard device enabled.
+# Host: macOS 26 on Apple silicon.
+# Builds: scry cf491de01 (main-ai 9c531d9b8, without the fix) and the findings branch 4f4328be6.
+# Exit: the launcher answered 0 in every run.
+#
+# The first attempt at this measurement set `clipboard device enable=true` in the conf, which is
+# not the setting's key: inside [dos] the key is the whole `dos clipboard device enable`, so the
+# device stayed disabled and the call answered 5 in both builds. The runs below use the real one.
+
+# with the key right: dos clipboard device enable=full
+#   56h from DOSANS, long file names off, each build its own folder:
+#     scry cf491de01   clipboard|56=0|source=2   the source is gone, and a host file CLIP$ is there
+#     findings 4f4328b clipboard|56=5|source=0   the call is refused and the source is there
+#
+#   the shell's line, REN A.TXT CLIP$:
+#     scry cf491de01   the folder ends with CLIP$ and OUT.TXT; A.TXT is gone
+#     findings 4f4328b the folder ends with A.TXT and OUT.TXT; no CLIP$ file

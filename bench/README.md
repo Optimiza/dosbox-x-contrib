@@ -788,6 +788,11 @@ directory. A change to the parsing shows in every call it reaches.
 `DOSANS.EXE` asks 4Eh for each shape, then the calls that parse a path the same way: 3Dh open,
 43h get and set attributes, 3Bh change directory.
 
+On its own, with the third argument `clip` and the clipboard device enabled in the conf
+(`dos clipboard device enable=full`, the whole key inside `[dos]`), it also renames a file onto
+`C:\CLIP$` and prints `clipboard|56=<answer>|source=<attribute read of the source, 0 = still
+there>`. It writes the host's clipboard, so no battery cell runs it.
+
 - The shapes: a path that ends in a backslash, dots that climb above the root or resolve to it,
   a leading space, two dots, quotes.
 - The four calls then get shapes of their own, from the root and from `D:\X`. Among them are a

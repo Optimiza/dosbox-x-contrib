@@ -211,7 +211,8 @@ static void drive_only_case(const char *path)
 }
 
 /* 56h of a file onto the clipboard device, which the emulator copies the file to: run only when
- * the third argument asks, because it writes the host's clipboard. */
+ * the third argument asks, because it writes the host's clipboard. The last field says whether the
+ * source is still there afterwards: a build without a clipboard must not lose it to a rename. */
 static void clipboard_case(void)
 {
     __dpmi_regs r;
@@ -228,7 +229,8 @@ static void clipboard_case(void)
     r.x.ax = 0x5600; r.x.ds = g_seg; r.x.dx = PATH_OFF + 64;
     r.x.es = g_seg; r.x.di = PATH_OFF;
     __dpmi_int(0x21, &r);
-    line("clipboard|56=%d", (r.x.flags & 1) ? r.x.ax : 0);
+    line("clipboard|56=%d|source=%d", (r.x.flags & 1) ? r.x.ax : 0,
+         path_call(0x43, 0x00, "C:\\CLIPT.TXT", NULL));
 }
 
 /* Every call that parses a path, on one path */
