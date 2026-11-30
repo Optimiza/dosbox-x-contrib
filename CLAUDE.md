@@ -23,8 +23,11 @@ drafted here for a pull request or a comment.
 - `dta-searches-mainai` and `unmounted-drive-mainai` are merged, and so are the INT 21h branches,
   `dircache-dos-paths` and `dircache-searches`: [pull request 6917, the path calls](https://github.com/joncampbell123/dosbox-x/pull/6917)
   and [pull request 6918, the label search](https://github.com/joncampbell123/dosbox-x/pull/6918),
-  both merged into `main-ai`. `dircache-exact-name-mainai` keeps its two commits, which
-  `dta-searches-mainai` also holds; it is the one offered branch that still has no pull request.
+  both merged into `main-ai`. `dircache-exact-name-mainai` keeps two commits that `main-ai` also
+  holds, through [pull request 6889](https://github.com/joncampbell123/dosbox-x/pull/6889); it is
+  the one offered branch without a pull request of its own.
+
+- `dta-searches-mainai` was merged and removed from the fork.
 - `upstream-findings-mainai` carries the five old defects the review of that work found, in
   `IMGMOUNT`, the shell and the rename path: [pull request 6922](https://github.com/joncampbell123/dosbox-x/pull/6922),
   open against `main-ai`.

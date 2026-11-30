@@ -32,8 +32,8 @@ figures.
 - [Issue 6851, "main-ai ends directory searches that MS-DOS continues"](https://github.com/joncampbell123/dosbox-x/issues/6851) says
   how the subjects are offered, one pull request each, but subjects 1 and 4 share one.
 - Subject 11 stands on `main-ai` at `72ee221bf`, which has [pull request 6874, "Keep code page handlers across a cache reset"](https://github.com/joncampbell123/dosbox-x/pull/6874) merged.
-- Subjects 1 and 4 and subject 2's label slot are one branch, `dta-searches-mainai`, on `main-ai` at `ac2787a42`.
-  Each page names its commits.
+- Subjects 1 and 4 and subject 2's label slot were one branch, `dta-searches-mainai`, merged and
+  removed from the fork. Each page names its commits.
 - The numbers are this repository's own; a four-digit number is upstream's.
 
 ## The problem, and the case that showed it
