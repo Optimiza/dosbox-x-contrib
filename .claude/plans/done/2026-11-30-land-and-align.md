@@ -33,6 +33,9 @@ bench repository (`/Users/marcos/Code/dosbox-x-dircache`), where this plan is co
 - Cleanup: nine merged local branches deleted, the two merged branches deleted on the fork, four
   worktrees and a run folder removed, the Alienware's build store pruned to the two the records
   name, its bundles and scratch leftovers removed.
+- After it, a fifth pull request followed from the same reading: five old defects in
+  `IMGMOUNT`, the shell and the rename path, [pull request 6922](https://github.com/joncampbell123/dosbox-x/pull/6922),
+  measured on MS-DOS 6.22, 7.10 and FreeDOS and with the bench on macOS and Windows.
 
 ## 1. Record what merged (bench repository)
 
