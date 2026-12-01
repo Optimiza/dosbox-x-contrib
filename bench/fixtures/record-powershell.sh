@@ -15,8 +15,9 @@ while [ $# -gt 0 ]; do
     esac
 done
 
+mkdir -p "$RECORD_STATE" || { echo "record-powershell: could not make the state directory $RECORD_STATE" >&2; exit 3; }
 n=$(($(cat "$RECORD_STATE/count" 2>/dev/null || echo 0) + 1))
-echo "$n" > "$RECORD_STATE/count"
+echo "$n" > "$RECORD_STATE/count" || { echo "record-powershell: could not write the counter in $RECORD_STATE" >&2; exit 3; }
 dir=$(cygpath -u "$run") || exit 3
 # Outside the run's folder: the guest lists it, and a file of the recorder's would be in the answer.
 err="$RECORD_STATE/err-$n"
@@ -35,4 +36,9 @@ for f in "$dir"/*; do
         *) cp "$f" "$RECORD_POWERSHELL/$n/" || exit 3 ;;
     esac
 done
+# The report names the build by the path it was recorded at, which is the recording host's and not
+# part of the answer: the file's own name is what a replay needs.
+if [ -f "$RECORD_POWERSHELL/$n/report.txt" ]; then
+    sed -i 's#^\(.*: binary: \).*\\\([^\\]*\)$#\1\2#' "$RECORD_POWERSHELL/$n/report.txt" || exit 3
+fi
 exit "$rc"
