@@ -28,6 +28,7 @@ program sees when it does anything but run one search to its end. The code under
 | [`attrprobe.sh`](#attrprobesh) | `attrprb.c` | whether two builds answer alike when a file is deleted or has its attribute changed while searches are open |
 | [`delete.sh`](#deletesh) | `delprb.c` | whether two builds delete the same files of a folder of long names, and keep the short names of the files left |
 | [`dirgone.sh`](#dirgonesh) | `dirgone.c` | whether two builds answer alike when a search is left open in a directory that is then removed or renamed |
+| [`hostgone.sh`](#hostgonesh) | `hostgone.c` | whether two builds list a folder the host deleted while the guest waited as the empty folder the guest made again |
 | [`copycache.sh`](#copycachesh) | the shell's `DEL`, `COPY` and `TYPE` | whether the short name of a file still opens it after another file is deleted and a copy creates one |
 | [`lfnren.sh`](#lfnrensh) | `lfnren.c` | whether the short names of a directory's long-named files still open the same files after a rename of the directory |
 | [`attrsem.sh`](#attrsemsh) | `attrsem.c`, then the shell's `ATTRIB` and `DIR` | whether two builds answer alike around a change of the hidden, system and read-only attributes |
@@ -1038,6 +1039,37 @@ report has no case or no trailer.
 - FreeDOS can give a directory made right after a removal the removed one's place on the disk.
   In DIRGONE's sequence that place is not free, and FreeDOS answers as both MS-DOS.
 - Every call is one MS-DOS 6.22 has, so `realdos.sh` runs it whole on the three DOS.
+
+## hostgone.sh
+
+**What it shows.** Whether a build lists a folder the host deleted while the guest was waiting as
+the empty folder the guest made again, and not as the folder the cache still holds.
+
+- `D:\X` holds five files, made by the guest's own calls, so the cache holds entries the guest
+  made. `HOSTGONE.EXE` lists it, says it is waiting, and waits while this script deletes `D:\X`
+  from the host; it then makes `D:\X` again with 39h and lists it a second time.
+- Each build gets a folder of its own.
+
+**How it is called.**
+
+```sh
+hostgone.sh <build A> <build B>
+```
+
+**What it prints.** Each build's path, version line and report whole, then the verdict and the
+lines that differ.
+
+A line reads `hostgone|<step>|listed=<n>|<the names the search returned, in order>`.
+
+**Exit codes.** `0` alike, `1` different, `2` usage, `3` INVALID: a run did not end, the guest
+never waited for the host, the folder was still there when the host let the guest go, or a
+report has no end.
+
+**What it does not show.**
+
+- No real DOS in reach has a cache to hold a folder the host deleted, so nothing referees it.
+- Two builds that answer alike do not say the cache is clean: a build that keeps an entry of the
+  deleted folder answers the same while its search re-reads the folder from the host.
 
 ## copycache.sh
 
