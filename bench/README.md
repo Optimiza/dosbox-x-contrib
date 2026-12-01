@@ -52,7 +52,7 @@ program sees when it does anything but run one search to its end. The code under
 | [`judge.py`](#judgepy) | none | whether one cell of `batch.sh` ran on a quiet host |
 | [`analyze.py`](#analyzepy) | none | the tables of what `batch.sh` left |
 | [`agree.py`](#agreepy) | none | how many of the lines two real DOS answer alike a build's report equals |
-| [`battery.sh`](#batterysh) | every one above; the timers, `attrcost.sh` and `resprb.sh` by their tests only | all of it on two or three builds, one line per cell |
+| [`battery.sh`](#batterysh) | the scripts its cells name, below; the timers, `attrcost.sh` and `resprb.sh` by their tests only | all of it on two or three builds, one line per cell |
 | [`launch.sh`](#launchsh) | none | nothing by itself: it is the launcher the scripts call on macOS |
 | [`windows.ps1`](#windowsps1) | none | nothing by itself: it is the launcher the scripts call on Windows |
 
@@ -1062,8 +1062,8 @@ lines that differ.
 A line reads `hostgone|<step>|listed=<n>|<the names the search returned, in order>`.
 
 **Exit codes.** `0` alike, `1` different, `2` usage, `3` INVALID: a run did not end, the guest
-never waited for the host, the folder was still there when the host let the guest go, or a
-report has no end.
+never waited for the host or went on without it, the folder was still there when the host let the
+guest go, the guest could not make the folder again, or a report has no end.
 
 **What it does not show.**
 
@@ -2226,6 +2226,7 @@ off, or both, as the field says.
 | `lfnren <pair>` | `lfnren.sh`, long names on | `lines=`, `sha256=`, `differ=` |
 | `dtadump <pair>` | `dtadump.sh` | `template=`, `untouched=`, `resumed=`, `fcb=`, `differing_lines=` |
 | `patlist <pair>` | `patlist.sh` | `patterns=`, `sha256=`, `differ=` |
+| `programs <lfn> <pair>` | `programs.sh`, long names `<lfn>` | `lines=`, `sha256=`, `differing_lines=` |
 | `template <fat or host> <pair>` | `template.sh` on a FAT image, then on a host folder | `lines=`, `sha256=`, `differing_lines=` |
 | `findpos <labelled or unlabelled> <pair>` | `findpos.sh` on a drive with a label, then with none | `cases=`, `sha256=`, `differ=` |
 | `dosans <labelled or unlabelled> <pair>` | `dosans.sh` | `lines=`, `sha256=`, `differing_lines=` |
@@ -2409,9 +2410,12 @@ bash <name>.test.sh
   cases of `dirtest.test.sh`, `findlife.test.sh` and `nodrive.test.sh`.
 - `fixtures/record-powershell.sh` is that stub's other end: on Windows it runs `windows.ps1` for
   real and keeps what each run left, so the Windows sets are captured there and never by hand.
+- `testlib.sh` is what every `*.test.sh` sources: `t_begin`, `t_case`, `t_play` and `t_derive`, the
+  prebuilt programs in `DIRCACHE_PREBUILT`, and the stand-in launcher.
 - `batch.test.sh` plays the timers, the sampler and the judge through stand-ins of its own.
   `judge.test.sh` plays one cell of a real batch and the host's samples around it.
-- `battery.sh` runs them as its first cells, all but its own and `launch.test.sh`.
+- `battery.sh` runs the tests its `SELF_TESTS` names as its first cells; every `*.test.sh`
+  beside it runs on its own too, and CI runs them all.
 - They play through the macOS launcher, so they run on macOS only. `memory.test.sh` and the
   tests of the other scripts that read memory also need its `ps` and `footprint`.
 - `batch.test.sh` and `judge.test.sh` run `judge.py` and `analyze.py` with `python3 -I`.
