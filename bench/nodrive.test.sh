@@ -16,6 +16,10 @@ dies() { echo "$2" > "$1/EXIT"; rm -f "$1/OUT.TXT"; }
 
 t_play "$f"
 t_case "every line reaches its last line, alike" 0 "nodrive.sh: ALIKE" run
+t_derive "$f"; printf 'start\r\nC:\r\nline\r\nPath not found\r\nnodrive-end\r\n' > "$derived/55/OUT.TXT"; t_play "$derived"
+t_case "two builds that reach the end and answer otherwise" 1 "nodrive.sh: DIFFERENT, 1 lines differ" run
+t_case "the line that differs, of the second build" 1 "> label-q-x|label q: X|Path not found" run
+t_play "$f"
 t_case "the quoted ATTRIB path answers the name without its quotes" 0 'attrib-quoted-q|attrib "q:\A.TXT"|Path not found - q:\A.TXT' run
 t_case "and its control on C:" 0 'attrib-quoted-q-control|attrib "c:\A.TXT"' run
 t_case "copy and del on a drive that is not mounted" 0 "copy-q|copy c:\\A.TXT q:\\|Invalid drive specification
