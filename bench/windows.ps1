@@ -57,10 +57,11 @@ $process = Start-Process -FilePath $Build -ArgumentList $argLine -WorkingDirecto
 $null = $process.Handle
 Set-Content -Encoding ascii -LiteralPath (Join-Path $Run "emulator.pid") -Value $process.Id
 
-$peakKb = 0; $heldKb = 0; $heldPrivateKb = 0; $samples = 0; $cut = ""
+$peakKb = 0; $heldKb = 0; $heldPrivateKb = 0; $samples = 0; $cut = ""; $slept = 0
 $deadline = (Get-Date).AddSeconds($Seconds)
 while (-not $process.HasExited) {
     try {
+        $pollBegan = Get-Date
         if ($Held -ne "" -and $heldKb -eq 0 -and (Test-Path -LiteralPath (Join-Path $Run $Held))) {
             $process.Refresh()
             $heldKb = [int64]($process.WorkingSet64 / 1024)
@@ -71,6 +72,11 @@ while (-not $process.HasExited) {
         $peak = [int64]($process.PeakWorkingSet64 / 1024)
         if ($peak -gt $peakKb) { $peakKb = $peak }
         $samples++
+        # A poll sleeps 100 ms. When the host hibernates or suspends, the next one lands minutes
+        # later and the deadline below would read the sleep as the emulator passing its bound:
+        # nothing ran, so the run is not a verdict about the build.
+        $pollSeconds = [int][Math]::Round(((Get-Date) - $pollBegan).TotalSeconds)
+        if ($pollSeconds -gt 5) { $slept = $pollSeconds; $process.Kill(); break }
         if ($LimitKb -gt 0 -and $peak -gt $LimitKb) { $cut = "passed the limit of $LimitKb kB of working set (peak $peakKb kB)" }
         elseif ((Get-Date) -gt $deadline) { $cut = "passed the bound of $Seconds s" }
         if ($cut -ne "") { $process.Kill(); break }
@@ -94,8 +100,10 @@ $report = @(
     "windows.ps1: exit code: $exitCode",
     "windows.ps1: memory: peak_ws_kb=$peakKb held_ws_kb=$heldKb held_private_kb=$heldPrivateKb samples=$samples"
 )
+if ($slept -gt 0) { $report += "windows.ps1: the host slept $slept s between two polls" }
 [IO.File]::WriteAllLines((Join-Path $Run "report.txt"), $report, [Text.Encoding]::ASCII)
 
+if ($slept -gt 0) { Fail 3 "INVALID: the host slept $slept s between two polls; the run is not a verdict about the build" }
 if ($cut -ne "") { Fail 3 "INVALID: the emulator $cut and was killed" }
 if ($exitCode -ne 0) { Fail 3 "INVALID: the emulator exited $exitCode" }
 if ($version -eq "") { Fail 3 "INVALID: the emulator's log has no version line" }

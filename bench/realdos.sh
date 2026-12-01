@@ -334,7 +334,11 @@ conf() {
         printf '%s\n' "$@"
     } > "$run/run.conf"
 }
-c_img=$(host_path "$boot/$image_name") d_img=$(host_path "$boot/d.img")
+# The emulator's own shell is the guest that reads these, so they are relative to the boot
+# directory and every stage runs from there: under a long TMPDIR the whole host path does not fit
+# in the shell's line.
+c_img=$image_name d_img=d.img
+if ! cd "$boot"; then invalid "could not enter the run's boot directory"; fi
 
 # The emulator's own shell puts everything on the two disks, long names off: the folders reach D:
 # under the 8.3 names a program sees through the emulator's host-folder drive.
