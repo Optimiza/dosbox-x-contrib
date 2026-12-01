@@ -1447,6 +1447,7 @@ nodrive.sh <build A> <build B>
 | `md-q`, `rd-q`, `dir-q`, `ren-q` | `md q:\X`, `rd q:\X`, `dir q:\ /B`, `ren q:\A.TXT B.TXT` | the same on `c:` |
 | `quoted-q` | `type "q:\A.TXT"` | the same on `c:`, quoted |
 | `cd-at` | `cd @:`, after `NODRIVE.EXE` | the same with `C:` current |
+| `attrib-quoted-q` | `attrib "q:\A.TXT"` | the same on `c:`, quoted |
 | `cur-imgsrc`, on Windows | `imgmake x.img -source q`, after `NODRIVE.EXE` | the same with `C:` current |
 | `cur-start`, on Windows | `start /hid whoami.exe`, after `NODRIVE.EXE` | the same with `C:` current |
 
@@ -2367,6 +2368,8 @@ bash <name>.test.sh
   and plays what each printed in one real run of the battery.
 - `fixtures/stub-powershell.sh` stands in for PowerShell running `windows.ps1`, for the cases
   of `dirtest.test.sh` that play a Windows run.
+- `fixtures/record-powershell.sh` is that stub's other end: on Windows it runs `windows.ps1` for
+  real and keeps what each run left, so the Windows sets are captured there and never by hand.
 - `batch.test.sh` plays the timers, the sampler and the judge through stand-ins of its own.
   `judge.test.sh` plays one cell of a real batch and the host's samples around it.
 - `battery.sh` runs them as its first cells, all but its own and `launch.test.sh`.

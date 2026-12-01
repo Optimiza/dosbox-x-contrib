@@ -35,6 +35,9 @@ Invalid drive specification
 section nodrive-attrib-q
 Path not found - q:\A.TXT
 
+section nodrive-attrib-quoted-q
+Path not found - q:\A.TXT
+
 section nodrive-truename-q
 Invalid drive specification
 

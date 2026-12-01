@@ -51,8 +51,9 @@ if [ -n "${STUB_RECORD:-}" ]; then
     LC_ALL=C command grep -a -E 'All slots full|ID out of range|booting a guest OS|^DOS CON: | ah=4[ef], |HOST-DIR-READ read=|DYN-CACHE-RESET reset=' "$log" |
         LC_ALL=C sed "s#$(dirname "$run")#/RUN#g" > "$STUB_RECORD/$n/dosbox.log"
     # The launcher's report ends in the run's exit code, so a replay that has no EXIT file answers
-    # the launcher's own default instead of the death the run really had.
-    if [ "$rc" -ne 0 ]; then echo "$rc" > "$STUB_RECORD/$n/EXIT" || exit 3; fi
+    # the launcher's own default instead of the code the run really had: every run's code is kept,
+    # 0 included.
+    echo "$rc" > "$STUB_RECORD/$n/EXIT" || exit 3
     exit "$rc"
 fi
 

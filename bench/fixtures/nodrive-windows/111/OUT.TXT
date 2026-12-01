@@ -1,5 +1,5 @@
 start
-A:
+C:
 line
-Path not found
+Invalid drive specification
 nodrive-end

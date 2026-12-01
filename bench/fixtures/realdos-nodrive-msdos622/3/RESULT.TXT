@@ -35,6 +35,15 @@ Invalid drive specification
 section nodrive-attrib-q
 Path not found - Q:\A.TXT
 
+section nodrive-attrib-quoted-q
+             C:\RD\A.TXT
+             C:\RD\APMOFF.COM
+             C:\RD\DOSID.EXE
+             C:\RD\REDIR.EXE
+             C:\RD\CWSDPMI.EXE
+  A          C:\RD\RESULT.TXT
+  A          C:\RD\OUT.TXT
+
 section nodrive-truename-q
 Invalid drive specification
 

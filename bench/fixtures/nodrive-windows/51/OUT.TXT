@@ -1,5 +1,5 @@
 start
 C:
 line
-Invalid path, not directory, or directory not empty - q:\X
+Invalid drive specification
 nodrive-end

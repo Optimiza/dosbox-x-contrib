@@ -50,8 +50,8 @@ usage: realdos.sh <build> <dos> <boot image> <id|findlife|exact|enumstat|drift|d
   xcomsim-relay the same with --relay: the listing through the lookups' one DTA
   nodrive       the lines of nodrive.sh on Q:, a letter the DOS has no drive for: label q: X,
                 label q:, label q:X, xcopy c:\A.TXT q:\ and the path commands copy, del, type,
-                attrib, truename, cd, md, rd, dir, ren, a quoted path and a drive letter that is
-                no letter, each through REDIR,
+                attrib, truename, cd, md, rd, dir, ren, a quoted path, a quoted ATTRIB path and
+                a drive letter that is no letter, each through REDIR,
                 which keeps the error messages too
   junktest      the batch files of the archive of upstream issue 6827, unpacked in <folder>,
                 in the run the issue describes: 300.BAT, JUNK.BAT, 300.BAT, each through
@@ -118,6 +118,7 @@ copy-q|copy c:\\A.TXT q:\\
 del-q|del q:\\A.TXT
 type-q|type q:\\A.TXT
 attrib-q|attrib q:\\A.TXT
+attrib-quoted-q|attrib \"q:\\A.TXT\"
 truename-q|truename q:\\A.TXT
 cd-q|cd q:
 cd-q-root|cd q:\\
