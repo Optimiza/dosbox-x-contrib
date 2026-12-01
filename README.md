@@ -44,7 +44,7 @@ figures.
 ## The problem, and the case that showed it
 
 At `4e0b6adcf`, opening one file in a folder of 169,457 files made the emulator's memory grow
-by the whole directory, and it never came back. The folder was a music library.
+by the whole directory, and it never came back.
 
 | `access()` calls on one file | Memory the emulator held (kB) |
 | --- | --- |
@@ -59,10 +59,10 @@ and [the reporters' cases](docs/reporters.md) have their own page.
 
 DOSBox-X caches every host folder a DOS program looks into, and three costs sat in that cache:
 
-1. A program that only asks whether one file exists pays for every file of the folder. Every
-   FindFirst copied and sorted the whole directory, whatever the pattern.
-2. The copy outlived the search. It was freed when the search ran to its end, or when all
-   2,048 slots were taken and the emulator emptied the table, ending every search in progress.
+1. A program asking whether one file exists paid for every file of the folder: every FindFirst
+   copied and sorted the whole directory.
+2. The copy outlived the search: it was freed at its end, or when all 2,048 slots were taken and
+   the table emptied, ending every search in progress.
 3. The first touch of a large folder stalled the emulator, and a create or a delete made it
    read the folder again.
 
@@ -71,16 +71,19 @@ Subjects 1 and 2 close the first two, 3 the stall and 11 the second read. Upstre
 [pull request 6852](https://github.com/joncampbell123/dosbox-x/pull/6852) keeps alive the
 searches it ended.
 
-The other group is what the DOS itself answers: a command on a drive that is not mounted ended
-the emulator, a divide error looped forever, a path was read its own way, and a label search
-took a slot nobody gave back. Subjects 13 to 17 close those.
+Then came what the DOS itself answers: a command on a drive that is not mounted ended the
+emulator, a divide error looped, a path was read its own way. Subjects 13 to 17.
+
+Then the shell and the local drive: ATTRIB's quotes and two of its buffers, and three in the drive's
+cache and directory test. Subjects 18 to 22 are offered in
+[pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## How it is measured
 
 - A check is a small DOS program and the script that runs it headless in two builds and
   compares what they print.
-- Every figure compares a patched build with unpatched upstream `main-ai` at the commit its
-  page names, mostly `4e0b6adcf`.
+- Every figure compares a patched build with unpatched upstream `main-ai`, at the commit its page
+  names.
 - The referee is a real MS-DOS 7.10 booted from a Windows 98 SE disk image; the bench boots
   MS-DOS 6.22 and FreeDOS beside it.
 - Every fix is built and proved on each host whose code it changes, and a run that measured
