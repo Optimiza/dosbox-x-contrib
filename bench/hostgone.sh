@@ -22,14 +22,13 @@ environment:
   DIRCACHE_PREBUILT     a folder holding HOSTGONE.EXE built on another host, instead of DJGPP
 
 exit: 0 alike | 1 different | 2 usage
-      3 INVALID: a run did not end, the guest never waited for the host, the folder was still
-        there when the host let the guest go, or a report has no end; the run's directory is
-        kept and named
+      3 INVALID: a run did not end, the guest never waited for the host or went on without it,
+        the folder was still there when the host let the guest go, the guest could not make the
+        folder again, or a report has no end; the run's directory is kept and named
 EOT
 }
 
 SECONDS_BOUND=300
-X_FILES=5
 # How long the host waits for HOSTGONE to say it is waiting, in tenths of a second.
 HELD_TENTHS=600
 
@@ -51,13 +50,10 @@ guest_build HOSTGONE "$tmp/c" || invalid "HOSTGONE did not build"
 
 # run_hostgone <label> <build>: the report into $tmp/report-<label>.txt.
 run_hostgone() {
-    local label=$1 binary=$2 d=$tmp/fx-$1 run=$tmp/run-$1 i=0 name waited=0
-    if ! mkdir -p "$d/X" "$run" || ! cp -R "$tmp/c/." "$run/"; then invalid "could not make build $label's folder"; fi
-    while [ "$i" -lt "$X_FILES" ]; do
-        printf -v name 'F%04d.TXT' "$((i + 1))"
-        : > "$d/X/$name" || invalid "could not fill build $label's folder"
-        i=$((i + 1))
-    done
+    local label=$1 binary=$2 d=$tmp/fx-$1 run=$tmp/run-$1 waited=0
+    # The folder and its files are the guest's own: HOSTGONE.EXE makes both with its own calls, so
+    # the cache's entries are the ones its calls made.
+    if ! mkdir -p "$d" "$run" || ! cp -R "$tmp/c/." "$run/"; then invalid "could not make build $label's folder"; fi
     conf_write "$run" "$d" "" 'c:' 'HOSTGONE.EXE D:\X C:\HELD.TXT C:\GO.TXT C:\HG.TXT'
     emu_start "$binary" "$run" HG.TXT "$SECONDS_BOUND"
     while [ ! -f "$run/HELD.TXT" ]; do
@@ -75,6 +71,9 @@ run_hostgone() {
     emu_finish "$label" || invalid "$label did not run to its end"
     LC_ALL=C tr -d '\r' < "$run/HG.TXT" > "$tmp/report-$label.txt" || invalid "build $label's report could not be read"
     command grep -q -x 'hostgone|released=1' "$tmp/report-$label.txt" || invalid "build $label: HOSTGONE went on without the host"
+    # A folder the guest could not make again leaves the stale entry in place, which is the state
+    # this script reads as an answer: the step has to have worked for the listing to mean anything.
+    command grep -q -x 'hostgone|made|rc=0' "$tmp/report-$label.txt" || invalid "build $label: the guest could not make the folder again"
     command grep -q -x 'hostgone|end' "$tmp/report-$label.txt" || invalid "build $label's report has no end"
 }
 

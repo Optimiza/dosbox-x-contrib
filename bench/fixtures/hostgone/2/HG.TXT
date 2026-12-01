@@ -1,4 +1,4 @@
-hostgone|setup|rc=5
+hostgone|setup|rc=0
 hostgone|before|listed=7|.,..,F0001.TXT,F0002.TXT,F0003.TXT,F0004.TXT,F0005.TXT
 hostgone|released=1
 hostgone|made|rc=0

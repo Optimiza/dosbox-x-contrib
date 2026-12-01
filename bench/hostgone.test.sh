@@ -19,6 +19,8 @@ t_derive "$f/hostgone"; sed -i '' 's/^hostgone|after|.*/hostgone|after|listed=3|
 t_case "a build whose listing keeps an entry of the folder the host deleted" 1 "< hostgone|after|listed=3|.,..,X" run
 t_derive "$f/hostgone"; sed -i '' 's/^hostgone|released=1/hostgone|released=0/' "$derived/2/HG.TXT"; t_play "$derived"
 t_case "a guest that went on without the host" 3 "build B: HOSTGONE went on without the host" run
+t_derive "$f/hostgone"; sed -i '' 's/^hostgone|made|rc=0/hostgone|made|rc=5/' "$derived/1/HG.TXT"; t_play "$derived"
+t_case "a guest that could not make the folder again" 3 "build A: the guest could not make the folder again" run
 t_derive "$f/hostgone"; sed -i '' '/^hostgone|end/d' "$derived/1/HG.TXT"; t_play "$derived"
 t_case "a report with no end" 3 "build A's report has no end" run
 t_derive "$f/hostgone"; rm "$derived/1/HOLD"; t_play "$derived"
