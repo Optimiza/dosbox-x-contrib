@@ -1,8 +1,8 @@
 # dosbox-x-contrib: fixes for DOSBox-X, with the bench that measured them
 
-Fixes that landed in DOSBox-X, each with the bench that measured it. The
-first set is the directory cache: in a large folder, DOSBox-X stalls on the first read, can give
-two files one short name and ends searches MS-DOS continues.
+Fifteen fixes that DOSBox-X now ships, each with the bench that measured it and a page that
+says what was wrong. All are merged into `main-ai` and were checked against unpatched upstream
+and against real MS-DOS.
 
 ## The subjects
 
@@ -48,47 +48,48 @@ by the whole directory, and it never came back. The folder was a music library.
 
 Source: `battery.sh --real-dos`, cells `memory real a <1|20> base`, in [results/macos/battery-base-retention-exact-name.txt](results/macos/battery-base-retention-exact-name.txt).
 
-It is reported upstream as
-[issue 6823, "FindFirst copies and retains the whole directory on every call"](https://github.com/joncampbell123/dosbox-x/issues/6823).
-[The reporters' cases](docs/reporters.md) have their own page.
+It is upstream's
+[issue 6823, "FindFirst copies and retains the whole directory on every call"](https://github.com/joncampbell123/dosbox-x/issues/6823),
+and [the reporters' cases](docs/reporters.md) have their own page.
 
-DOSBox-X caches every host folder a DOS program looks into. Three costs sit in that cache, in
-`src/dos/drive_cache.cpp` and its search calls:
+DOSBox-X caches every host folder a DOS program looks into, and three costs sat in that cache:
 
 1. A program that only asks whether one file exists pays for every file of the folder. Every
-   FindFirst copies and sorts the whole directory, whatever the pattern, and a libc `access`,
-   `fopen` or `stat` makes one.
-2. The copy outlives the search. It is freed when the search runs to its end, or when all
-   2,048 search slots are taken and the emulator empties the whole table. That ends every
-   search still in progress.
-3. The first touch of a large folder stalls the emulator while the cache is built, and a
-   create or a delete makes it read the folder again.
+   FindFirst copied and sorted the whole directory, whatever the pattern.
+2. The copy outlived the search. It was freed when the search ran to its end, or when all
+   2,048 slots were taken and the emulator emptied the table, ending every search in progress.
+3. The first touch of a large folder stalled the emulator, and a create or a delete made it
+   read the folder again.
 
-Subjects 1 and 2 fix the first two, subject 3 the stall and subject 11 the second read. The
-three costs are described as they stand at `4e0b6adcf`.
+Subjects 1 and 2 close the first two, 3 the stall and 11 the second read. Upstream later merged
+[another author's fix for the same cost](docs/pr6831.md), and our
+[pull request 6852](https://github.com/joncampbell123/dosbox-x/pull/6852) keeps alive the
+searches it ended.
 
-Since then upstream merged [another author's pull request for the same cost](docs/pr6831.md),
-so `main-ai` gives a search's memory back. It now ends four kinds of search that MS-DOS
-continues: [issue 6851](https://github.com/joncampbell123/dosbox-x/issues/6851) shows them, and pull request 6852 keeps them alive.
+The other group is what the DOS itself answers: a command on a drive that is not mounted ended
+the emulator, a divide error looped forever, a path was read its own way, and a label search
+took a slot nobody gave back. Subjects 13 to 17 close those.
 
 ## How it is measured
 
-- A check is a small DOS program and the host script that runs it headless in two builds and
+- A check is a small DOS program and the script that runs it headless in two builds and
   compares what they print.
-- Every figure compares a patched build with unpatched upstream `main-ai` at the commit its page names, mostly `4e0b6adcf`.
-- The referee is a real MS-DOS 7.10, booted inside the emulator from a Windows 98 SE disk
-  image. The bench boots MS-DOS 6.22 and FreeDOS beside it.
-- Every fix that is done is built on macOS and on Windows, and proved on each host whose code
-  it changes.
-- A run that measured nothing reads INVALID, never as a pass.
+- Every figure compares a patched build with unpatched upstream `main-ai` at the commit its
+  page names, mostly `4e0b6adcf`.
+- The referee is a real MS-DOS 7.10 booted from a Windows 98 SE disk image; the bench boots
+  MS-DOS 6.22 and FreeDOS beside it.
+- Every fix is built and proved on each host whose code it changes, and a run that measured
+  nothing reads INVALID, never as a pass.
+- The bench follows `main-ai` as it moves: subject 17's label slot was re-measured after
+  upstream's search fixes, with no `All slots full` line and 20000 answers.
 
 [How it is measured](docs/method.md) has the rest, and [what was seen and left](docs/left.md)
 lists what no fix here closes.
 
 ## Running it
 
-A clone runs with two DOSBox-X executables, the DJGPP cross compiler and, on macOS, GNU
-`timeout`. Nothing opens a window.
+A clone needs two DOSBox-X executables, the DJGPP cross compiler and, on macOS, GNU `timeout`.
+Nothing opens a window.
 
 ```sh
 # the tests of the scripts themselves: no emulator, macOS only
@@ -99,11 +100,10 @@ bench/drift.sh <unpatched dosbox-x> <patched dosbox-x> off
 ```
 
 [bench/README.md](bench/README.md) says what each script needs, shows and prints. The MS-DOS
-cells need a hard disk image of your own whose DOS boots. The large folder is any folder of
-yours.
+cells need a disk image whose DOS boots; the large folder is any folder of yours.
 
-Each push runs `shellcheck` and those tests on GitHub, but `battery.test.sh`, which needs eight
-cores. A cell needs an emulator, so it runs by hand.
+Each push runs `shellcheck` and those tests on GitHub; `battery.test.sh` needs eight cores and a
+cell needs an emulator, so both run by hand.
 
 The branches and the bench were written with AI assistance (Claude Fable 5.2 and DeepSeek
 Flash), so under the project's Artificial Intelligence Policy they do not comply for `master` and

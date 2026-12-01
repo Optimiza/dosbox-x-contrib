@@ -87,6 +87,8 @@ t_derive "$f"; rm "$derived/2/OUT.TXT"; t_play "$derived"
 t_case "a run that left no output" 3 "build A's run of \"label c: X\" (label-q-x-control) left no output" run
 t_derive "$f"; rm "$derived/2/OUT.TXT"; echo 3 > "$derived/2/EXIT"; echo 'the run left no OUT.TXT' > "$derived/2/INVALID"; t_play "$derived"
 t_case "on macOS a run the launcher refused, whose code is the launcher's" 3 "the launcher refused build A's run of \"label c: X\" (label-q-x-control): the run left no OUT.TXT; before it, build A: \"label q: X\"" run
+t_derive "$f"; rm "$derived/2/OUT.TXT"; echo 7 > "$derived/2/EXIT"; echo 'the run left no OUT.TXT' > "$derived/2/INVALID"; t_play "$derived"
+t_case "a run the emulator died on, leaving nothing: its code, not the launcher's" 3 "build A: \"label c: X\" (label-q-x-control) ended the emulator: exit 7" run
 t_derive "$f"; sed -i '' 's/^A:/C:/' "$derived/19/OUT.TXT"; t_play "$derived"
 t_case "NODRIVE.EXE that left C: current" 3 "build A's run of \"cd\" (cur-cd) had C: current, not A:" run
 t_derive "$f"; sed -i '' 's/^C:/A:/' "$derived/2/OUT.TXT"; t_play "$derived"

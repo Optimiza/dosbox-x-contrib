@@ -180,7 +180,9 @@ run_one() {
         cat "$run/launcher.txt" >&2
         not_trusted "build $label did not start"
     fi
-    # On macOS the report's code is launch.sh's own when it refused the run, not the emulator's.
+    # On macOS launch.sh refuses a run that left nothing with its own 3, and keeps the emulator's
+    # own code when the emulator is what failed: only the 3 is a refusal here, anything else is
+    # the emulator's death with the INVALID line beside it.
     # On Windows a run windows.ps1 killed at its bound reports the -1 of the kill.
     if [ "$HOST_KIND" = windows ]; then
         bound=$(tr -d '\r' < "$run/launcher.txt" | sed -n 's/^windows\.ps1: INVALID: the emulator \(passed the bound of [0-9]* s\) and was killed$/\1/p')
@@ -193,7 +195,7 @@ run_one() {
     else
         code=$(sed -n 's/^launch\.sh: exit code: //p' "$run/report.txt")
         refused=$(sed -n 's/^launch\.sh: INVALID: //p' "$run/report.txt")
-        if [ -n "$refused" ]; then not_trusted "the launcher refused build $label's run of \"$line\" ($name): $refused"; fi
+        if [ -n "$refused" ] && [ "$code" = 3 ]; then not_trusted "the launcher refused build $label's run of \"$line\" ($name): $refused"; fi
     fi
     case "${code#-}" in ''|*[!0-9]*) not_trusted "the launcher's report of build $label's run of \"$line\" ($name) names no exit code" ;; esac
     if [ "$code" -ne 0 ]; then

@@ -88,7 +88,10 @@ elif [ ! -s "$output" ]; then
 elif [ -n "$before" ] && [ "$(stamp "$output")" = "$before" ]; then
     why="$output was not written by this run"
 fi
-if [ -n "$why" ]; then rc=3; fi
+# INVALID is the launcher's own verdict and 3 its code, but only when the emulator did not fail
+# on its own: a run that died and left nothing keeps the code that says how, and the report
+# carries the INVALID line beside it.
+if [ -n "$why" ] && [ "$rc" -eq 0 ]; then rc=3; fi
 
 {
     echo "launch.sh: binary: $binary"
