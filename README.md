@@ -1,8 +1,8 @@
 # dosbox-x-contrib: fixes for DOSBox-X, with the bench that measured them
 
-Fifteen fixes that DOSBox-X now ships, each with the bench that measured it and a page that
-says what was wrong. All are merged into `main-ai` and were checked against unpatched upstream
-and against real MS-DOS.
+Fifteen fixes that DOSBox-X now ships, each with the bench that measured it and a page
+saying what was wrong. All are merged into `main-ai`, checked against unpatched upstream and
+real MS-DOS. Five more await review in [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## The subjects
 
@@ -26,6 +26,11 @@ figures.
 | 15 | [Ten shell commands answer MS-DOS's message on a drive that is not mounted](docs/15-unmounted-answers.md) | merged | nothing | [pull request 6911, "Answer MS-DOS's message on a drive that is not mounted, instead of the path"](https://github.com/joncampbell123/dosbox-x/pull/6911), merged; proved on macOS and Windows |
 | 16 | [The INT 21h path calls read a path as MS-DOS does](docs/16-int21h-paths.md) | merged | nothing | [pull request 6917, the INT 21h path calls](https://github.com/joncampbell123/dosbox-x/pull/6917), merged; proved on macOS and Windows |
 | 17 | [A search for the volume label releases the slot it takes](docs/17-searches.md) | merged | nothing | [pull request 6918, the volume-label search](https://github.com/joncampbell123/dosbox-x/pull/6918), merged; proved on macOS and Windows |
+| 18 | [ATTRIB prints the path it looked up, without the quotes it was given](docs/18-attrib-quotes.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929), open; proved on macOS and Windows |
+| 19 | [ATTRIB refuses a path longer than the buffer it copies, and keeps the `.*` inside it](docs/19-attrib-bounds.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; measured with AddressSanitizer on macOS and with a probe that was removed |
+| 20 | [The directory cache adds a folder beside a deleted one, not inside it](docs/20-addentry-parent.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; the cache shown instrumented, no program reaches the state |
+| 21 | [TestDir appends a separator only when it fits](docs/21-testdir-separator.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; bounded from the code, no path reaches it |
+| 22 | [MoveEntry carries the sorted flag with the lists it moves](docs/22-moveentry-flag.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; from the code, no sequence sets the flag false |
 
 - Subjects 7 and 8 are withdrawn: the `DIR` fix of subject 7 is a commit of subject 4, and the
   defect of subject 8 was not there.
@@ -34,7 +39,7 @@ figures.
 - Subject 11 stands on `main-ai` at `72ee221bf`, which has [pull request 6874, "Keep code page handlers across a cache reset"](https://github.com/joncampbell123/dosbox-x/pull/6874) merged.
 - Subjects 1 and 4 and subject 2's label slot were one branch, `dta-searches-mainai`, merged and
   removed from the fork. Each page names its commits.
-- The numbers are this repository's own; a four-digit number is upstream's.
+- Numbers are this repository's own; a four-digit one is upstream's.
 
 ## The problem, and the case that showed it
 
@@ -48,7 +53,7 @@ by the whole directory, and it never came back. The folder was a music library.
 
 Source: `battery.sh --real-dos`, cells `memory real a <1|20> base`, in [results/macos/battery-base-retention-exact-name.txt](results/macos/battery-base-retention-exact-name.txt).
 
-It is upstream's
+Upstream's
 [issue 6823, "FindFirst copies and retains the whole directory on every call"](https://github.com/joncampbell123/dosbox-x/issues/6823),
 and [the reporters' cases](docs/reporters.md) have their own page.
 
