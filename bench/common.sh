@@ -287,6 +287,16 @@ dirgone_tree() {
     done
 }
 
+# copycache_tree <dir>: D:\C holds the two long-named files whose short names are LONGER~1.TXT and
+# LONGER~2.TXT, and X.TXT to copy. LONGER~1.TXT holds TWO and LONGER~2.TXT holds ONE, which is the
+# order DOSBox-X gives them.
+copycache_tree() {
+    mkdir -p "$1/C" || return
+    printf 'ONE' > "$1/C/Longer name one.txt" || return
+    printf 'TWO' > "$1/C/Longer name two.txt" || return
+    printf 'X' > "$1/C/X.TXT"
+}
+
 # exact_whole <report>: EXACT's trailer counts the lines above it.
 exact_whole() {
     awk -F'|' '$1 == "end" { split($2, a, "="); t = a[2] } $1 != "end" { n++ } END { exit !(n > 0 && n == t + 0) }' "$1"

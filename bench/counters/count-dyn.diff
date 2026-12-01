@@ -1,6 +1,8 @@
+diff --git a/src/cpu/core_dyn_x86/cache.h b/src/cpu/core_dyn_x86/cache.h
+index 091722abd..15cb26ac1 100644
 --- a/src/cpu/core_dyn_x86/cache.h
 +++ b/src/cpu/core_dyn_x86/cache.h
-@@ -590,6 +590,16 @@
+@@ -595,6 +595,16 @@ static void cache_close(void) {
  
  static void cache_reset(void) {
  	if (cache_initialized) {
@@ -14,6 +16,6 @@
 +				resets, free_n, used_n, maps_n, (unsigned long)sizeof(CodePageHandler),
 +				pages_total * (unsigned long)sizeof(CodePageHandler) + maps_total * 4096ul);
 +		}
- 		for (;;) {
- 			if (cache.used_pages) {
- 				CodePageHandler * cpage=cache.used_pages;
+ 		while (cache.used_pages) cache.used_pages->ClearRelease();
+ 
+ 		if (cache_blocks == NULL) {

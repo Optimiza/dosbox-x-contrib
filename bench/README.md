@@ -28,6 +28,7 @@ program sees when it does anything but run one search to its end. The code under
 | [`attrprobe.sh`](#attrprobesh) | `attrprb.c` | whether two builds answer alike when a file is deleted or has its attribute changed while searches are open |
 | [`delete.sh`](#deletesh) | `delprb.c` | whether two builds delete the same files of a folder of long names, and keep the short names of the files left |
 | [`dirgone.sh`](#dirgonesh) | `dirgone.c` | whether two builds answer alike when a search is left open in a directory that is then removed or renamed |
+| [`copycache.sh`](#copycachesh) | the shell's `DEL`, `COPY` and `TYPE` | whether the short name of a file still opens it after another file is deleted and a copy creates one |
 | [`lfnren.sh`](#lfnrensh) | `lfnren.c` | whether the short names of a directory's long-named files still open the same files after a rename of the directory |
 | [`attrsem.sh`](#attrsemsh) | `attrsem.c`, then the shell's `ATTRIB` and `DIR` | whether two builds answer alike around a change of the hidden, system and read-only attributes |
 | [`sidefx.sh`](#sidefxsh) | `sidefx.c`, or the shell's `VOL` and `LABEL` | what else an attribute change does: a file the host added shows, or a label the guest set is overwritten |
@@ -1037,6 +1038,29 @@ report has no case or no trailer.
 - FreeDOS can give a directory made right after a removal the removed one's place on the disk.
   In DIRGONE's sequence that place is not free, and FreeDOS answers as both MS-DOS.
 - Every call is one MS-DOS 6.22 has, so `realdos.sh` runs it whole on the three DOS.
+
+## copycache.sh
+
+**What it shows.** Whether the short name of a file still opens that file once a neighbour is
+deleted and the shell's `COPY` creates another one in the same folder. A build that drops the
+short names with the directory cache, or hands a freed one to the new file, opens nothing or
+opens the wrong file.
+
+`D:\C` holds `Longer name one.txt` and `Longer name two.txt`, whose short names are
+`LONGER~2.TXT` and `LONGER~1.TXT` in that order, and `X.TXT`. Each guest deletes
+`LONGER~1.TXT`, copies `X.TXT` to `Y.TXT` and types `LONGER~2.TXT`, then lists the folder.
+
+**How it is called.**
+
+```sh
+copycache.sh <build A> <build B> <on|off>
+```
+
+**What it prints.** Each build's path, version line and what `LONGER~2.TXT` opened with the
+folder listed under it, then the lines that differ.
+
+**Exit codes.** `0` alike, `1` different, `2` usage, `3` INVALID: a run collected nothing, or a
+report is empty, which keeps the run's directory and names it.
 
 ## lfnren.sh
 
