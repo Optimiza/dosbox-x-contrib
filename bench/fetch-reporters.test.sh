@@ -6,7 +6,6 @@ set -u
 # shellcheck source=testlib.sh
 . "$(dirname "$0")/testlib.sh"
 t_begin
-f=$here/fixtures
 stub=$work/stubs
 mkdir -p "$stub" "$work/folder" || exit 3
 

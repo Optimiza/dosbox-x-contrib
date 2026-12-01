@@ -82,10 +82,10 @@ fat_reports() {
         if [ "$label" = A ]; then binary=$build_a; else binary=$build_b; fi
         guest_run "$label" "$binary" "$tmp/dempty" "" DOSANS.TXT "$SECONDS_BOUND" \
             "c:" "imgmake v.img -t hd -size $FAT_MB" 'mount d -u' 'imgmount d v.img' \
-            'md d:\x' 'md d:\x\subdir' 'copy c:\foo.txt d:\' \
-            'copy c:\x\foo.txt d:\x\' 'copy c:\x\bar.txt d:\x\' 'copy c:\x\zed.txt d:\x\' \
-            'copy c:\x\noext d:\x\' 'copy c:\x\a.b d:\x\' 'copy c:\x\mixcase.txt d:\x\' \
-            'copy c:\x\alphat~1.mid d:\x\' 'copy c:\x\subdir\inner.txt d:\x\subdir\' \
+            'md d:\x' 'md d:\x\subdir' "copy c:\\foo.txt d:\\" \
+            "copy c:\\x\\foo.txt d:\\x\\" "copy c:\\x\\bar.txt d:\\x\\" "copy c:\\x\\zed.txt d:\\x\\" \
+            "copy c:\\x\\noext d:\\x\\" "copy c:\\x\\a.b d:\\x\\" "copy c:\\x\\mixcase.txt d:\\x\\" \
+            "copy c:\\x\\alphat~1.mid d:\\x\\" "copy c:\\x\\subdir\\inner.txt d:\\x\\subdir\\" \
             "c:" 'DOSANS.EXE D:\X C:\DOSANS.TXT'
         LC_ALL=C tr -d '\r' < "$guest_out" > "$tmp/report-$label.txt" || invalid "build $label's report could not be read"
         echo "$tool: build $label: $binary ($emu_version)"
