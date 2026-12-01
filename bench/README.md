@@ -1740,6 +1740,13 @@ of an MS-DOS 6.22 disk, which the run copies onto the 7.10 disk.
 FreeDOS answers INVALID there: none of its drivers leaves a drive MSCDEX can open. The run says
 MSCDEX's version and refuses a CD it did not give the letter D:.
 
+The `nodrive` arm cannot be recorded on FreeDOS: the message its `ATTRIB` writes for a path it
+cannot find stays on the screen, never in the output the arm redirects, so the answer would be
+filed empty.
+
+Its `ATTRIB` is not on the path either; it is one of the packages in `C:\PACKAGES\BASE`, and
+installing it would not move the message.
+
 **How it is called.**
 
 ```sh
