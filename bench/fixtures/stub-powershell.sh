@@ -11,7 +11,7 @@ while [ $# -gt 0 ]; do
         -Run) run=$2; shift ;;
         -Output) output=$2; shift ;;
         -File|-Build|-Seconds|-Held|-Go|-LimitKb|-ExecutionPolicy) shift ;;
-        -NoProfile|-NonInteractive) ;;
+        -NoProfile|-NonInteractive|-UnitTests) ;;
         *) echo "stub-powershell: unknown argument: $1" >&2; exit 2 ;;
     esac
     shift

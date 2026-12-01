@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # nodrive.sh's verdicts against captured runs, no emulator: bash nodrive.test.sh
-# fixtures/nodrive holds the fixed build against itself on macOS: 108 starts, 27 cases, a line and
-# its control in turn, build A's 54 then build B's. Every line reaches its last line; the deaths
-# and the codes the tests need are written into a derived fixture, as the ones that ended the
-# emulator on an unmounted drive, before the fix merged upstream, printed.
+# fixtures/nodrive holds the fixed build against itself on macOS: a line and its control in turn,
+# every case's starts for build A, then the same for build B. Every line reaches its last line;
+# the deaths and the codes the tests need are written into a derived fixture, as a build that
+# ended the emulator on an unmounted drive printed them.
 set -u
 # shellcheck source=testlib.sh
 . "$(dirname "$0")/testlib.sh"
@@ -13,18 +13,6 @@ run() { "$here/nodrive.sh" "$build_a" "$build_b"; }
 
 # dies <dir> <code>: that run ended the emulator with the shell's code for it.
 dies() { echo "$2" > "$1/EXIT"; rm -f "$1/OUT.TXT"; }
-
-# survive <dir> <answer> <call>...: those calls, which died, reach their last line instead, the
-# answer printed before it.
-survive() {
-    local d=$1 answer=$2 n
-    shift 2
-    for n in "$@"; do
-        echo 0 > "$d/$n/EXIT"
-        if [ -n "$answer" ]; then printf '%s\r\n' "$answer" >> "$d/$n/OUT.TXT"; fi
-        printf 'nodrive-end\r\n' >> "$d/$n/OUT.TXT"
-    done
-}
 
 t_play "$f"
 t_case "every line reaches its last line, alike" 0 "nodrive.sh: ALIKE" run
@@ -162,10 +150,10 @@ A-xcopy-q-control 10" bounds
 whole_of() { bash -c 'tool=t here=$1; . "$here/common.sh" && cd "$2" && printf "[%s] [%s] [%s]\n" "$(whole C:/dosbox/d.exe)" "$(whole /c/w/d.exe)" "$(whole d.exe)"' _ "$here" "$work"; }
 t_case "a path from a drive letter or from the root is kept, another is named from here" 0 "[C:/dosbox/d.exe] [/c/w/d.exe] [$work/d.exe]" whole_of
 # fixtures/nodrive-windows holds the fixed build against itself on Windows, as windows.ps1 wrote
-# its starts and as stub-powershell.sh plays them, the build's path replaced: 116 starts, 29 cases
-# (the two IMGMAKE -source and START lines are Windows only), a line and its control in turn,
-# build A's 58 then build B's. Every line reaches its last line; the exceptions and the kill the
-# tests need are written into a derived fixture.
+# its starts and as stub-powershell.sh plays them, the build's path replaced: the IMGMAKE -source
+# and START lines are Windows only, so its case list is longer than the macOS one. Every line
+# reaches its last line; the exceptions and the kill the tests need are written into a derived
+# fixture.
 w=$here/fixtures/nodrive-windows
 mkdir -p "$work/winbin" || exit 3
 printf '#!/bin/sh\necho MINGW64_NT-10.0-26300\n' > "$work/winbin/uname"

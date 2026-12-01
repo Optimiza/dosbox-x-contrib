@@ -78,7 +78,9 @@ if [ -n "$version" ]; then echo "launch.sh: version: $version" > "$report"; else
 # An INVALID file holds the reason launch.sh gives when it refuses a run; an EXIT file is the exit
 # code for that call alone, as the launcher's report names it.
 if [ -f "$from/INVALID" ]; then echo "launch.sh: INVALID: $(cat "$from/INVALID")" >> "$report"; fi
-if [ -f "$from/EXIT" ]; then
+# STUB_RC is a launcher that refuses the run, whatever the recording says: every recorded run
+# keeps its own code, 0 included, so the fixture would otherwise answer that.
+if [ -z "${STUB_RC:-}" ] && [ -f "$from/EXIT" ]; then
     echo "launch.sh: exit code: $(cat "$from/EXIT")" >> "$report"
     exit "$(cat "$from/EXIT")"
 fi

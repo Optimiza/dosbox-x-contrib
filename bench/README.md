@@ -2366,8 +2366,8 @@ bash <name>.test.sh
   stands in for a build.
 - `battery.test.sh` plays one level up. `fixtures/stub-script.sh` stands in for every script
   and plays what each printed in one real run of the battery.
-- `fixtures/stub-powershell.sh` stands in for PowerShell running `windows.ps1`, for the cases
-  of `dirtest.test.sh` that play a Windows run.
+- `fixtures/stub-powershell.sh` stands in for PowerShell running `windows.ps1`, for the Windows
+  cases of `dirtest.test.sh`, `findlife.test.sh` and `nodrive.test.sh`.
 - `fixtures/record-powershell.sh` is that stub's other end: on Windows it runs `windows.ps1` for
   real and keeps what each run left, so the Windows sets are captured there and never by hand.
 - `batch.test.sh` plays the timers, the sampler and the judge through stand-ins of its own.
