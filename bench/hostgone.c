@@ -146,6 +146,14 @@ int main(int argc, char **argv)
         made = path_call(0x3900, argv[1]);
         fprintf(g_out, "hostgone|made|rc=%d\n", made);
         step("after", argv[1]);
+        /* The entry AddEntry can leave inside the folder it was asked to add: the folder's own
+         * name, a child the host never made. */
+        {
+            const char *leaf = strrchr(argv[1], '\\');
+            char child[200];
+            snprintf(child, sizeof child, "%s\\%s", argv[1], leaf ? leaf + 1 : argv[1]);
+            fprintf(g_out, "hostgone|child|cd=%d\n", path_call(0x3B00, child));
+        }
         fprintf(g_out, "hostgone|end\n");
         fclose(g_out);
         __dpmi_free_dos_memory(sel);

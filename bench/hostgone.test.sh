@@ -14,6 +14,7 @@ t_case "two reports alike" 0 "hostgone.sh: ALIKE" run
 t_case "the folder listed whole before the host deleted it" 0 "hostgone|before|listed=7|.,..,F0001.TXT,F0002.TXT,F0003.TXT,F0004.TXT,F0005.TXT" run
 t_case "and made again empty, the host's folder gone" 0 "hostgone|made|rc=0
 hostgone|after|listed=2|.,.." run
+t_case "with no child under its own name" 0 "hostgone|child|cd=3" run
 t_derive "$f/hostgone"; sed -i '' 's/^hostgone|after|.*/hostgone|after|listed=3|.,..,X/' "$derived/1/HG.TXT"; t_play "$derived"
 t_case "a build whose listing keeps an entry of the folder the host deleted" 1 "< hostgone|after|listed=3|.,..,X" run
 t_derive "$f/hostgone"; sed -i '' 's/^hostgone|released=1/hostgone|released=0/' "$derived/2/HG.TXT"; t_play "$derived"
