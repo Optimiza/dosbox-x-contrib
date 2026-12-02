@@ -14,3 +14,6 @@
 -help, branch:      exited rc=0, stderr 4228 bytes
 -helpdebug, branch: exited rc=0, stderr 1337 bytes
 -tests, branch:     exited rc=0, stdout 9303 bytes; GTEST_OUTPUT XML: 68 tests, 0 failures
+
+-tests, base, stdout to a file and stderr to NUL:   did not exit within 30 s; the file was empty
+-tests, branch, the same:                           exited rc=0; 9302 bytes of gtest output in the file

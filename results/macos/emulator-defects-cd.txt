@@ -4,10 +4,11 @@
 # Date: 2026-12-02
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x 5d9e0d33a  caa25e00ffe392b8faf59e8c7d069260e8eaf313304a4a747026c27440d1ef4e
-#   branch  emulator-defects-mainai 5dd9d0e77  b03c153e6e51791ba897fdfb58068efc97dd54e49604cfa32514b1052193b541
-# The same commits are on cdrom-routing-mainai; probe and track: bench/fixtures/probes/.
+#   branch  cdrom-routing-mainai 259e68f5df  a1b3f2b958a0620e404456b611e9d4f42fb60812830697ac89496213fbee4bc7
+# probe and tracks: bench/fixtures/probes/.
 
 routing swapped, base:    peak L=24570 R=24570
 routing swapped, branch:  peak L=24570 R=8194
 routing normal, base:     peak L=8194 R=24570
 routing normal, branch:   peak L=8194 R=24570
+4-channel track, branch:  rc=0, PLAYCD-OK (the routing is skipped)
