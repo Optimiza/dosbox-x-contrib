@@ -5,13 +5,13 @@
 #       (`REQ <id> EXEC <command>`); each line is a reply, quoted.
 # Host: Windows 11 on the Alienware (optim@192.168.1.41), the Visual Studio x64 build
 # Date: 2026-12-02
-# Branch: debugger-vrd-bpm-mainai, 68e057956e, cut from main-ai c49728b2e3
+# Branch: debugger-vrd-bpm-mainai, 5a2c5febbb, cut from main-ai c49728b2e3
 # Builds (source commit, sha256 of the executable):
-#   branch  debugger-vrd-bpm-mainai 68e057956e  f4f239bdd3fbe34a4e7b777f703a91ca47a7ed727b1be555df4cba9827abea65
+#   branch  debugger-vrd-bpm-mainai 5a2c5febbb  60bad5444a6e2e72f43c0fa9fc7330e454f466ac1d8bce80d1899a6a92768d29
 # Conf: machine=svga_s3, cpu core=normal, cycles=fixed 50000, no autoexec, headless.
 #       -tests: 68 tests, 0 failures, rc=0 (GTEST_OUTPUT XML).
 
-## Subject 27, branch 68e057956e, Windows
+## Subject 27, branch 5a2c5febbb, Windows
 
 start (-break-start), release five seconds, BREAK:  EIP=d186 CS=f000 ESP=7f8 (the shell)
 SM 9000:0000 042:                 DEBUG: Memory changed (1 bytes)
@@ -23,7 +23,7 @@ release one second, BREAK:        EIP=fea6 CS=f000 ESP=7f2
 BPLIST:                           00. BPMEM 9000:0000 (43)
 release two seconds, BREAK:       EIP=d186 CS=f000 ESP=7f8 (control: no fire)
 
-## Subject 28, branch 68e057956e, Windows
+## Subject 28, branch 5a2c5febbb, Windows
 
 BPDEL *:                          DEBUG: Breakpoints deleted.
 BP F000:FEA6:                     DEBUG: Set breakpoint at F000:FEA6

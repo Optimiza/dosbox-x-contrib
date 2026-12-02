@@ -3,7 +3,7 @@
 A `BPM` row was armed on zero. The list printed `00` and the first check compared memory
 against it, so a row set on a byte that was not `00` stopped the machine at the first check
 after a release instead of when the byte changed. Offered upstream in the branch
-`debugger-vrd-bpm-mainai` (head `68e057956e`), on `main-ai` at `c49728b2e3`.
+`debugger-vrd-bpm-mainai` (head `5a2c5febbb`), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
