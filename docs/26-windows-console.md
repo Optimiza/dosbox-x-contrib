@@ -7,7 +7,8 @@ for Enter.
 A console is now opened only when the stream a command writes to has nowhere to go: stderr for
 the informational commands, stdout for `-tests`. The menu and `-console` still open one when
 asked. Offered upstream in the branch `windows-command-line-mainai` (head `08922ec934`, [pull
-request 6936](https://github.com/joncampbell123/dosbox-x/pull/6936)), on `main-ai` at `5d9e0d33a`.
+request 6936](https://github.com/joncampbell123/dosbox-x/pull/6936), merged as `b6e480a019`), on
+`main-ai` at `5d9e0d33a`.
 
 ## What was wrong
 

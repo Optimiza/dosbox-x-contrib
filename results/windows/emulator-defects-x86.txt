@@ -2,7 +2,7 @@
 #       with mov ax,[bx] (a saved entry each), PXBYTE with inc ax (none).
 # Host: Windows, x64, MSVC 2022
 # Date: 2026-12-02
-# Pull request: https://github.com/joncampbell123/dosbox-x/pull/6934, open
+# Pull request: https://github.com/joncampbell123/dosbox-x/pull/6934, merged as e490f6cfe7
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x 5d9e0d33a  cd68117cf388540b8726d24dad158daf4b2811523fd52f9b8db665ee99ccac74
 #   branch  dynamic-core-blocks-mainai dec48f3ddf  5e30ebd2b282e767f8cd3f85973f02fedb2a494ea80d2f4ac5289b96bdf3d992

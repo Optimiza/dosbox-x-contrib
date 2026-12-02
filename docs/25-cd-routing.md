@@ -6,7 +6,8 @@ frame.
 
 The frame is read before it is written now, and the stride is the track's channel count. Offered
 upstream in the branch `cdrom-routing-mainai` (head `259e68f5df`, [pull request
-6935](https://github.com/joncampbell123/dosbox-x/pull/6935)), on `main-ai` at `5d9e0d33a`.
+6935](https://github.com/joncampbell123/dosbox-x/pull/6935), merged as `3bee9f499f`), on `main-ai`
+at `5d9e0d33a`.
 
 ## What was wrong
 

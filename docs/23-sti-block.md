@@ -6,7 +6,8 @@ entries overflowed when the block closed.
 
 The extra opcode is granted until a run cap; the `STI` that reaches it ends the block. Offered
 upstream in the branch `dynamic-core-blocks-mainai` (head `dec48f3ddf`, [pull request
-6934](https://github.com/joncampbell123/dosbox-x/pull/6934)), on `main-ai` at `5d9e0d33a`.
+6934](https://github.com/joncampbell123/dosbox-x/pull/6934), merged as `e490f6cfe7`), on `main-ai`
+at `5d9e0d33a`.
 
 ## What was wrong
 

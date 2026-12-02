@@ -32,10 +32,14 @@ drafted here for a pull request or a comment.
   merged as `c843f9784`.
 - The three branches of the emulator work: `dynamic-core-blocks-mainai` (the dynamic cores' block
   endings and the saved-entry table's edge), `cdrom-routing-mainai` (a swapped channel routing)
-  and `windows-command-line-mainai` (the command-line answers and their exit status). The block
-  work is [pull request 6934](https://github.com/joncampbell123/dosbox-x/pull/6934). The routing is
-  [pull request 6935](https://github.com/joncampbell123/dosbox-x/pull/6935), and the command line
-  is [pull request 6936](https://github.com/joncampbell123/dosbox-x/pull/6936).
+  and `windows-command-line-mainai` (the command-line answers and their exit status), all merged.
+
+  The block work is [pull request 6934](https://github.com/joncampbell123/dosbox-x/pull/6934),
+  merged as `e490f6cfe7`. The routing is
+  [pull request 6935](https://github.com/joncampbell123/dosbox-x/pull/6935), merged as
+  `3bee9f499f`. The command line is
+  [pull request 6936](https://github.com/joncampbell123/dosbox-x/pull/6936), merged as
+  `b6e480a019`.
 - `dos-shell-drives-mainai` is merged, through
   [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929),
   as `51385dde2`; the branch is still on the fork.

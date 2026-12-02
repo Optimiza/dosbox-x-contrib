@@ -2,7 +2,7 @@
 #       SDL_AUDIODRIVER=disk; each line is each channel's peak.
 # Host: Windows, x64
 # Date: 2026-12-02
-# Pull request: https://github.com/joncampbell123/dosbox-x/pull/6935, open
+# Pull request: https://github.com/joncampbell123/dosbox-x/pull/6935, merged as 3bee9f499f
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x 5d9e0d33a  cd68117cf388540b8726d24dad158daf4b2811523fd52f9b8db665ee99ccac74
 #   branch  cdrom-routing-mainai 259e68f5df  0e4452eb2e2e42c03eab6f176e0c3bdce9bb733ad0dd4bd92f91472a0d8a0301
