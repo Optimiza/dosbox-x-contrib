@@ -1,13 +1,11 @@
 # dosbox-x-contrib: fixes for DOSBox-X, with the bench that measured them
 
-The fixes that DOSBox-X ships, each with the bench that measured it and a page saying what was
-wrong. All are merged into `main-ai`, checked against unpatched upstream and real MS-DOS, the last
-five through [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929).
+The fixes DOSBox-X ships, each with its bench and a page. All are merged
+into `main-ai` except four in the branch `emulator-defects-mainai`.
 
 ## The subjects
 
-Each subject is one fix and has one page: what was wrong, what the fix changes and the
-figures.
+Each subject is one fix and one page: what was wrong, the fix and the figures.
 
 | # | Subject | Branch | Needs | State |
 | --- | --- | --- | --- | --- |
@@ -31,6 +29,10 @@ figures.
 | 20 | [The directory cache adds a folder beside a deleted one, not inside it](docs/20-addentry-parent.md) | merged | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; the cache shown instrumented, no program reaches the state |
 | 21 | [TestDir appends a separator only when it fits](docs/21-testdir-separator.md) | merged | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; bounded from the code, no path reaches it |
 | 22 | [MoveEntry carries the sorted flag with the lists it moves](docs/22-moveentry-flag.md) | merged | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; from the code, no sequence sets the flag false |
+| 23 | [A run of STI ends its dynamic-core block](docs/23-sti-block.md) | `emulator-defects-mainai` | nothing | the branch, its pull request not opened yet; proved on macOS, with FreeDOS 1.4 and MS-DOS 7.10 booted |
+| 24 | [A dynamic-core block ends before its stubs no longer fit](docs/24-block-guard.md) | `emulator-defects-mainai` | nothing | the branch, not opened yet; measured at the block size it was found with; the larger block upstream uses changes nothing |
+| 25 | [A swapped CD channel routing swaps the frame](docs/25-cd-routing.md) | `emulator-defects-mainai` | nothing | the branch, not opened yet; proved by capture on macOS and Windows |
+| 26 | [On Windows, the command-line answers do not wait for Enter](docs/26-windows-console.md) | `emulator-defects-mainai` | nothing | the branch, not opened yet; proved on Windows, the Visual Studio build |
 
 - Subjects 7 and 8 are withdrawn: the `DIR` fix of subject 7 is a commit of subject 4, and the
   defect of subject 8 was not there.
@@ -78,6 +80,9 @@ Then the shell and the local drive: ATTRIB's quotes and two of its buffers, and 
 cache and directory test. Subjects 18 to 22 merged in
 [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
+Then the emulator outside DOS: two dynamic-core blocks, the CD player’s routing and
+Windows’ answers. Subjects 23 to 26.
+
 ## How it is measured
 
 - A check is a small DOS program and the script that runs it headless in two builds and
@@ -86,10 +91,10 @@ cache and directory test. Subjects 18 to 22 merged in
   names.
 - The referee is a real MS-DOS 7.10 booted from a Windows 98 SE disk image; the bench boots
   MS-DOS 6.22 and FreeDOS beside it.
-- Every fix is built and proved on each host whose code it changes, and a run that measured
-  nothing reads INVALID, never as a pass.
+- Every fix is built and proved on each host it changes, or its page says why not; a run that
+  measured nothing reads INVALID, never as a pass.
 - The bench follows `main-ai` as it moves: subject 17's label slot was re-measured after
-  upstream's search fixes, with no `All slots full` line and 20000 answers.
+  upstream's search fixes, with no `All slots full` line.
 
 [How it is measured](docs/method.md) has the rest, and [what was seen and left](docs/left.md)
 lists what no fix here closes.

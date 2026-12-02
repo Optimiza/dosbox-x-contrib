@@ -1,0 +1,58 @@
+# 24. A dynamic-core block ends before its stubs no longer fit
+
+A program could end the emulator when its code filled the dynamic core's cache and a run of x87
+opcodes needed more bytes than the cache block they were compiled into.
+
+The block now stops while its largest opcodes and the stubs it owes still fit. Merged upstream in
+the branch `emulator-defects-mainai`, on `main-ai` at `5d9e0d33a`.
+
+## What was wrong
+
+The decoder limited a block to 32 opcodes, and the cache block it was opened in limited the bytes.
+Opcodes that carry an exception check leave a stub behind, emitted only when the block closes, so
+a run of x87 opcodes could need more than the block held.
+
+`cache_closeblock` exited with `CacheBlock overrun 2 written N size M` when the emitted block did
+not fit and a following block stopped it from growing. Upstream has since enlarged the cache
+block, which hides the case for the opcodes measured but does not bound what a block writes.
+
+## What the fix changes
+
+Before each opcode the decoder measures what it has written, the largest opcode it has seen, the
+saved entries owed and the largest stub emitted so far. It stops when three of those opcodes plus
+the owed stubs and one more opcode's stubs would not fit. The extra opcode after an `STI` is
+always decoded.
+
+## The figures
+
+The probe is 34,000 `FWAIT` bytes followed by 2,000 memory-form x87 opcodes, on `core=dynamic`,
+macOS ARM64. It ran with `CACHE_MAXSIZE` at `4096*2`, the limit the defect was found with:
+
+| Build | Result |
+| --- | --- |
+| unpatched `main-ai` | `CacheBlock overrun 2 written 9188 size 8640`, rc=1 |
+| the branch | rc=0, `PROBE2C6-OK` |
+
+Source: the lines are in [results/macos/emulator-defects-dynrec.txt](../results/macos/emulator-defects-dynrec.txt); the probe is `bench/fixtures/probes/probe2c6.asm`.
+
+With `CACHE_MAXSIZE` at its current `4096*3` both builds complete, because the largest block
+measured writes 9,316 bytes, below the smallest block a merge gives a decoder. The guard changes
+nothing a program sees and keeps the class closed.
+
+## What a program can notice
+
+With the smaller limit, a program running a long run of x87 memory opcodes after the cache filled
+was ended by the emulator. It now runs. With the current limit, nothing changes.
+
+## How to check it
+
+Run `bench/fixtures/probes/probe2c6.asm` with `CACHE_MAXSIZE` set back to `4096*2` on both builds.
+
+## What it needs
+
+Nothing.
+
+## What is left
+
+The reserve is an estimate from the block's own opcodes, not a proof: it can stop a block early,
+and the code does not promise it is never late.

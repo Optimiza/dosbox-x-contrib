@@ -1,0 +1,22 @@
+# Subjects 23 and 24: the dynamic core's block endings.
+# 2026-12-02. macOS ARM64 (Mac16,10), core=dynamic (the ARM64 dynamic recompiler).
+# Base: upstream/main-ai 5d9e0d33a, built from a worktree. Branch: emulator-defects-mainai,
+# head 1eb246a32. Probe sources: bench/fixtures/probes/probe2b.asm and probe2c6.asm.
+
+## Subject 23: 3,000 STI then exit (probe2b.asm)
+sti macos own dos, base:    rc=139, no DONE2B.TXT
+sti macos own dos, branch:  rc=0, DONE2B.TXT (the guest printed PROBE2B-OK)
+sti freedos 1.4, base:      rc=139, no C:\RES2B.TXT in the image
+sti freedos 1.4, branch:    rc=0, C:\RES2B.TXT = PROBE2B-OK
+sti msdos 7.10, base:       rc=139, no C:\RES2B.TXT in the image
+sti msdos 7.10, branch:     rc=0, C:\RES2B.TXT = PROBE2B-OK
+# FreeDOS 1.4 booted from FD14LITE.img and MS-DOS 7.10 from hdd.img, each a copy with the probe
+# staged as C:\PROBE2B.COM and a boot batch that runs it and powers off with APMOFF.COM.
+
+## Subject 24: 34,000 FWAIT bytes then 2,000 memory-form x87 opcodes (probe2c6.asm, FILL=35500)
+block guard, CACHE_MAXSIZE 4096*2, base:    E_Exit: CacheBlock overrun 2 written 9188 size 8640; rc=1
+block guard, CACHE_MAXSIZE 4096*2, branch:  rc=0, PROBE2C6-OK
+block guard, CACHE_MAXSIZE 4096*3, base:    rc=0, PROBE2C6-OK
+block guard, CACHE_MAXSIZE 4096*3, branch:  rc=0, PROBE2C6-OK
+# With 4096*3 the largest block measured closes with written=9316 (probe2c4: 32-bit addressing
+# from 16-bit code), below the block's size, so the overrun is not reached on today's base.

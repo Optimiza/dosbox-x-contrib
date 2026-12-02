@@ -1,0 +1,47 @@
+# 23. A run of STI ends its dynamic-core block
+
+A program that runs a long series of `STI` could end the emulator: each `STI` grants one extra
+opcode, and when that extra opcode was another `STI` the block never ended. Its table of 512 saved
+entries overflowed when the block closed.
+
+The extra opcode is now granted only after an `STI` that is not itself the extra one. Merged
+upstream in the branch `emulator-defects-mainai`, on `main-ai` at `5d9e0d33a`.
+
+## What was wrong
+
+The block decoder set the opcode budget to one on every `STI`. 3,000 `STI` in a row wrote past the
+512 saved entries and the emulator died closing the block.
+
+## What the fix changes
+
+A flag remembers whether the opcode just decoded was the extra one after an `STI`; when it was,
+the `STI` grants nothing and the block ends.
+
+## The figures
+
+A program of 3,000 `STI` and an exit, on `core=dynamic`, the ARM64 dynamic core:
+
+| Build | The emulator's own DOS | FreeDOS 1.4 booted | MS-DOS 7.10 booted |
+| --- | --- | --- | --- |
+| unpatched `main-ai` | rc=139, no result file | rc=139, no result file | rc=139, no result file |
+| the branch | rc=0, `PROBE2B-OK` | rc=0, `PROBE2B-OK` | rc=0, `PROBE2B-OK` |
+
+Source: the lines are in [results/macos/emulator-defects-dynrec.txt](../results/macos/emulator-defects-dynrec.txt); the probe is `bench/fixtures/probes/probe2b.asm`.
+
+## What a program can notice
+
+A program with a long run of `STI` survives instead of ending the emulator. Nothing else changes:
+the block is two opcodes long instead of unbounded.
+
+## How to check it
+
+Build the branch and run `bench/fixtures/probes/probe2b.asm` on `core=dynamic`, from a DOS prompt
+or a booted image.
+
+## What it needs
+
+Nothing.
+
+## What is left
+
+A block that begins with a run of `STI` now closes after the second one. That is the rule working.
