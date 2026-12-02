@@ -1,0 +1,10 @@
+# Subject 24 on the x86 dynamic core. 2026-12-02, Alienware, MSVC x64 build.
+# Base: upstream/main-ai 5d9e0d33a. Branch: dynamic-core-blocks-mainai, head 6244d12.
+# Probe: bench/fixtures/probes/probex86.asm, run with core=dynamic_x86 and
+# dynamic core cache block size=65536, headless. PXTBL fills with `mov ax,[bx]` (a saved
+# entry each); PXBYTE with `inc ax` (none).
+
+PXTBL, base:    rc=-1073741819 (0xC0000005), no result file
+PXBYTE, base:   rc=-1073741819 (0xC0000005), no result file
+PXTBL, branch:  rc=0, PROBEX86-OK
+PXBYTE, branch: rc=0, PROBEX86-OK

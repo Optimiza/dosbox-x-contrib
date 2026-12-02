@@ -1,7 +1,7 @@
 # Subject 26: the command-line answers on Windows.
 # 2026-12-02, Alienware, MSVC x64 build, each command started with stdout and stderr redirected
 # and bounded at 10 seconds. Base: upstream/main-ai 5d9e0d33a. Branch: emulator-defects-mainai,
-# head 5dd9d0e77.
+# head 5dd9d0e77 (the same commits are on windows-command-line-mainai).
 
 -version, base:     still running after 10 s
 -help, base:        still running after 10 s

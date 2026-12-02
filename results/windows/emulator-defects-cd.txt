@@ -1,6 +1,6 @@
 # Subject 25 on Windows: the CD player's channel routing.
 # 2026-12-02, Alienware, MSVC x64 build from the same commits, capture with SDL_AUDIODRIVER=disk.
-# Base: upstream/main-ai 5d9e0d33a. Branch: emulator-defects-mainai, head 5dd9d0e77.
+# Base: upstream/main-ai 5d9e0d33a. Branch: emulator-defects-mainai, head 5dd9d0e77 (the same commits are on cdrom-routing-mainai).
 
 routing swapped, base:    peak L=24567 R=24567
 routing swapped, branch:  peak L=24570 R=8193

@@ -1,5 +1,4 @@
-# The track the CD routing probe plays: left 440 Hz at a quarter of full scale, right 880 Hz at
-# three quarters, so a lost or swapped channel shows in the per-channel peak.
+# Left 440 Hz at a quarter of full scale, right 880 Hz at three quarters.
 import math, struct, wave
 rate = 44100
 seconds = 4

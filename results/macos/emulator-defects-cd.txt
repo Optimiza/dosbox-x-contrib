@@ -1,5 +1,5 @@
 # Subject 25: the CD player's channel routing. macOS, 2026-12-02.
-# Base: upstream/main-ai 5d9e0d33a. Branch: emulator-defects-mainai, head 5dd9d0e77.
+# Base: upstream/main-ai 5d9e0d33a. Branch: emulator-defects-mainai, head 5dd9d0e77 (the same commits are on cdrom-routing-mainai).
 # Probe: bench/fixtures/probes/playcd.asm (SWAP=1 sets out[0]=1, out[1]=0 through MSCDEX IOCTL 3),
 # playing track.cue over track.wav, whose left peaks at 0.25 and right at 0.75.
 # Capture: SDL_AUDIODRIVER=disk, SDL_DISKAUDIOFILE=<out>.wav; peaks measured over the capture.

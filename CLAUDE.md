@@ -31,6 +31,10 @@ drafted here for a pull request or a comment.
 - `upstream-findings-mainai` carries the five old defects the review of that work found, in
   `IMGMOUNT`, the shell and the rename path: [pull request 6922](https://github.com/joncampbell123/dosbox-x/pull/6922),
   merged as `c843f9784`.
+- The three branches of the emulator work: `dynamic-core-blocks-mainai` (the dynamic cores' block
+  endings and the saved-entry table's edge), `cdrom-routing-mainai` (a swapped channel routing)
+  and `windows-command-line-mainai` (the command-line answers and their exit status), their pull
+  requests not opened yet.
 - `dos-shell-drives-mainai` is merged, through
   [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929),
   as `51385dde2`; the branch is still on the fork.

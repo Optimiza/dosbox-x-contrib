@@ -5,7 +5,7 @@ channel and wrote the same frame back in the same pass. A mono track was stepped
 frame.
 
 The frame is read before it is written now, and the stride is the track's channel count. Merged
-upstream in the branch `emulator-defects-mainai`, on `main-ai` at `5d9e0d33a`.
+upstream in the branch `cdrom-routing-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
 

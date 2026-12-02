@@ -1,6 +1,4 @@
-; 2b: a run of STI must end its dynrec block.
-; Each STI grants one extra opcode; before the fix every extra opcode was another STI, so the
-; block never ended and its save_info_dynrec table (512 entries) overflowed at the block's close.
+; 3,000 STI, then exit: before the fix the run never ended its dynrec block.
 bits 16
 org 100h
 

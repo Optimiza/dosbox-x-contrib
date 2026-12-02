@@ -1,6 +1,4 @@
-; 2e: ask MSCDEX for a swapped channel routing, play the CD's first audio track, and let the
-; emulator mix it. The image player reads a channel and writes the same frame back in the same
-; pass, so a swapped routing loses one channel; the fix reads the frame before writing it.
+; Swap the CD channel routing, play track 1, and let the mixer record it.
 bits 16
 org 100h
 

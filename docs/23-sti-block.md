@@ -5,7 +5,7 @@ opcode, and when that extra opcode was another `STI` the block never ended. Its 
 entries overflowed when the block closed.
 
 The extra opcode is granted until a run cap; the `STI` that reaches it ends the block. Merged
-upstream in the branch `emulator-defects-mainai`, on `main-ai` at `5d9e0d33a`.
+upstream in the branch `dynamic-core-blocks-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
 

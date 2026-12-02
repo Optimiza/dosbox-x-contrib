@@ -4,7 +4,7 @@ A program could end the emulator when its code filled the dynamic core's cache a
 opcodes needed more bytes than the cache block they were compiled into.
 
 The block now stops while its largest opcodes and the stubs it owes still fit. Merged upstream in
-the branch `emulator-defects-mainai`, on `main-ai` at `5d9e0d33a`.
+the branch `dynamic-core-blocks-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
 
@@ -23,6 +23,9 @@ owed and the largest stub so far. It stops when three of those opcodes plus the 
 one more opcode's stubs would not fit. The opcode after an `STI` is decoded unless the run has
 reached its cap.
 
+A block also stops at the saved-entry table's edge, which a raised block size could otherwise
+reach.
+
 ## The figures
 
 The probe is 34,000 `FWAIT` bytes followed by 2,000 memory-form x87 opcodes, on `core=dynamic`,
@@ -37,8 +40,18 @@ Source: the lines are in [results/macos/emulator-defects-dynrec.txt](../results/
 
 With `CACHE_MAXSIZE` at its current `4096*3` both builds complete, because the largest block
 measured writes 9,316 bytes, below the smallest block a merge gives a decoder. The guard changes
-nothing a program sees and keeps the class closed in this decoder. The x86 dynamic core has no
-equivalent guard, and this page does not cover it.
+nothing a program sees and keeps the class closed.
+
+The x86 dynamic core carries the same two bounds. With `core=dynamic_x86` and its
+`dynamic core cache block size` at 65536, the same program, built with `mov ax,[bx]` and with
+`inc ax`, ends the unpatched build:
+
+| Build, x86 core, 64 KiB blocks | Result |
+| --- | --- |
+| unpatched `main-ai` | rc=0xC0000005, no result file |
+| the branch | rc=0, `PROBEX86-OK` |
+
+Source: the lines are in [results/windows/emulator-defects-x86.txt](../results/windows/emulator-defects-x86.txt); the probe is `bench/fixtures/probes/probex86.asm`.
 
 ## What a program can notice
 

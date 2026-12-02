@@ -1,6 +1,4 @@
-; 2c: fill the code cache to its fragmented tail with a cheap opcode, then run memory-form x87
-; opcodes there. The tail gives a block the remainders the previous closes left, which can be
-; smaller than what the x87 stubs need.
+; Fill the code cache with FWAITs, then run memory-form x87 in its fragmented tail.
 bits 16
 org 100h
 
