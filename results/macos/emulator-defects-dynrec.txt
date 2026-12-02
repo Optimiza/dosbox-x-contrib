@@ -1,7 +1,7 @@
 # Subjects 23 and 24: the dynamic core's block endings.
 # 2026-12-02. macOS ARM64 (Mac16,10), core=dynamic (the ARM64 dynamic recompiler).
 # Base: upstream/main-ai 5d9e0d33a, built from a worktree. Branch: emulator-defects-mainai,
-# head 1eb246a32. Probe sources: bench/fixtures/probes/probe2b.asm and probe2c6.asm.
+# head 5dd9d0e77. Probe sources: bench/fixtures/probes/probe2b.asm and probe2c6.asm.
 
 ## Subject 23: 3,000 STI then exit (probe2b.asm)
 sti macos own dos, base:    rc=139, no DONE2B.TXT

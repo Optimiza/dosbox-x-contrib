@@ -44,4 +44,6 @@ Nothing.
 
 ## What is left
 
-A block that begins with a run of `STI` now closes after the second one. That is the rule working.
+A run of `STI` is capped: the 33rd ends the block and loses the extra opcode, so an interrupt
+already pending can be taken before the instruction it should have waited for. Every shorter run
+keeps it, and the cap keeps the block far inside its cache size.

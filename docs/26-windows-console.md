@@ -4,9 +4,9 @@ A script asking the emulator for its version got no answer and no exit: on Windo
 informational commands and `-tests` opened a console of their own, reopened `CONOUT$` and paused
 for Enter.
 
-A console is now opened only when neither stdout nor stderr is a valid handle, and the pause is
-for that console alone. Merged upstream in the branch `emulator-defects-mainai`, on `main-ai` at
-`5d9e0d33a`.
+A console is now opened only when the stream a command writes to has nowhere to go: stderr for
+the informational commands, stdout for `-tests`. The menu and `-console` still open one when
+asked. Merged upstream in the branch `emulator-defects-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
 
@@ -16,9 +16,9 @@ process had somewhere to write and no keyboard, and waited.
 
 ## What the fix changes
 
-A valid stdout or stderr handle, a console or a file, is left alone: no console, no reopening, no
-pause. A double-clicked launch has neither and gets both. The informational commands also leave
-with status 0 instead of main's 1.
+A valid stream, a console or a file, is left alone: no console, no reopening, no pause for it.
+The menu's Show console and `-console` allocate one as before. The informational commands also
+leave with status 0 instead of main's 1.
 
 ## The figures
 
@@ -48,5 +48,5 @@ Nothing.
 
 ## What is left
 
-A launch with no valid output handle, a double-click or a shortcut, still opens a console and
+A launch whose stream has nowhere to go, a double-click or a shortcut, still opens a console and
 waits for Enter. That is the window the pause exists for.
