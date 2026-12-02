@@ -1,6 +1,7 @@
 # dosbox-x-contrib: fixes for DOSBox-X, with the bench that measured them
 
-The fixes DOSBox-X ships, each with its bench and a page. All are merged into `main-ai`.
+The fixes offered to DOSBox-X, each with its bench and a page; the State column says where each
+one stands.
 
 ## The subjects
 
@@ -32,6 +33,7 @@ Each subject is one fix and one page: what was wrong, the fix and the figures.
 | 24 | [A dynamic-core block ends before its stubs no longer fit](docs/24-block-guard.md) | merged | nothing | [pull request 6934](https://github.com/joncampbell123/dosbox-x/pull/6934), merged as `e490f6cfe7`; proved on the ARM64 and x86 dynamic cores |
 | 25 | [A swapped CD channel routing swaps the frame](docs/25-cd-routing.md) | merged | nothing | [pull request 6935](https://github.com/joncampbell123/dosbox-x/pull/6935), merged as `3bee9f499f`; proved by capture on macOS and Windows |
 | 26 | [On Windows, the command-line answers do not wait for Enter](docs/26-windows-console.md) | merged | nothing | [pull request 6936](https://github.com/joncampbell123/dosbox-x/pull/6936), merged as `b6e480a019`; proved on Windows, the Visual Studio build |
+| 27 | [A memory breakpoint keeps the byte it was armed on](docs/27-bpm-row.md) | `debugger-vrd-bpm-mainai` | nothing | open; the pull request is not opened yet |
 
 - Subjects 7 and 8 are withdrawn: the `DIR` fix of subject 7 is a commit of subject 4, and the
   defect of subject 8 was not there.

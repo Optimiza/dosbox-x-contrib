@@ -57,6 +57,7 @@ command and its exit code, which the run printed apart from its lines.
 | [`windows/emulator-defects-x86.txt`](windows/emulator-defects-x86.txt) | subject 24 on the x86 dynamic core: the byte guard and the saved-entry table's edge |
 | [`macos/emulator-defects-cd.txt`](macos/emulator-defects-cd.txt), [`windows/emulator-defects-cd.txt`](windows/emulator-defects-cd.txt) | subject 25: a swapped CD channel routing on both hosts, each channel's peak |
 | [`windows/emulator-defects-console.txt`](windows/emulator-defects-console.txt) | subject 26: the command-line answers on Windows, redirected and bounded |
+| [`macos/emulator-defects-bpm.txt`](macos/emulator-defects-bpm.txt) | subject 27: a memory breakpoint's row on `main-ai` and on the branch, each in its own live session |
 
 Pull request 6831 is
 [another author's pull request, "Release directory search snapshots when searches end"](https://github.com/joncampbell123/dosbox-x/pull/6831).
@@ -89,9 +90,10 @@ The whole reports behind one run are kept too, as the recording the battery's ow
 
 These hold for every file here.
 
-- **The builds.** Every build is upstream `main-ai` at `4e0b6adcf`, or a branch cut from it,
-  plus two lines without which that revision does not compile, but the files named `dta-` are of
-  `ac2787a42` and its branch. The patched builds are named by their branch and commit.
+- **The builds.** Every build is the upstream `main-ai` commit its own file names, or a branch
+  cut from it, and the patched builds are named by their branch and commit. The builds of
+  `4e0b6adcf` carry two lines without which that revision does not compile, and the files named
+  `dta-` are of `ac2787a42` and its branch.
 - **The branches.** Only the branches offered upstream are published, on the fork
   `Optimiza/dosbox-x`.
 - **The large folder.** A music library of 169,457 files with long names, read-only and not
