@@ -4,7 +4,7 @@
 # Date: 2026-12-02
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x 5d9e0d33a      caa25e00ffe392b8faf59e8c7d069260e8eaf313304a4a747026c27440d1ef4e
-#   branch  dynamic-core-blocks-mainai 721fe97985  e59536caa1a340014b279ba4f90a04a860cefa3793dadaab8c6fa1d709ca247e
+#   branch  dynamic-core-blocks-mainai fd45d553df  e5222e6e6f8078631540d50a34d92af9b5c3bd567f4aa6499b499f55194e61bf
 # Probes: bench/fixtures/probes/.
 
 ## Subject 23: 3,000 STI then exit (probe2b.asm)
