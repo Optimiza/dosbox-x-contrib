@@ -2,10 +2,12 @@
 #       SDL_AUDIODRIVER=disk; each line is each channel's peak.
 # Host: Windows, x64
 # Date: 2026-12-02
-# Builds (source commit; the executables were not kept):
-#   base    joncampbell123/dosbox-x 5d9e0d33a
-#   branch  emulator-defects-mainai 5dd9d0e77 (the same commits are on cdrom-routing-mainai)
+# Builds (source commit, sha256 of the executable):
+#   base    joncampbell123/dosbox-x 5d9e0d33a  cd68117cf388540b8726d24dad158daf4b2811523fd52f9b8db665ee99ccac74
+#   branch  cdrom-routing-mainai 259e68f5df  0e4452eb2e2e42c03eab6f176e0c3bdce9bb733ad0dd4bd92f91472a0d8a0301
 
-routing swapped, base:    peak L=24567 R=24567
+routing swapped, base:    peak L=24569 R=24569
 routing swapped, branch:  peak L=24570 R=8193
+routing normal, base:     peak L=8193 R=24569
 routing normal, branch:   peak L=8193 R=24567
+# -tests: 68 passed on the Windows build above; 68 passed on the macOS build of 259e68f5df.

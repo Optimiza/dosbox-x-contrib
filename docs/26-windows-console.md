@@ -6,7 +6,8 @@ for Enter.
 
 A console is now opened only when the stream a command writes to has nowhere to go: stderr for
 the informational commands, stdout for `-tests`. The menu and `-console` still open one when
-asked. Offered upstream in the branch `windows-command-line-mainai`, on `main-ai` at `5d9e0d33a`.
+asked. Offered upstream in the branch `windows-command-line-mainai` (head `08922ec934`), on `main-ai` at
+`5d9e0d33a`.
 
 ## What was wrong
 
@@ -30,6 +31,7 @@ The Visual Studio x64 build, each command started from a command line with its o
 | `-help` | still running after 10 s | exits, rc=0 |
 | `-helpdebug` | still running after 10 s | exits, rc=0 |
 | `-tests` | still running after 10 s | exits, rc=0, 68 tests |
+| `-tests`, stdout to a file, stderr to NUL | still running after 30 s, file empty | exits, rc=0, output in the file |
 
 Source: the lines are in [results/windows/emulator-defects-console.txt](../results/windows/emulator-defects-console.txt); `-tests` leaves its verdict in `GTEST_OUTPUT`.
 

@@ -4,7 +4,7 @@ A program could end the emulator when its code filled the dynamic core's cache a
 opcodes needed more bytes than the cache block they were compiled into.
 
 The block now stops while its largest opcodes and the stubs it owes still fit. Offered upstream in
-the branch `dynamic-core-blocks-mainai`, on `main-ai` at `5d9e0d33a`.
+the branch `dynamic-core-blocks-mainai` (head `dec48f3ddf`), on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
 
@@ -43,13 +43,13 @@ measured writes 9,316 bytes, below the smallest block a merge gives a decoder. T
 nothing a program sees and keeps the class closed.
 
 The x86 dynamic core carries the same two bounds. With `core=dynamic_x86` and its
-`dynamic core cache block size` at 65536, the same program, built with `mov ax,[bx]` and with
-`inc ax`, ends the unpatched build:
+`dynamic core cache block size` at 65536, each of these programs ends the unpatched build:
 
-| Build, x86 core, 64 KiB blocks | Result |
-| --- | --- |
-| unpatched `main-ai` | rc=0xC0000005, no result file |
-| the branch | rc=0, `PROBEX86-OK` |
+| Probe, x86 core, 64 KiB blocks | Unpatched `main-ai` | The branch |
+| --- | --- | --- |
+| `mov ax,[bx]` | rc=0xC0000005 | `PROBEX86-OK` |
+| `inc ax` | rc=0xC0000005 | `PROBEX86-OK` |
+| `fadd dword [bx]`, exceptions unmasked | rc=0xC0000005 | `PXFADD-OK` |
 
 Source: the lines are in [results/windows/emulator-defects-x86.txt](../results/windows/emulator-defects-x86.txt); the probe is `bench/fixtures/probes/probex86.asm`.
 

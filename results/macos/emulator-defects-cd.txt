@@ -5,7 +5,8 @@
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x 5d9e0d33a  caa25e00ffe392b8faf59e8c7d069260e8eaf313304a4a747026c27440d1ef4e
 #   branch  cdrom-routing-mainai 259e68f5df  a1b3f2b958a0620e404456b611e9d4f42fb60812830697ac89496213fbee4bc7
-# probe and tracks: bench/fixtures/probes/.
+# probe and tracks: bench/fixtures/probes/. -tests: 68 passed on the macOS build above; 68
+# passed on the Windows build of the same commit.
 
 routing swapped, base:    peak L=24570 R=24570
 routing swapped, branch:  peak L=24570 R=8194

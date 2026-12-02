@@ -5,7 +5,7 @@ channel and wrote the same frame back in the same pass. A mono track was stepped
 frame.
 
 The frame is read before it is written now, and the stride is the track's channel count. Offered
-upstream in the branch `cdrom-routing-mainai`, on `main-ai` at `5d9e0d33a`.
+upstream in the branch `cdrom-routing-mainai` (head `259e68f5df`), on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
 

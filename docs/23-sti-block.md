@@ -5,7 +5,8 @@ opcode, and when that extra opcode was another `STI` the block never ended. Its 
 entries overflowed when the block closed.
 
 The extra opcode is granted until a run cap; the `STI` that reaches it ends the block. Offered
-upstream in the branch `dynamic-core-blocks-mainai`, on `main-ai` at `5d9e0d33a`.
+upstream in the branch `dynamic-core-blocks-mainai` (head `dec48f3ddf`), on `main-ai` at
+`5d9e0d33a`.
 
 ## What was wrong
 
@@ -43,6 +44,6 @@ Nothing.
 
 ## What is left
 
-A run of `STI` is capped: the 33rd ends the block and loses the extra opcode, so an interrupt
-already pending can be taken before the instruction it should have waited for. Every shorter run
-keeps it, and the cap keeps the block far inside its cache size.
+A run of `STI` is capped, and a run that does not fit the block is cut too: in both cases the
+STI at the cut loses the extra opcode, so an interrupt already pending can be taken before the
+instruction it should have waited for. Every run that fits keeps it.
