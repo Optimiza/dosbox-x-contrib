@@ -4,7 +4,7 @@
 folder the cache still held and the guest made it again, the new entry landed inside the copy the
 cache still had of the deleted folder.
 
-It resolves the parent now, as `HoldsFolderOf` and `TakeEntry` already did. Offered upstream as part
+It resolves the parent now, as `HoldsFolderOf` and `TakeEntry` already did. Merged upstream as part
 of [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## What was wrong

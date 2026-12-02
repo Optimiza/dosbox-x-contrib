@@ -1,7 +1,7 @@
 # 18. ATTRIB prints the path it looked up, without the quotes it was given
 
 `ATTRIB "q:\A.TXT"` on a drive that is not mounted answers `Path not found - q:\A.TXT`, the name
-the shell checked, where it echoed the argument as it was typed. Offered upstream as part of
+the shell checked, where it echoed the argument as it was typed. Merged upstream as part of
 [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## What was wrong

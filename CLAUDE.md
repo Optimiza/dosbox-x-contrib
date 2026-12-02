@@ -30,7 +30,10 @@ drafted here for a pull request or a comment.
 - `dta-searches-mainai` was merged and removed from the fork.
 - `upstream-findings-mainai` carries the five old defects the review of that work found, in
   `IMGMOUNT`, the shell and the rename path: [pull request 6922](https://github.com/joncampbell123/dosbox-x/pull/6922),
-  open against `main-ai`.
+  merged as `c843f9784`.
+- `dos-shell-drives-mainai` is merged, through
+  [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929),
+  as `51385dde2`; the branch is still on the fork.
 - Upstream `main-ai` holds the merges of
   [pull request 6877, "Answer INT 21h 4Eh and the label and root searches as MS-DOS does"](https://github.com/joncampbell123/dosbox-x/pull/6877)
   and [pull request 6878, "Answer a search on a CD image as MSCDEX does"](https://github.com/joncampbell123/dosbox-x/pull/6878).

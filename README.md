@@ -1,8 +1,8 @@
 # dosbox-x-contrib: fixes for DOSBox-X, with the bench that measured them
 
-Fifteen fixes that DOSBox-X now ships, each with the bench that measured it and a page
-saying what was wrong. All are merged into `main-ai`, checked against unpatched upstream and
-real MS-DOS. Five more await review in [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929).
+The fixes that DOSBox-X ships, each with the bench that measured it and a page saying what was
+wrong. All are merged into `main-ai`, checked against unpatched upstream and real MS-DOS, the last
+five through [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## The subjects
 
@@ -26,11 +26,11 @@ figures.
 | 15 | [Ten shell commands answer MS-DOS's message on a drive that is not mounted](docs/15-unmounted-answers.md) | merged | nothing | [pull request 6911, "Answer MS-DOS's message on a drive that is not mounted, instead of the path"](https://github.com/joncampbell123/dosbox-x/pull/6911), merged; proved on macOS and Windows |
 | 16 | [The INT 21h path calls read a path as MS-DOS does](docs/16-int21h-paths.md) | merged | nothing | [pull request 6917, the INT 21h path calls](https://github.com/joncampbell123/dosbox-x/pull/6917), merged; proved on macOS and Windows |
 | 17 | [A search for the volume label releases the slot it takes](docs/17-searches.md) | merged | nothing | [pull request 6918, the volume-label search](https://github.com/joncampbell123/dosbox-x/pull/6918), merged; proved on macOS and Windows |
-| 18 | [ATTRIB prints the path it looked up, without the quotes it was given](docs/18-attrib-quotes.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929), open; proved on macOS and Windows |
-| 19 | [ATTRIB refuses a path longer than the buffer it copies, and keeps the `.*` inside it](docs/19-attrib-bounds.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; measured with AddressSanitizer on macOS and with a probe that was removed |
-| 20 | [The directory cache adds a folder beside a deleted one, not inside it](docs/20-addentry-parent.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; the cache shown instrumented, no program reaches the state |
-| 21 | [TestDir appends a separator only when it fits](docs/21-testdir-separator.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; bounded from the code, no path reaches it |
-| 22 | [MoveEntry carries the sorted flag with the lists it moves](docs/22-moveentry-flag.md) | `dos-shell-drives-mainai` | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), open; from the code, no sequence sets the flag false |
+| 18 | [ATTRIB prints the path it looked up, without the quotes it was given](docs/18-attrib-quotes.md) | merged | nothing | [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; proved on macOS and Windows |
+| 19 | [ATTRIB refuses a path longer than the buffer it copies, and keeps the `.*` inside it](docs/19-attrib-bounds.md) | merged | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; measured with AddressSanitizer on macOS and with a probe that was removed |
+| 20 | [The directory cache adds a folder beside a deleted one, not inside it](docs/20-addentry-parent.md) | merged | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; the cache shown instrumented, no program reaches the state |
+| 21 | [TestDir appends a separator only when it fits](docs/21-testdir-separator.md) | merged | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; bounded from the code, no path reaches it |
+| 22 | [MoveEntry carries the sorted flag with the lists it moves](docs/22-moveentry-flag.md) | merged | nothing | [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929), merged; from the code, no sequence sets the flag false |
 
 - Subjects 7 and 8 are withdrawn: the `DIR` fix of subject 7 is a commit of subject 4, and the
   defect of subject 8 was not there.
@@ -75,7 +75,7 @@ Then came what the DOS itself answers: a command on a drive that is not mounted 
 emulator, a divide error looped, a path was read its own way. Subjects 13 to 17.
 
 Then the shell and the local drive: ATTRIB's quotes and two of its buffers, and three in the drive's
-cache and directory test. Subjects 18 to 22 are offered in
+cache and directory test. Subjects 18 to 22 merged in
 [pull request 6929](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## How it is measured

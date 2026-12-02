@@ -3,7 +3,7 @@
 `DOS_Drive_Cache::MoveEntry` swaps a moved folder's `fileList` and `longNameList` into its new
 entry but left `longNameListSorted` behind.
 
-The flag describes the list, so it travels with it now. Offered upstream as part of
+The flag describes the list, so it travels with it now. Merged upstream as part of
 [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## What was wrong

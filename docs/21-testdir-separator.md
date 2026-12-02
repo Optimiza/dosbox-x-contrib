@@ -4,7 +4,7 @@
 separator and its terminator are two bytes, and the host path can fill the array to its last one,
 so at a full buffer the append wrote past it.
 
-It runs only when both bytes are free now. Offered upstream as part of
+It runs only when both bytes are free now. Merged upstream as part of
 [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## What was wrong

@@ -2,7 +2,7 @@
 
 Two writes past a 257-byte local of `DOS_Shell::CMD_ATTRIB`: the argument was copied with `strcpy`
 and no length check, and the `.*` that long names append to a wildcard was added without asking
-whether its three bytes fit. Offered upstream as part of
+whether its three bytes fit. Merged upstream as part of
 [pull request 6929, "dos: five defects in ATTRIB, the local drive and its cache"](https://github.com/joncampbell123/dosbox-x/pull/6929).
 
 ## What was wrong
