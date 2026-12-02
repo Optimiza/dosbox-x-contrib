@@ -33,8 +33,9 @@ there, one release.
 Source: the sessions' replies are in [results/macos/emulator-defects-bpm.txt](../results/macos/emulator-defects-bpm.txt) and [results/windows/emulator-defects-bpm.txt](../results/windows/emulator-defects-bpm.txt).
 
 On the branch a write of `43` while stopped made the next release stop at `F000:FEA6`, and the
-list read `(43)`. A value in the list moves only when a row fires, so each stop above is the
-breakpoint's. A linear row on `10000`, past the first 64K, read `(42)` and fired the same way.
+list read `(43)`. These rows were armed on readable addresses, so their value moves only when
+they fire, and each stop above is the breakpoint's. A linear row on `10000`, past the first
+64K, read `(42)` and fired the same way.
 
 The Windows build ran the same sequence and stopped in the same places.
 

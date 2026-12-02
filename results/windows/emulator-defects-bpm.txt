@@ -38,5 +38,5 @@ release two seconds, BREAK:       EIP=fea6 CS=f000 ESP=7f2 (the code breakpoint 
 
 The channel's `BEGIN OK` answers a request taken, not a machine stopped; each stop is read from
 the registers after `BREAK`. The breakpoint's own console line is not part of the channel's
-reply on this build; the row's listed value, which only a fire changes, and the stop's address
-carry the case.
+reply on this build; the row's listed value, which for a row armed on a readable address only a
+fire changes, and the stop's address carry the case.

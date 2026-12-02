@@ -14,8 +14,9 @@
 #       head 310c4d7c26 69 passed, rc=0. The commits after 5a2c5febbb add the unit case and a
 #       comment in it, and change no emulator code, so the live sessions below are the branch's
 #       emulator code.
-# The row's value is written only by a breakpoint's fire (CheckBreakpoint's SetValue), so a
-# BPLIST that moves from the armed value is the fire; every release that did not fire left the
+# A row's value is rewritten when the row fires, or when a check first reads an address it
+# could not read at arming; these rows were armed on readable addresses, so a BPLIST that moves
+# from the armed value is the fire. Every release that did not fire left the
 # machine at F000:0000D186 (an iret, the shell's idle point) until stop's BREAK.
 
 ## Subject 27, base, unpatched c49728b2e3
