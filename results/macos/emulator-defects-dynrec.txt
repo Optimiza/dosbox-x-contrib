@@ -2,6 +2,7 @@
 #       2,000 fnstcw [bx+si]) on core=dynamic; each line is a run's exit code and result.
 # Host: macOS 26 on Apple silicon
 # Date: 2026-12-02
+# Pull request: https://github.com/joncampbell123/dosbox-x/pull/6934, open
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x 5d9e0d33a      caa25e00ffe392b8faf59e8c7d069260e8eaf313304a4a747026c27440d1ef4e
 #   branch  dynamic-core-blocks-mainai dec48f3ddf  c0000918f38a469f300b183ad3fa8b1abaa48731f741cfc4a622bf16e5f05e2d
