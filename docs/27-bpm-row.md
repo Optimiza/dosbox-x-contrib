@@ -3,7 +3,7 @@
 A `BPM` row was armed on zero. The list printed `00` and the first check compared memory
 against it, so a row set on a byte that was not `00` stopped the machine at the first check
 after a release instead of when the byte changed. Offered upstream in the branch
-`debugger-vrd-bpm-mainai` (head `94ddde625b`), on `main-ai` at `c49728b2e3`.
+`debugger-vrd-bpm-mainai` (head `310c4d7c26`), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
@@ -59,4 +59,4 @@ The branch also carries a unit case in the emulator's own suite: it writes a byt
 ## What is left
 
 A protected-mode row armed before the guest enters protected mode takes its byte at the first
-protected-mode check, and shows `00` until then; no case of that was measured.
+protected-mode check, and shows `??` until then; no case of that was measured.

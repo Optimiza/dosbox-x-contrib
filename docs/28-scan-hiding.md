@@ -2,19 +2,19 @@
 
 A memory row the check could not evaluate ended the scan of the whole breakpoint list, so a
 code breakpoint behind it never fired. Offered upstream in the branch `debugger-vrd-bpm-mainai`
-(head `94ddde625b`), on `main-ai` at `c49728b2e3`.
+(head `310c4d7c26`), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
 `CheckBreakpoint` walked the list and, for a row it could not evaluate, returned the answer that
 means "no breakpoint in the list". That covered a protected-mode row checked outside protected
-mode, a selector the GDT does not hold, an unreadable address, and the first check that sets a
-row's byte. Every row behind it was left unexamined for that instruction.
+mode, a selector the GDT does not hold, and an unreadable address. Every row behind it was left
+unexamined for that instruction.
 
 ## What the fix changes
 
-Each of those cases skips the row and goes on to the next one. The answer "no breakpoint" is
-still returned when the walk ends.
+Each of those cases skips the row and goes on to the next one, and the first check that sets a
+row's byte skips it too. The answer "no breakpoint" is still returned when the walk ends.
 
 ## The figures
 
