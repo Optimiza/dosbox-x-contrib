@@ -4,7 +4,7 @@ A program that runs a long series of `STI` could end the emulator: each `STI` gr
 opcode, and when that extra opcode was another `STI` the block never ended. Its table of 512 saved
 entries overflowed when the block closed.
 
-The extra opcode is now granted only after an `STI` that is not itself the extra one. Merged
+The extra opcode is granted until a run cap; the `STI` that reaches it ends the block. Merged
 upstream in the branch `emulator-defects-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong

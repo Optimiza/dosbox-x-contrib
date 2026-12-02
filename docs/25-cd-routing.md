@@ -50,4 +50,6 @@ Nothing.
 
 ## What is left
 
-A mono track applies the volume but no routing, which has no meaning with one channel.
+A mono track applies the volume but no routing, which has no meaning with one channel. The
+host-drive backends that play through the operating system accept the control and ignore it, as
+they did before this change.

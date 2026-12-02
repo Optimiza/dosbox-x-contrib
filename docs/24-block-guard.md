@@ -18,10 +18,10 @@ block, which hides the case for the opcodes measured but does not bound what a b
 
 ## What the fix changes
 
-Before each opcode the decoder measures what it has written, the largest opcode it has seen, the
-saved entries owed and the largest stub emitted so far. It stops when three of those opcodes plus
-the owed stubs and one more opcode's stubs would not fit. The extra opcode after an `STI` is
-always decoded.
+Before each opcode it measures what it has written, the largest opcode seen, the saved entries
+owed and the largest stub so far. It stops when three of those opcodes plus the owed stubs and
+one more opcode's stubs would not fit. The opcode after an `STI` is decoded unless the run has
+reached its cap.
 
 ## The figures
 
@@ -37,7 +37,8 @@ Source: the lines are in [results/macos/emulator-defects-dynrec.txt](../results/
 
 With `CACHE_MAXSIZE` at its current `4096*3` both builds complete, because the largest block
 measured writes 9,316 bytes, below the smallest block a merge gives a decoder. The guard changes
-nothing a program sees and keeps the class closed.
+nothing a program sees and keeps the class closed in this decoder. The x86 dynamic core has no
+equivalent guard, and this page does not cover it.
 
 ## What a program can notice
 
