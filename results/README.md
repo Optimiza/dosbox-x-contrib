@@ -57,7 +57,8 @@ command and its exit code, which the run printed apart from its lines.
 | [`windows/emulator-defects-x86.txt`](windows/emulator-defects-x86.txt) | subject 24 on the x86 dynamic core: the byte guard and the saved-entry table's edge |
 | [`macos/emulator-defects-cd.txt`](macos/emulator-defects-cd.txt), [`windows/emulator-defects-cd.txt`](windows/emulator-defects-cd.txt) | subject 25: a swapped CD channel routing on both hosts, each channel's peak |
 | [`windows/emulator-defects-console.txt`](windows/emulator-defects-console.txt) | subject 26: the command-line answers on Windows, redirected and bounded |
-| [`macos/emulator-defects-bpm.txt`](macos/emulator-defects-bpm.txt) | subject 27: a memory breakpoint's row on `main-ai` and on the branch, each in its own live session |
+| [`macos/emulator-defects-bpm.txt`](macos/emulator-defects-bpm.txt) | subjects 27 and 28: a memory breakpoint's row on `main-ai` and on the branch, each in its own live session, and a code breakpoint behind a row that cannot be read |
+| [`windows/emulator-defects-bpm.txt`](windows/emulator-defects-bpm.txt) | subjects 27 and 28 on the Windows build of the branch, driven over the debugger's own channel |
 
 Pull request 6831 is
 [another author's pull request, "Release directory search snapshots when searches end"](https://github.com/joncampbell123/dosbox-x/pull/6831).

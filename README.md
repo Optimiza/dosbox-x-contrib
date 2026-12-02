@@ -34,6 +34,7 @@ Each subject is one fix and one page: what was wrong, the fix and the figures.
 | 25 | [A swapped CD channel routing swaps the frame](docs/25-cd-routing.md) | merged | nothing | [pull request 6935](https://github.com/joncampbell123/dosbox-x/pull/6935), merged as `3bee9f499f`; proved by capture on macOS and Windows |
 | 26 | [On Windows, the command-line answers do not wait for Enter](docs/26-windows-console.md) | merged | nothing | [pull request 6936](https://github.com/joncampbell123/dosbox-x/pull/6936), merged as `b6e480a019`; proved on Windows, the Visual Studio build |
 | 27 | [A memory breakpoint keeps the byte it was armed on](docs/27-bpm-row.md) | `debugger-vrd-bpm-mainai` | nothing | open; the pull request is not opened yet |
+| 28 | [A memory row that cannot be read no longer hides the breakpoints behind it](docs/28-scan-hiding.md) | `debugger-vrd-bpm-mainai` | nothing | open; the pull request is not opened yet |
 
 - Subjects 7 and 8 are withdrawn: the `DIR` fix of subject 7 is a commit of subject 4, and the
   defect of subject 8 was not there.

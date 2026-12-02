@@ -3,7 +3,7 @@
 A `BPM` row was armed on zero. The list printed `00` and the first check compared memory
 against it, so a row set on a byte that was not `00` stopped the machine at the first check
 after a release instead of when the byte changed. Offered upstream in the branch
-`debugger-vrd-bpm-mainai` (head `23cb35680e`), on `main-ai` at `c49728b2e3`.
+`debugger-vrd-bpm-mainai` (head `68e057956e`), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
@@ -15,8 +15,10 @@ byte against it. `BPM`, `BPPM`, `BPLM` and `FM` build their rows there.
 
 Each command reads the byte after setting the row's type, at the address that type watches:
 the offset for a linear row, `GetAddress` for the others. `FM`'s own read left its byte
-uninitialized when the read failed, and it takes the same read now. `CheckBreakpoint` sets the
-byte at the first check that answers when arming could not.
+uninitialized when the read failed, and it takes the same read now.
+
+`CheckBreakpoint` sets the byte at the first check that answers when arming could not, and the
+list prints `??` until a check has read it.
 
 ## The figures
 
@@ -28,11 +30,13 @@ there, one release.
 | Unpatched `main-ai` | `00. BPMEM 9000:0000 (00)` | stopped at `F000:FEA6`; the list read `(42)` |
 | The branch | `00. BPMEM 9000:0000 (42)` | no stop; the list stayed `(42)` |
 
-Source: the sessions' replies are in [results/macos/emulator-defects-bpm.txt](../results/macos/emulator-defects-bpm.txt).
+Source: the sessions' replies are in [results/macos/emulator-defects-bpm.txt](../results/macos/emulator-defects-bpm.txt) and [results/windows/emulator-defects-bpm.txt](../results/windows/emulator-defects-bpm.txt).
 
 On the branch a write of `43` while stopped made the next release stop at `F000:FEA6`, and the
 list read `(43)`. A value in the list moves only when a row fires, so each stop above is the
 breakpoint's. A linear row on `10000`, past the first 64K, read `(42)` and fired the same way.
+
+The Windows build ran the same sequence and stopped in the same places.
 
 ## What a program can notice
 

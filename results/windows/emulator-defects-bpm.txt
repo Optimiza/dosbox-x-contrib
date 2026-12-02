@@ -1,0 +1,39 @@
+# What: the Windows build of the branch, booted to its own DOS shell; a byte written, a memory
+#       breakpoint armed and one release made, then a code breakpoint behind a protected-mode
+#       row. The emulator's debugger channel was driven from the macOS host through an ssh
+#       reverse tunnel by a small client sending the same requests the MCP server sends
+#       (`REQ <id> EXEC <command>`); each line is a reply, quoted.
+# Host: Windows 11 on the Alienware (optim@192.168.1.41), the Visual Studio x64 build
+# Date: 2026-12-02
+# Branch: debugger-vrd-bpm-mainai, 68e057956e, cut from main-ai c49728b2e3
+# Builds (source commit, sha256 of the executable):
+#   branch  debugger-vrd-bpm-mainai 68e057956e  f4f239bdd3fbe34a4e7b777f703a91ca47a7ed727b1be555df4cba9827abea65
+# Conf: machine=svga_s3, cpu core=normal, cycles=fixed 50000, no autoexec, headless.
+#       -tests: 68 tests, 0 failures, rc=0 (GTEST_OUTPUT XML).
+
+## Subject 27, branch 68e057956e, Windows
+
+start (-break-start), release five seconds, BREAK:  EIP=d186 CS=f000 ESP=7f8 (the shell)
+SM 9000:0000 042:                 DEBUG: Memory changed (1 bytes)
+BPM 9000:0000:                    DEBUG: Set memory breakpoint at 9000:0000
+BPLIST:                           00. BPMEM 9000:0000 (42)
+release two seconds, BREAK:       EIP=d186 CS=f000 ESP=7f8 (control: the byte did not change)
+SM 9000:0000 043:                 DEBUG: Memory changed (1 bytes)
+release one second, BREAK:        EIP=fea6 CS=f000 ESP=7f2
+BPLIST:                           00. BPMEM 9000:0000 (43)
+release two seconds, BREAK:       EIP=d186 CS=f000 ESP=7f8 (control: no fire)
+
+## Subject 28, branch 68e057956e, Windows
+
+BPDEL *:                          DEBUG: Breakpoints deleted.
+BP F000:FEA6:                     DEBUG: Set breakpoint at F000:FEA6
+BPPM 0010:0000:                   DEBUG: Set prot-mode memory breakpoint at 0010:00000000
+BPLIST:                           00. BPPM 0010:00000000 (??) / 01. BP F000:FEA6
+release two seconds, BREAK:       EIP=fea6 CS=f000 ESP=7f2 (the code breakpoint fired)
+
+## What the run does not settle
+
+The channel's `BEGIN OK` answers a request taken, not a machine stopped; each stop is read from
+the registers after `BREAK`. The breakpoint's own console line is not part of the channel's
+reply on this build; the row's listed value, which only a fire changes, and the stop's address
+carry the case.
