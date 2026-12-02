@@ -38,7 +38,7 @@ Each subject is one fix and one page: what was wrong, the fix and the figures.
   defect of subject 8 was not there.
 - [Issue 6851, "main-ai ends directory searches that MS-DOS continues"](https://github.com/joncampbell123/dosbox-x/issues/6851) says
   how the subjects are offered, one pull request each, but subjects 1 and 4 share one.
-- Subject 11 stands on `main-ai` at `72ee221bf`, which has [pull request 6874, "Keep code page handlers across a cache reset"](https://github.com/joncampbell123/dosbox-x/pull/6874) merged.
+- Subject 11 stands on `main-ai` at `72ee221bf`, which has [pull request 6874, "Keep the x86 dynamic core's code page handlers across a cache reset"](https://github.com/joncampbell123/dosbox-x/pull/6874) merged.
 - Subjects 1 and 4 and subject 2's label slot were one branch, `dta-searches-mainai`, merged and
   removed from the fork. Each page names its commits.
 - Numbers are this repository's own; a four-digit one is upstream's.
@@ -59,7 +59,7 @@ Upstream's
 [issue 6823, "FindFirst copies and retains the whole directory on every call"](https://github.com/joncampbell123/dosbox-x/issues/6823),
 and [the reporters' cases](docs/reporters.md) have their own page.
 
-DOSBox-X caches every host folder a DOS program looks into, and three costs sat in that cache:
+DOSBox-X caches every host folder a DOS program looks into, and the costs sat in that cache:
 
 1. A program asking whether one file exists paid for every file of the folder: every FindFirst
    copied and sorted the whole directory.
@@ -91,7 +91,7 @@ Windows’ answers. Subjects 23 to 26.
   names.
 - The referee is a real MS-DOS 7.10 booted from a Windows 98 SE disk image; the bench boots
   MS-DOS 6.22 and FreeDOS beside it.
-- Every fix is built and proved on each host it changes, or its page says why not; a run that
+- Every fix is built and proved on each host it changes, or its page says so; a run that
   measured nothing reads INVALID, never as a pass.
 - The bench follows `main-ai` as it moves: subject 17's label slot was re-measured after
   upstream's search fixes, with no `All slots full` line.

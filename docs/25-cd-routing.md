@@ -4,7 +4,7 @@ A program that swaps the CD channels heard the right one twice, because the imag
 channel and wrote the same frame back in the same pass. A mono track was stepped two samples per
 frame.
 
-The frame is read before it is written now, and the stride is the track's channel count. Merged
+The frame is read before it is written now, and the stride is the track's channel count. Offered
 upstream in the branch `cdrom-routing-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
@@ -32,7 +32,7 @@ swapped (`out[0]=1`, `out[1]=0`), the mixer captured to a WAV:
 
 Source: the lines are in [results/macos/emulator-defects-cd.txt](../results/macos/emulator-defects-cd.txt) and [results/windows/emulator-defects-cd.txt](../results/windows/emulator-defects-cd.txt); the probe is `bench/fixtures/probes/playcd.asm` with `track.cue` and `track.py`.
 
-Normal routing reads 8194 and 24570 on both builds.
+Normal routing reads 8194 and 24570 on macOS. On Windows it reads 8193 and 24567.
 
 ## What a program can notice
 
@@ -50,6 +50,6 @@ Nothing.
 
 ## What is left
 
-A mono track applies the volume but no routing, which has no meaning with one channel. The
+Read, not run: a mono track applies the volume but no routing, which has no meaning with one channel. The
 host-drive backends that play through the operating system accept the control and ignore it, as
 they did before this change.

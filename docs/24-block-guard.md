@@ -3,7 +3,7 @@
 A program could end the emulator when its code filled the dynamic core's cache and a run of x87
 opcodes needed more bytes than the cache block they were compiled into.
 
-The block now stops while its largest opcodes and the stubs it owes still fit. Merged upstream in
+The block now stops while its largest opcodes and the stubs it owes still fit. Offered upstream in
 the branch `dynamic-core-blocks-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
@@ -28,7 +28,7 @@ reach.
 
 ## The figures
 
-The probe is 34,000 `FWAIT` bytes followed by 2,000 memory-form x87 opcodes, on `core=dynamic`,
+The probe is 35,500 `FWAIT` bytes followed by 2,000 memory-form x87 opcodes, on `core=dynamic`,
 macOS ARM64. It ran with `CACHE_MAXSIZE` at `4096*2`, the limit the defect was found with:
 
 | Build | Result |

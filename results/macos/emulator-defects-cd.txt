@@ -1,8 +1,11 @@
-# Subject 25: the CD player's channel routing. macOS, 2026-12-02.
-# Base: upstream/main-ai 5d9e0d33a. Branch: emulator-defects-mainai, head 5dd9d0e77 (the same commits are on cdrom-routing-mainai).
-# Probe: bench/fixtures/probes/playcd.asm (SWAP=1 sets out[0]=1, out[1]=0 through MSCDEX IOCTL 3),
-# playing track.cue over track.wav, whose left peaks at 0.25 and right at 0.75.
-# Capture: SDL_AUDIODRIVER=disk, SDL_DISKAUDIOFILE=<out>.wav; peaks measured over the capture.
+# What: playcd.asm (MSCDEX IOCTL 3, then PLAY AUDIO) over track.cue and track.wav, the mixer
+#       captured with SDL_AUDIODRIVER=disk; each line is each channel's peak.
+# Host: macOS 26 on Apple silicon
+# Date: 2026-12-02
+# Builds (source commit, sha256 of the executable):
+#   base    joncampbell123/dosbox-x 5d9e0d33a  caa25e00ffe392b8faf59e8c7d069260e8eaf313304a4a747026c27440d1ef4e
+#   branch  emulator-defects-mainai 5dd9d0e77  b03c153e6e51791ba897fdfb58068efc97dd54e49604cfa32514b1052193b541
+# The same commits are on cdrom-routing-mainai; probe and track: bench/fixtures/probes/.
 
 routing swapped, base:    peak L=24570 R=24570
 routing swapped, branch:  peak L=24570 R=8194

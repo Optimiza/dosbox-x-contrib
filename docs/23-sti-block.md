@@ -4,7 +4,7 @@ A program that runs a long series of `STI` could end the emulator: each `STI` gr
 opcode, and when that extra opcode was another `STI` the block never ended. Its table of 512 saved
 entries overflowed when the block closed.
 
-The extra opcode is granted until a run cap; the `STI` that reaches it ends the block. Merged
+The extra opcode is granted until a run cap; the `STI` that reaches it ends the block. Offered
 upstream in the branch `dynamic-core-blocks-mainai`, on `main-ai` at `5d9e0d33a`.
 
 ## What was wrong
@@ -30,8 +30,7 @@ Source: the lines are in [results/macos/emulator-defects-dynrec.txt](../results/
 
 ## What a program can notice
 
-A program with a long run of `STI` survives instead of ending the emulator. Nothing else changes:
-the block is two opcodes long instead of unbounded.
+A program with a long run of `STI` survives instead of ending the emulator.
 
 ## How to check it
 

@@ -53,6 +53,10 @@ command and its exit code, which the run printed apart from its lines.
 | [`macos/scry-create-delete.txt`](macos/scry-create-delete.txt), [`windows/scry-create-delete.txt`](windows/scry-create-delete.txt) | the fork's scry before and after create-delete was merged into it: long paths, the cases of subject 11 and the COPY case |
 | [`macos/nodrive.txt`](macos/nodrive.txt), [`windows/nodrive.txt`](windows/nodrive.txt) | what each shell command answers on a drive that is not mounted: unpatched upstream against the fix, and the fix against itself; on both hosts also a base against itself with the XCOPY line, the path commands, RD, a quoted path and `cd @:`, and what both real MS-DOS answer to the same lines, and on macOS what FreeDOS answered |
 | [`macos/dos-answers/`](macos/dos-answers/README.txt), [`windows/dos-answers/`](windows/dos-answers/README.txt) | the DOS answers of a mounted folder, an overlay drive, a zip drive and a CD image: what both MS-DOS answered, what each comparing script printed on `main-ai` and on the two halves, and what `agree.py` counted |
+| [`macos/emulator-defects-dynrec.txt`](macos/emulator-defects-dynrec.txt) | subjects 23 and 24: a run of STI on ARM64, FreeDOS and MS-DOS 7.10, and the block guard at the size it was found with |
+| [`windows/emulator-defects-x86.txt`](windows/emulator-defects-x86.txt) | subject 24 on the x86 dynamic core: the byte guard and the saved-entry table's edge |
+| [`macos/emulator-defects-cd.txt`](macos/emulator-defects-cd.txt), [`windows/emulator-defects-cd.txt`](windows/emulator-defects-cd.txt) | subject 25: a swapped CD channel routing on both hosts, each channel's peak |
+| [`windows/emulator-defects-console.txt`](windows/emulator-defects-console.txt) | subject 26: the command-line answers on Windows, redirected and bounded |
 
 Pull request 6831 is
 [another author's pull request, "Release directory search snapshots when searches end"](https://github.com/joncampbell123/dosbox-x/pull/6831).

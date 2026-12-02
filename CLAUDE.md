@@ -27,7 +27,6 @@ drafted here for a pull request or a comment.
   holds, through [pull request 6889](https://github.com/joncampbell123/dosbox-x/pull/6889); it is
   the one offered branch without a pull request of its own.
 
-- `dta-searches-mainai` was merged and removed from the fork.
 - `upstream-findings-mainai` carries the five old defects the review of that work found, in
   `IMGMOUNT`, the shell and the rename path: [pull request 6922](https://github.com/joncampbell123/dosbox-x/pull/6922),
   merged as `c843f9784`.
@@ -47,8 +46,8 @@ drafted here for a pull request or a comment.
 - It holds
   [pull request 6901, "End the program on a divide error, as MS-DOS does, instead of looping forever"](https://github.com/joncampbell123/dosbox-x/pull/6901),
   merged as `15a4e534a`; `unmounted-xcopy-mainai` is merged and still on the fork.
-- No pull request of ours is open upstream. The draft 6776 was closed unmerged, by our own
-  choice, and the two of this work are merged.
+- No pull request of ours is open upstream. [the draft pull request 6776](https://github.com/joncampbell123/dosbox-x/pull/6776) was closed
+  unmerged, by our own choice, and the two of this work are merged.
 - Subjects 1 and 4 and the label slot of subject 2 were merged in
   [pull request 6889](https://github.com/joncampbell123/dosbox-x/pull/6889), subject 13 in
   [pull request 6887](https://github.com/joncampbell123/dosbox-x/pull/6887), subject 14 in

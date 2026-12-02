@@ -93,7 +93,7 @@ devname db 'MSCD001',0
 okmsg db 'PLAYCD-OK',13,10,'$'
 f1 db "FAIL-OPEN",13,10,"$"
 f2 db "FAIL-IOCTL",13,10,"$"
-f3 db "FAIL-PLAY",13,10,"$"'
+f3 db "FAIL-PLAY",13,10,"$"
 handle dw 0
 tick0 dw 0
 unit dw 0
