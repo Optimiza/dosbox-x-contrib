@@ -4,7 +4,7 @@
 # Date: 2026-12-02
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x 5d9e0d33a  (the executable was not kept)
-#   branch  dynamic-core-blocks-mainai 6244d12  da6757e212ba90a05192d01b235978e24461711cca2ac05508e0d0d57ada9b40
+#   branch  dynamic-core-blocks-mainai 721fe97985  5e642e007ad7b51e0c6b27980bc0fb6b222419395fbb5d764528c6a45596c456
 
 PXTBL, base:    rc=-1073741819 (0xC0000005), no result file
 PXBYTE, base:   rc=-1073741819 (0xC0000005), no result file

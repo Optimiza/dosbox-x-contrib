@@ -1,9 +1,9 @@
 # What: the four command-line answers with stdout and stderr redirected and bounded at 10 seconds.
 # Host: Windows, x64, MSVC 2022
 # Date: 2026-12-02
-# Builds (source commit; the executables were not kept):
-#   base    joncampbell123/dosbox-x 5d9e0d33a
-#   branch  emulator-defects-mainai 5dd9d0e77 (the same commits are on windows-command-line-mainai)
+# Builds (source commit, sha256 of the executable):
+#   base    joncampbell123/dosbox-x 5d9e0d33a  (the executable was not kept)
+#   branch  windows-command-line-mainai 08922ec934  7beba8c95003f71c02b37dc4b83213f4607a357867ff8ad3cfc10e618b0f0da8
 
 -version, base:     still running after 10 s
 -help, base:        still running after 10 s

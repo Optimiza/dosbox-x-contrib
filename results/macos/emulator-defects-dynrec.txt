@@ -3,10 +3,9 @@
 # Host: macOS 26 on Apple silicon
 # Date: 2026-12-02
 # Builds (source commit, sha256 of the executable):
-#   base    joncampbell123/dosbox-x 5d9e0d33a  caa25e00ffe392b8faf59e8c7d069260e8eaf313304a4a747026c27440d1ef4e
-#   branch  emulator-defects-mainai 5dd9d0e77  b03c153e6e51791ba897fdfb58068efc97dd54e49604cfa32514b1052193b541
-# The macOS re-run after the table bound used the branch at 0207589163; that executable was not kept.
-# The same commits are on dynamic-core-blocks-mainai. Probes: bench/fixtures/probes/.
+#   base    joncampbell123/dosbox-x 5d9e0d33a      caa25e00ffe392b8faf59e8c7d069260e8eaf313304a4a747026c27440d1ef4e
+#   branch  dynamic-core-blocks-mainai 721fe97985  e59536caa1a340014b279ba4f90a04a860cefa3793dadaab8c6fa1d709ca247e
+# Probes: bench/fixtures/probes/.
 
 ## Subject 23: 3,000 STI then exit (probe2b.asm)
 sti macos own dos, base:    rc=139, no DONE2B.TXT
