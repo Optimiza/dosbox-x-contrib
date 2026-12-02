@@ -3,7 +3,7 @@
 A `BPM` row was armed on zero. The list printed `00` and the first check compared memory
 against it, so a row set on a byte that was not `00` stopped the machine at the first check
 after a release instead of when the byte changed. Offered upstream in the branch
-`debugger-vrd-bpm-mainai` (head `5a2c5febbb`), on `main-ai` at `c49728b2e3`.
+`debugger-vrd-bpm-mainai` (head `94ddde625b`), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
@@ -52,6 +52,9 @@ the machine runs until the byte changes.
 ## What it needs
 
 Nothing. The case needs the heavy debugger, which `--enable-debug=heavy` builds.
+
+The branch also carries a unit case in the emulator's own suite: it writes a byte, arms
+`BPM` on it, and runs the check the CPU calls, with the changed byte as its control.
 
 ## What is left
 

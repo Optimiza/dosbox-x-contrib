@@ -8,8 +8,10 @@
 # Branch: debugger-vrd-bpm-mainai, 5a2c5febbb, cut from main-ai c49728b2e3
 # Builds (source commit, sha256 of the executable):
 #   branch  debugger-vrd-bpm-mainai 5a2c5febbb  60bad5444a6e2e72f43c0fa9fc7330e454f466ac1d8bce80d1899a6a92768d29
+# Measured on the branch's emulator code at 5a2c5febbb; the branch's last commit adds a
+# unit case to the suite and changes no emulator code.
 # Conf: machine=svga_s3, cpu core=normal, cycles=fixed 50000, no autoexec, headless.
-#       -tests: 68 tests, 0 failures, rc=0 (GTEST_OUTPUT XML).
+#       -tests: 69 tests, 0 failures, rc=0 (GTEST_OUTPUT XML).
 
 ## Subject 27, branch 5a2c5febbb, Windows
 
