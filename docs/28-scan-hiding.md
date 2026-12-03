@@ -2,7 +2,7 @@
 
 A memory row the check could not evaluate ended the scan of the whole breakpoint list, so a
 code breakpoint behind it never fired. Offered upstream in the branch `debugger-vrd-bpm-mainai`
-(head `310c4d7c26`), on `main-ai` at `c49728b2e3`.
+(head `5b71f5e7b8`), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
@@ -44,6 +44,9 @@ the fix the code breakpoint stops the machine, without it the release runs on.
 ## What it needs
 
 Nothing. The case needs the heavy debugger, which `--enable-debug=heavy` builds.
+
+The branch also carries a unit case for the scan: a memory row armed behind a protected-mode
+row must still fire, and on the base it does not.
 
 ## What is left
 
