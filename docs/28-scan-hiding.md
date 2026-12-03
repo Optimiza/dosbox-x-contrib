@@ -1,8 +1,8 @@
 # 28. A memory row that cannot be read no longer hides the breakpoints behind it
 
 A memory row the check could not evaluate ended the scan of the whole breakpoint list, so a
-code breakpoint behind it never fired. Offered upstream in the branch `debugger-vrd-bpm-mainai`
-(head `0a50873828`, [pull request 6940](https://github.com/joncampbell123/dosbox-x/pull/6940)), on `main-ai` at `c49728b2e3`.
+code breakpoint behind it never fired. Merged upstream as [pull request 6940](https://github.com/joncampbell123/dosbox-x/pull/6940)
+(merge commit `4648a07d5c`), from the branch `debugger-vrd-bpm-mainai` (head `0a50873828`), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 

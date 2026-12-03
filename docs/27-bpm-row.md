@@ -2,8 +2,8 @@
 
 A `BPM` row was armed on zero. The list printed `00` and the first check compared memory
 against it, so a row set on a byte that was not `00` stopped it at the first check after a
-release instead of when the byte changed. Offered upstream in the branch
-`debugger-vrd-bpm-mainai` (head `0a50873828`, [pull request 6940](https://github.com/joncampbell123/dosbox-x/pull/6940)), on `main-ai` at `c49728b2e3`.
+release instead of when the byte changed. Merged upstream as [pull request 6940](https://github.com/joncampbell123/dosbox-x/pull/6940),
+merge commit `4648a07d5c`, on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
