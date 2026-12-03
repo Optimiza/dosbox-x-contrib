@@ -2,7 +2,7 @@
 
 A memory row the check could not evaluate ended the scan of the whole breakpoint list, so a
 code breakpoint behind it never fired. Offered upstream in the branch `debugger-vrd-bpm-mainai`
-(head `0a50873828`), on `main-ai` at `c49728b2e3`.
+(head `0a50873828`, [pull request 6940](https://github.com/joncampbell123/dosbox-x/pull/6940)), on `main-ai` at `c49728b2e3`.
 
 ## What was wrong
 
