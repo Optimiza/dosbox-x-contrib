@@ -3,17 +3,17 @@
 #       Each line is a reply, quoted.
 # Host: macOS 26 on Apple silicon (Mac mini M4)
 # Date: 2026-12-02
-# Branch: debugger-vrd-bpm-mainai, head 5b71f5e7b8, cut from main-ai c49728b2e3
+# Branch: debugger-vrd-bpm-mainai, head 0a50873828, cut from main-ai c49728b2e3
 # Builds (source commit, sha256 of the executable):
 #   base    joncampbell123/dosbox-x c49728b2e3  4e445ba057f1c1d985ca5e74fd7f17b7ebe2888caab03911388e71010b345c06
 #   branch  debugger-vrd-bpm-mainai 5a2c5febbb  420792e16332619de84eac4de5c3b14057ac244ca8a563b2876edf7d04aa4e94
-#   head    debugger-vrd-bpm-mainai 5b71f5e7b8  ed21b4fe28c4fd7e0a2729a6c895e096bf3418a510b315001069108983e0d1ef
+#   head    debugger-vrd-bpm-mainai 0a50873828  b84be05bebe346b3424da48c82e242274ec928c4907b39dc071b90c0b39cc88f
 # Conf: machine=svga_s3, cpu core=normal, cycles=fixed 50000, no autoexec, headless; the
 #       emulator boots to its own DOS shell.
 # -tests, each on its own build: base 68 passed, rc=0; branch 5a2c5febbb 68 passed, rc=0;
-#       head 5b71f5e7b8 70 passed, rc=0. The commits after 5a2c5febbb add the unit cases and a
-#       comment in one of them, and change no emulator code, so the live sessions below are the
-#       branch's emulator code.
+#       head 0a50873828 75 passed, rc=0. The commits after 5a2c5febbb add the unit cases and
+#       the MCP's message capture; src/debug/debug.cpp is unchanged since 5a2c5febbb, so the
+#       live sessions below are its breakpoint code.
 # A row's value is rewritten when the row fires, or when a check first reads an address it
 # could not read at arming; these rows were armed on readable addresses, so a BPLIST that moves
 # from the armed value is the fire. Every release that did not fire left the
